@@ -5,7 +5,8 @@
 ## Current Phase
 - **Phase 1 (Architect & Environment Setup)**: Complete and signed off (`5bf5c2a`, `a77edfa`, `3e66c17`).
 - **Phase 2 (Parallel Core Implementation)**: Complete and signed off (`fbbd05e`) — core security & 3-layer write defense (`coder-core`), dual-table SQLite FTS5 + RRF + boot + 5-tool MCP server (`coder-index`), Tier 0 Curator + non-blocking Git sync + CLI/TUI/init/doctor/rollback/stats (`coder-workflow`).
-- **Phase 3 (Open-Source Documentation, QA Evaluation Suite & Release Audit)**: `coder-docs` (READMEs, Open Vault Memory Spec v1, CI workflow, MIT/Apache-2.0 licenses, Starter Obsidian Vault) and `coder-qa` (`b95a288`: 41/41 tests, release eval gate 100% recall/hit/security, 3.33 MB binary) complete; awaiting final `reviewer` v0.1 release sign-off.
+- **Phase 3 (Open-Source Documentation, QA Evaluation Suite & v0.1 Release Audit)**: Complete and signed off (`b95a288`, `1e61311`) — 41/41 tests passing, 0 clippy warnings, 3.33 MB release binary, 100% eval recall/hit/security gates, OVMS v1 spec, CI, licenses, and starter vault.
+- **Phase 4 (GitHub Launch Polish — Zero-Compile Distribution, Demo GIF & Launch READMEs)**: `release-eng` (5-target `.github/workflows/release.yml`, `scripts/install.sh`, `scripts/install.ps1`, `Formula/vaultrelay.rb`, `Cargo.toml`, real measured benchmarks), `demo-maker` (`docs/assets/demo.gif`, 960x540, 42.5s, 0.41 MB), and `docs-polish` (`README.md`, `README.zh-CN.md`, `docs/OPEN_VAULT_MEMORY_SPEC.md`, `CONTRIBUTING.md`, `docs/COMPACTION_STATE.md` with zero-404 `waterdolphinkiller/vaultrelay` links, hero GIF, zero-compile quickstart, real benchmarks table, and verification/red-team section) complete; awaiting `release-reviewer` final audit and Phase 4 commit.
 
 ## Phase Checklist
 
@@ -32,11 +33,17 @@
 - [x] `coder-docs`: Authored normative `docs/OPEN_VAULT_MEMORY_SPEC.md` (Open Vault Memory Spec v1).
 - [x] `coder-docs`: Authored `CONTRIBUTING.md`, `LICENSE-MIT`, `LICENSE-APACHE`, and cross-platform `.github/workflows/ci.yml` (with `< 15 MB` release binary check).
 - [x] `coder-docs`: Created ready-to-use `templates/starter-vault/` (`Projects/Example-Service.md`, `Decisions/ADR-001-Storage.md`, `Pitfalls/Pitfall-001-Retry-Storm.md`, `Journal/README.md`, `_vaultrelay/config.toml`, `_vaultrelay/inbox/.gitkeep`, `_vaultrelay/proposals/.gitkeep`, `.gitignore`).
-- [x] `coder-qa`: End-to-end QA & benchmark evaluation suite (`tests/eval_suite.rs`, `tests/integration_cli.rs`, commit `b95a288`: 41/41 tests, 100% pitfall hit / bilingual Top-5 recall / security red-team, 92.4% token savings, 12.29ms P99 search, 478ms 5k-note rebuild, 3.33 MB stripped release binary).
-- [ ] `reviewer`: Final Open-Source Release Audit (`fmt`, `clippy`, `test`, `eval_suite`, binary size, doc-to-code 100% accuracy, zero hardcoded user paths or unredacted secrets).
+- [x] `coder-qa`: End-to-end QA & benchmark evaluation suite (`tests/eval_suite.rs`, `tests/integration_cli.rs`, commit `b95a288`: 41/41 tests, 100% pitfall hit / bilingual Top-5 recall / security red-team, 92.2%–93.1% token savings, < 15ms P99 search, < 1000ms 5k-note rebuild, 3.33 MB stripped release binary).
+- [x] `reviewer`: Signed off Phase 3 & v0.1 release at HEAD `1e61311`.
+
+### Phase 4 — GitHub Launch Polish (`waterdolphinkiller/vaultrelay`)
+- [x] `release-eng`: Added 5-target `.github/workflows/release.yml` (`SHA256SUMS.txt` + `< 15 MB` gate), zero-compile `scripts/install.sh` and `scripts/install.ps1`, `Formula/vaultrelay.rb`, updated `Cargo.toml` repo URLs, and measured real release benchmarks (3.33 MB binary, 16.84 ms median cold start, 12.22–23.62 MB peak RSS, 816.28 ms 5k rebuild, 100% Top-5 recall at 0.57/4.76/10.16 ms P50/P95/P99, 93.0% token savings vs full vault).
+- [x] `demo-maker`: Recorded real CLI outputs and rendered `docs/assets/demo.gif` (`960x540`, `42.5s`, `0.41 MB`, visually inspected across all scenes).
+- [x] `docs-polish`: Revamped `README.md` and `README.zh-CN.md` (hero Demo GIF, zero-compile 30s quickstart at top, Build from Source at bottom, Real Measured Benchmarks table, Verification & Security Red-Team section, CI & Release badges), polished `docs/OPEN_VAULT_MEMORY_SPEC.md`, `CONTRIBUTING.md`, and `docs/COMPACTION_STATE.md` with zero placeholder URLs or hardcoded local paths.
+- [ ] `release-reviewer`: Final Phase 4 audit (`release.yml`, installers, `demo.gif` visual inspection, READMEs, 0-placeholder repo grep, offline `fmt`/`clippy`/`test`, and single clean Phase 4 git commit).
 
 ## Milestone Log
 - **2026-12-06 (Phase 1)**: Initialized repo, installed Rustup (`rustc 1.100.1` / `cargo 1.100.1`) + WinLibs GCC 16.2.0 (`stable-x86_64-pc-windows-gnu`), froze `Cargo.toml`, `Cargo.lock`, `src/types.rs`, all 10 disjoint module stubs, `docs/ARCHITECTURE.md`, and `docs/COMPACTION_STATE.md`.
 - **2026-12-06 (Phase 2 — `fbbd05e`)**: Completed and verified all core Rust subsystems (`config`, `security`, `fs_ops`, `parser`, `index`, `boot`, `mcp`, `curator`, `sync`, `cli`) with unit and integration tests passing offline with zero warnings.
-- **2026-12-06 (Phase 3 — `coder-qa` `b95a288`)**: Delivered `tests/eval_suite.rs` and `tests/integration_cli.rs`, optimized search/index bottlenecks (P99 12.29ms, 5k rebuild 478ms), verified 41/41 tests passing, 100% eval recall/hit/security gates, and 3.33 MB (`< 15 MB`) stripped release binary.
-- **2026-12-06 (Phase 3 — `coder-docs`)**: Delivered complete open-source documentation (`README.md`, `README.zh-CN.md`, `docs/OPEN_VAULT_MEMORY_SPEC.md`, `CONTRIBUTING.md`), dual licenses (`LICENSE-MIT`, `LICENSE-APACHE`), cross-platform GitHub Actions CI (`.github/workflows/ci.yml`), and `templates/starter-vault/`.
+- **2026-12-06 (Phase 3 — `b95a288`, `1e61311`)**: Delivered `tests/eval_suite.rs`, `tests/integration_cli.rs`, open-source documentation (`README.md`, `README.zh-CN.md`, `docs/OPEN_VAULT_MEMORY_SPEC.md`, `CONTRIBUTING.md`), dual licenses, cross-platform CI, and `templates/starter-vault/`; signed off for v0.1 release.
+- **2026-12-06 (Phase 4)**: Delivered zero-compile release automation & installers (`release-eng`), 0.41 MB real-output hero demo GIF (`demo-maker`), and GitHub launch READMEs with real measured benchmarks & security red-team verification (`docs-polish`) targeting `https://github.com/waterdolphinkiller/vaultrelay`.

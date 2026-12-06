@@ -71,7 +71,7 @@ Please read [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and [docs/OPEN_VAULT_ME
 
 ## Reporting Security Issues
 
-If you discover a security vulnerability (such as a scope bypass, symlink escape, secret-scanner bypass, or `<untrusted_memory_data>` breakout), please report it privately via GitHub Security Advisories rather than opening a public issue.
+If you discover a security vulnerability (such as a scope bypass, symlink escape, secret-scanner bypass, or `<untrusted_memory_data>` breakout), please report it privately via [GitHub Security Advisories](https://github.com/waterdolphinkiller/vaultrelay/security/advisories) rather than opening a public issue.
 
 ---
 

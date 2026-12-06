@@ -1,6 +1,6 @@
 # Open Vault Memory Specification (v1.0)
 
-**Status**: Normative v1.0 (Reference Implementation: VaultRelay `0.1.0`)  
+**Status**: Normative v1.0 (Reference Implementation: [VaultRelay](https://github.com/waterdolphinkiller/vaultrelay) `0.1.0`)  
 **License**: Dual-licensed under MIT OR Apache-2.0
 
 The key words **MUST**, **MUST NOT**, **REQUIRED**, **SHALL**, **SHALL NOT**, **SHOULD**, **SHOULD NOT**, **RECOMMENDED**, **MAY**, and **OPTIONAL** in this document are to be interpreted as described in [RFC 2119](https://datatracker.ietf.org/doc/html/rfc2119).
