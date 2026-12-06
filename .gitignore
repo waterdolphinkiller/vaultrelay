@@ -13,6 +13,7 @@
 .cache/
 _vaultrelay/.cache/
 *.lock
+!Cargo.lock
 
 # OS and editor junk
 .DS_Store
