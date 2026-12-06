@@ -210,6 +210,20 @@ pub fn fuse_and_rank(
     request: &SearchRequest,
     now: DateTime<Utc>,
 ) -> (Vec<SearchResult>, usize) {
+    let link_index = build_wikilink_graph(docs);
+    fuse_and_rank_with_neighbors(docs, lists, &link_index, tokens, request, now)
+}
+
+/// Fuses ranked retrieval lists using a precomputed 1-hop wikilink adjacency map (allowing
+/// SQLite search to load only candidate + 1-hop neighbor documents instead of the full vault).
+pub fn fuse_and_rank_with_neighbors(
+    docs: &[VaultDocument],
+    lists: &RetrievalLists,
+    link_index: &HashMap<String, HashSet<String>>,
+    tokens: &QueryTokens,
+    request: &SearchRequest,
+    now: DateTime<Utc>,
+) -> (Vec<SearchResult>, usize) {
     let doc_map: HashMap<&str, &VaultDocument> =
         docs.iter().map(|d| (d.rel_path.as_str(), d)).collect();
 
@@ -230,8 +244,6 @@ pub fn fuse_and_rank(
     }
     direct_hits.sort_by(|a, b| b.1.total_cmp(&a.1).then_with(|| a.0.cmp(&b.0)));
 
-    // Build bidirectional 1-hop wikilink adjacency over indexed documents.
-    let link_index = build_wikilink_graph(docs);
     let mut neighbor_boost: HashMap<String, f64> = HashMap::new();
 
     for (seed_idx, (seed_path, seed_rrf)) in direct_hits.iter().take(8).enumerate() {

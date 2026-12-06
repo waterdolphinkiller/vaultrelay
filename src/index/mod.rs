@@ -7,7 +7,10 @@ pub mod ranker;
 pub mod sqlite;
 
 use std::collections::{HashMap, HashSet};
+use std::fmt;
+use std::io::Read;
 use std::path::{Path, PathBuf};
+use std::sync::{Arc, Mutex};
 use std::time::UNIX_EPOCH;
 
 use chrono::Utc;
@@ -31,12 +34,22 @@ pub struct IndexStats {
     pub used_fallback: bool,
 }
 
+#[derive(Clone, Default)]
+struct CachedReader(Arc<Mutex<Option<rusqlite::Connection>>>);
+
+impl fmt::Debug for CachedReader {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.debug_struct("CachedReader").finish_non_exhaustive()
+    }
+}
+
 /// Primary search & document index handle backed by `_vaultrelay/.cache/index.db`
 /// with transparent Rayon parallel in-memory fallback when SQLite is unavailable.
 #[derive(Debug, Clone)]
 pub struct VaultIndex {
     config: VaultConfig,
     db_path: PathBuf,
+    reader: CachedReader,
 }
 
 impl VaultIndex {
@@ -49,7 +62,17 @@ impl VaultIndex {
         if !db_path.exists() {
             let _ = sqlite::open_and_init(&db_path);
         }
-        Ok(Self { config, db_path })
+        Ok(Self {
+            config,
+            db_path,
+            reader: CachedReader::default(),
+        })
+    }
+
+    fn invalidate_reader(&self) {
+        if let Ok(mut guard) = self.reader.0.lock() {
+            *guard = None;
+        }
     }
 
     /// Returns the path to `_vaultrelay/.cache/index.db`.
@@ -65,6 +88,7 @@ impl VaultIndex {
     /// Performs a full Rayon parallel parse of all allowlisted Markdown files and
     /// rebuilds the SQLite dual-table FTS5 index inside a single WAL transaction.
     pub fn rebuild(&self) -> VaultResult<IndexStats> {
+        self.invalidate_reader();
         let docs = self.parse_all_allowlisted_from_disk()?;
         let count = docs.len();
 
@@ -264,6 +288,9 @@ impl VaultIndex {
         let removed = removals.len();
 
         sqlite::apply_delta(&mut conn, &upserts, &removals)?;
+        if indexed > 0 || removed > 0 {
+            self.invalidate_reader();
+        }
 
         Ok((
             conn,
@@ -281,8 +308,7 @@ impl VaultIndex {
         let mut docs: Vec<VaultDocument> = files
             .par_iter()
             .filter_map(|(rel_path, abs_path)| {
-                let (mtime_secs, size_bytes) = file_stamp(abs_path);
-                let raw = std::fs::read_to_string(abs_path).ok()?;
+                let (raw, mtime_secs, size_bytes) = read_file_and_stamp(abs_path)?;
                 Some(parse_markdown_document(
                     rel_path, &raw, mtime_secs, size_bytes,
                 ))
@@ -297,11 +323,92 @@ impl VaultIndex {
         tokens: &ranker::QueryTokens,
         request: &SearchRequest,
     ) -> VaultResult<SearchResponse> {
-        let (conn, _) = self.sync_incremental_inner()?;
-        let lists = sqlite::query_retrieval_lists(&conn, tokens)?;
-        let docs = sqlite::load_all_documents(&conn)?;
-        let (mut results, total_candidates) =
-            ranker::fuse_and_rank(&docs, &lists, tokens, request, Utc::now());
+        // Reuse cached read-only SQLite connection to eliminate per-query open/schema overhead.
+        if let Ok(mut guard) = self.reader.0.lock() {
+            if let Some(conn) = guard.as_ref() {
+                match self.search_with_conn(conn, tokens, request) {
+                    Ok(resp) => return Ok(resp),
+                    Err(_) => {
+                        *guard = None;
+                    }
+                }
+            }
+        }
+
+        let conn = if self.db_path.is_file() {
+            let ro = sqlite::open_existing_readonly(&self.db_path)?;
+            if sqlite::document_count(&ro)? == 0 {
+                drop(ro);
+                let _ = self.sync_incremental_inner()?;
+                sqlite::open_existing_readonly(&self.db_path)?
+            } else {
+                ro
+            }
+        } else {
+            let _ = self.sync_incremental_inner()?;
+            sqlite::open_existing_readonly(&self.db_path)?
+        };
+
+        let resp = self.search_with_conn(&conn, tokens, request)?;
+        if let Ok(mut guard) = self.reader.0.lock() {
+            *guard = Some(conn);
+        }
+        Ok(resp)
+    }
+
+    fn search_with_conn(
+        &self,
+        conn: &rusqlite::Connection,
+        tokens: &ranker::QueryTokens,
+        request: &SearchRequest,
+    ) -> VaultResult<SearchResponse> {
+        let lists = sqlite::query_retrieval_lists(conn, tokens)?;
+
+        // Collect unique direct hit paths in rank order.
+        let mut direct_set: HashSet<String> = HashSet::new();
+        let mut direct_paths: Vec<String> = Vec::new();
+        for path in lists
+            .fts_en_paths
+            .iter()
+            .chain(lists.fts_cjk_paths.iter())
+            .chain(lists.cjk_like_paths.iter())
+        {
+            if direct_set.insert(path.clone()) {
+                direct_paths.push(path.clone());
+            }
+        }
+
+        if direct_paths.is_empty() {
+            return Ok(SearchResponse {
+                results: Vec::new(),
+                used_fallback: false,
+                total_candidates: 0,
+            });
+        }
+
+        // Fetch 1-hop wikilink neighbors directly via SQLite indexes (top 24 direct hits
+        // ensure all top-8 post-filter seeds have complete neighbor expansion).
+        let seed_slice_len = direct_paths.len().min(24);
+        let neighbors = sqlite::query_1hop_neighbors(conn, &direct_paths[..seed_slice_len])?;
+
+        let mut needed_paths = direct_paths;
+        for peer_set in neighbors.values() {
+            for peer in peer_set {
+                if direct_set.insert(peer.clone()) {
+                    needed_paths.push(peer.clone());
+                }
+            }
+        }
+
+        let docs = sqlite::load_documents_by_paths(conn, &needed_paths)?;
+        let (mut results, total_candidates) = ranker::fuse_and_rank_with_neighbors(
+            &docs,
+            &lists,
+            &neighbors,
+            tokens,
+            request,
+            Utc::now(),
+        );
         sanitize_untrusted_snippets(&docs, &mut results);
 
         Ok(SearchResponse {
@@ -356,6 +463,21 @@ fn sanitize_untrusted_snippets(docs: &[VaultDocument], results: &mut [crate::typ
             res.snippet = wrapped;
         }
     }
+}
+
+fn read_file_and_stamp(path: &Path) -> Option<(String, i64, u64)> {
+    let mut file = std::fs::File::open(path).ok()?;
+    let meta = file.metadata().ok()?;
+    let mtime = meta
+        .modified()
+        .ok()
+        .and_then(|t| t.duration_since(UNIX_EPOCH).ok())
+        .map(|d| d.as_secs() as i64)
+        .unwrap_or(0);
+    let size = meta.len();
+    let mut raw = String::with_capacity(size.min(65536) as usize);
+    file.read_to_string(&mut raw).ok()?;
+    Some((raw, mtime, size))
 }
 
 fn file_stamp(path: &Path) -> (i64, u64) {

@@ -350,6 +350,12 @@ impl VaultConfig {
                             }
                         }
                     }
+                    // Verify directory containment once per directory (catches NTFS junctions
+                    // and symlinked folders without O(N_files) per-file canonicalize syscalls).
+                    match std::fs::canonicalize(entry.path()) {
+                        Ok(canon) if canon.starts_with(&canon_root) => {}
+                        _ => return false,
+                    }
                 }
                 true
             });
@@ -359,7 +365,7 @@ impl VaultConfig {
                 Ok(e) => e,
                 Err(_) => continue,
             };
-            if !entry.file_type().is_file() {
+            if !entry.file_type().is_file() || entry.file_type().is_symlink() {
                 continue;
             }
             let is_md = entry
@@ -377,15 +383,6 @@ impl VaultConfig {
             };
             let norm = path_to_forward_slash(rel);
             if norm.is_empty() || deny_set.is_match(&norm) || !allow_set.is_match(&norm) {
-                continue;
-            }
-
-            // Extra defense-in-depth: confirm canonical containment inside vault_root.
-            if let Ok(canon) = std::fs::canonicalize(entry.path()) {
-                if !canon.starts_with(&canon_root) {
-                    continue;
-                }
-            } else {
                 continue;
             }
 
