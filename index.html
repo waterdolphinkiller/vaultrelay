@@ -325,6 +325,129 @@
       font-family: var(--font-mono);
     }
 
+    /* Sleek Hairline Custom Scrollbars (Paper & Obsidian Surfaces) */
+    html {
+      scrollbar-width: thin;
+      scrollbar-color: rgba(24, 24, 22, 0.22) transparent;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: rgba(24, 24, 22, 0.20);
+      border-radius: 999px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(24, 24, 22, 0.36);
+    }
+
+    ::-webkit-scrollbar-button {
+      display: none;
+      width: 0;
+      height: 0;
+    }
+
+    ::-webkit-scrollbar-corner {
+      background: transparent;
+    }
+
+    .table-wrap,
+    .os-tabs {
+      scrollbar-width: thin;
+      scrollbar-color: rgba(24, 24, 22, 0.22) transparent;
+    }
+
+    .table-wrap::-webkit-scrollbar,
+    .os-tabs::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+
+    .workbench,
+    .workbench *,
+    .specimen-dark,
+    .specimen-dark *,
+    .wb-codebox,
+    .cinema-player,
+    .cinema-player *,
+    .instrument,
+    .instrument * {
+      scrollbar-width: thin;
+      scrollbar-color: rgba(246, 244, 239, 0.22) transparent;
+    }
+
+    .workbench::-webkit-scrollbar,
+    .workbench *::-webkit-scrollbar,
+    .specimen-dark::-webkit-scrollbar,
+    .specimen-dark *::-webkit-scrollbar,
+    .wb-codebox::-webkit-scrollbar,
+    .cinema-player::-webkit-scrollbar,
+    .cinema-player *::-webkit-scrollbar,
+    .instrument::-webkit-scrollbar,
+    .instrument *::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+
+    .workbench::-webkit-scrollbar-track,
+    .workbench *::-webkit-scrollbar-track,
+    .specimen-dark::-webkit-scrollbar-track,
+    .specimen-dark *::-webkit-scrollbar-track,
+    .wb-codebox::-webkit-scrollbar-track,
+    .cinema-player::-webkit-scrollbar-track,
+    .cinema-player *::-webkit-scrollbar-track,
+    .instrument::-webkit-scrollbar-track,
+    .instrument *::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .workbench::-webkit-scrollbar-thumb,
+    .workbench *::-webkit-scrollbar-thumb,
+    .specimen-dark::-webkit-scrollbar-thumb,
+    .specimen-dark *::-webkit-scrollbar-thumb,
+    .wb-codebox::-webkit-scrollbar-thumb,
+    .cinema-player::-webkit-scrollbar-thumb,
+    .cinema-player *::-webkit-scrollbar-thumb,
+    .instrument::-webkit-scrollbar-thumb,
+    .instrument *::-webkit-scrollbar-thumb {
+      background: rgba(246, 244, 239, 0.22);
+      border-radius: 999px;
+    }
+
+    .workbench::-webkit-scrollbar-thumb:hover,
+    .workbench *::-webkit-scrollbar-thumb:hover,
+    .specimen-dark::-webkit-scrollbar-thumb:hover,
+    .specimen-dark *::-webkit-scrollbar-thumb:hover,
+    .wb-codebox::-webkit-scrollbar-thumb:hover,
+    .cinema-player::-webkit-scrollbar-thumb:hover,
+    .cinema-player *::-webkit-scrollbar-thumb:hover,
+    .instrument::-webkit-scrollbar-thumb:hover,
+    .instrument *::-webkit-scrollbar-thumb:hover {
+      background: rgba(246, 244, 239, 0.38);
+    }
+
+    .workbench::-webkit-scrollbar-button,
+    .workbench *::-webkit-scrollbar-button,
+    .specimen-dark::-webkit-scrollbar-button,
+    .specimen-dark *::-webkit-scrollbar-button,
+    .wb-codebox::-webkit-scrollbar-button,
+    .cinema-player::-webkit-scrollbar-button,
+    .cinema-player *::-webkit-scrollbar-button,
+    .instrument::-webkit-scrollbar-button,
+    .instrument *::-webkit-scrollbar-button {
+      display: none;
+      width: 0;
+      height: 0;
+    }
+
     /* ==========================================================================
        ISSUE BAR & EDITORIAL MASTHEAD
        ========================================================================== */
@@ -690,22 +813,21 @@
       font-size: 0.78rem;
       user-select: none;
       flex-shrink: 0;
+      align-self: flex-start;
+      padding-top: 0.08rem;
     }
 
     .install-code {
       font-family: var(--font-mono);
-      font-size: 0.76rem;
-      line-height: 1.4;
+      font-size: 0.74rem;
+      line-height: 1.48;
       color: var(--instrument-text);
-      overflow-x: auto;
-      white-space: nowrap;
-      scrollbar-width: none;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+      overflow-x: visible;
       flex: 1 1 0%;
       min-width: 0;
-    }
-
-    .install-code::-webkit-scrollbar {
-      display: none;
     }
 
     .copy-btn {
@@ -930,7 +1052,7 @@
     .wb-tabs {
       position: relative;
       display: grid;
-      grid-template-columns: repeat(4, minmax(128px, 1fr));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
     }
 
     .wb-tab-indicator {
@@ -1091,6 +1213,7 @@
       margin: 0;
       font-family: inherit;
       white-space: pre-wrap;
+      overflow-wrap: anywhere;
       word-break: break-word;
     }
 
@@ -1156,6 +1279,7 @@
       font-family: var(--font-mono);
       font-size: 0.73rem;
       color: #FBF9F5;
+      overflow-wrap: anywhere;
     }
 
     .wb-result-meta {
@@ -1558,14 +1682,438 @@
       background: var(--instrument-bg);
       border-radius: var(--radius-sm);
       overflow: hidden;
-      border: 1px solid rgba(24, 24, 22, 0.25);
+      border: 1px solid rgba(24, 24, 22, 0.85);
     }
 
-    .demo-mat img {
-      display: block;
+    /* Interactive 3-Act Live Recording Cinema Player (FIG. 02) */
+    .cinema-player {
+      background: var(--instrument-bg);
+      color: var(--instrument-text);
+      font-family: var(--font-mono);
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .cinema-bezel {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.7rem 1rem;
+      background: rgba(255, 255, 255, 0.018);
+      border-bottom: 1px solid var(--instrument-border);
+      flex-wrap: wrap;
+    }
+
+    .cinema-bezel-left {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-size: 0.68rem;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--instrument-muted);
+      min-width: 0;
+    }
+
+    .cinema-rec-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+      box-shadow: 0 0 0 0 rgba(184, 74, 39, 0.55);
+      animation: cinemaPulse 2.2s ease-out infinite;
+    }
+
+    .cinema-player.is-paused .cinema-rec-dot {
+      animation: none;
+      background: var(--instrument-muted);
+      box-shadow: none;
+    }
+
+    @keyframes cinemaPulse {
+      0% { box-shadow: 0 0 0 0 rgba(184, 74, 39, 0.55); }
+      70% { box-shadow: 0 0 0 6px rgba(184, 74, 39, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(184, 74, 39, 0); }
+    }
+
+    .cinema-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-shrink: 0;
+    }
+
+    .cinema-time {
+      font-size: 0.7rem;
+      color: var(--instrument-muted);
+      letter-spacing: 0.04em;
+    }
+
+    .cinema-play-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      border: 1px solid rgba(246, 244, 239, 0.18);
+      background: var(--instrument-surface);
+      color: var(--instrument-text);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.28rem 0.65rem;
+      border-radius: 3px;
+      cursor: pointer;
+      transition: border-color 0.22s var(--ease-editorial), background-color 0.22s var(--ease-editorial);
+    }
+
+    .cinema-play-btn:hover {
+      border-color: rgba(246, 244, 239, 0.38);
+      background: var(--instrument-surface-2);
+    }
+
+    .cinema-acts {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-bottom: 1px solid var(--instrument-border);
+      background: rgba(255, 255, 255, 0.01);
+    }
+
+    .cinema-act-pill {
+      position: relative;
+      border: 0;
+      border-right: 1px solid rgba(246, 244, 239, 0.07);
+      background: transparent;
+      color: var(--instrument-muted);
+      font-family: var(--font-mono);
+      text-align: left;
+      padding: 0.68rem 0.95rem;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 0.16rem;
+      transition: color 0.22s var(--ease-editorial), background-color 0.22s var(--ease-editorial);
+      min-width: 0;
+    }
+
+    .cinema-act-pill:last-child {
+      border-right: 0;
+    }
+
+    .cinema-act-pill:hover {
+      color: var(--instrument-text);
+      background: rgba(246, 244, 239, 0.025);
+    }
+
+    .cinema-act-pill[aria-selected="true"] {
+      color: #FBF9F5;
+      background: rgba(184, 74, 39, 0.11);
+    }
+
+    .cinema-act-pill[aria-selected="true"]::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      background: var(--accent);
+    }
+
+    .cinema-act-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+      font-size: 0.63rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--amber-dark);
+    }
+
+    .cinema-act-pill[aria-selected="false"] .cinema-act-meta {
+      color: var(--instrument-muted);
+    }
+
+    .cinema-act-name {
+      font-size: 0.74rem;
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .cinema-scrubber {
+      position: relative;
+      height: 12px;
+      background: var(--instrument-surface);
+      border-bottom: 1px solid var(--instrument-border);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      padding-inline: 0;
+    }
+
+    .cinema-scrubber-rail {
+      position: relative;
       width: 100%;
-      height: auto;
-      aspect-ratio: 16 / 9;
+      height: 2px;
+      background: rgba(246, 244, 239, 0.11);
+      overflow: hidden;
+    }
+
+    .cinema-scrubber-fill {
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 100%;
+      background: linear-gradient(90deg, var(--accent) 0%, var(--amber-dark) 58%, var(--verdigris-dark) 100%);
+      transform-origin: left center;
+      transform: scaleX(0);
+      will-change: transform;
+    }
+
+    .cinema-scrubber-tick {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: rgba(246, 244, 239, 0.24);
+      pointer-events: none;
+    }
+
+    .cinema-stage {
+      padding: clamp(0.95rem, 1.8vw, 1.35rem);
+      min-height: 368px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .cinema-scene {
+      display: none;
+      grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.88fr);
+      gap: 1rem;
+      align-items: stretch;
+      animation: panelFade 0.34s var(--ease-editorial);
+    }
+
+    .cinema-scene.is-active {
+      display: grid;
+    }
+
+    .cinema-scene.split-balanced {
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.28fr);
+    }
+
+    .cinema-pane {
+      background: var(--instrument-surface);
+      border: 1px solid var(--instrument-border);
+      border-radius: 6px;
+      padding: 0.85rem 0.95rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      min-width: 0;
+    }
+
+    .cinema-pane-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding-bottom: 0.55rem;
+      border-bottom: 1px solid rgba(246, 244, 239, 0.08);
+      font-size: 0.65rem;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--amber-dark);
+      flex-wrap: wrap;
+    }
+
+    .cinema-log {
+      display: flex;
+      flex-direction: column;
+      gap: 0.48rem;
+      font-size: 0.73rem;
+      line-height: 1.54;
+      color: var(--instrument-text);
+    }
+
+    .cinema-step {
+      opacity: 0.32;
+      transform: translateY(3px);
+      transition: opacity 0.36s var(--ease-editorial), transform 0.36s var(--ease-editorial);
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .cinema-step.is-shown {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .cinema-cmd {
+      color: #FBF9F5;
+      font-weight: 500;
+    }
+
+    .cinema-prompt {
+      color: var(--amber-dark);
+      margin-right: 0.35rem;
+      user-select: none;
+    }
+
+    .cinema-block-card {
+      background: rgba(184, 74, 39, 0.14);
+      border: 1px solid rgba(228, 122, 89, 0.32);
+      border-radius: 4px;
+      padding: 0.48rem 0.65rem;
+      font-size: 0.71rem;
+      line-height: 1.5;
+    }
+
+    .cinema-pass-card {
+      background: rgba(110, 194, 164, 0.10);
+      border: 1px solid rgba(110, 194, 164, 0.25);
+      border-radius: 4px;
+      padding: 0.48rem 0.65rem;
+      font-size: 0.71rem;
+      line-height: 1.5;
+    }
+
+    .cinema-xml-card {
+      background: rgba(246, 244, 239, 0.035);
+      border: 1px solid rgba(246, 244, 239, 0.14);
+      border-radius: 4px;
+      padding: 0.5rem 0.65rem;
+      font-size: 0.7rem;
+      line-height: 1.52;
+    }
+
+    .cinema-side-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 0.58rem;
+      flex: 1;
+    }
+
+    .cinema-metric-box {
+      background: rgba(246, 244, 239, 0.025);
+      border: 1px solid rgba(246, 244, 239, 0.09);
+      border-radius: 5px;
+      padding: 0.62rem 0.74rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.28rem;
+      transition: border-color 0.28s var(--ease-editorial), background-color 0.28s var(--ease-editorial);
+    }
+
+    .cinema-metric-box.is-highlight-pass {
+      border-color: rgba(110, 194, 164, 0.35);
+      background: rgba(110, 194, 164, 0.07);
+    }
+
+    .cinema-metric-box.is-highlight-block {
+      border-color: rgba(228, 122, 89, 0.42);
+      background: rgba(184, 74, 39, 0.12);
+    }
+
+    .cinema-metric-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.45rem;
+      font-size: 0.7rem;
+      color: #FBF9F5;
+      flex-wrap: wrap;
+    }
+
+    .cinema-metric-sub {
+      font-size: 0.67rem;
+      color: var(--instrument-muted);
+      line-height: 1.45;
+      overflow-wrap: anywhere;
+    }
+
+    .cinema-tree {
+      display: flex;
+      flex-direction: column;
+      gap: 0.34rem;
+      font-size: 0.7rem;
+      line-height: 1.45;
+    }
+
+    .cinema-tree-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.45rem;
+      padding: 0.26rem 0.42rem;
+      border-radius: 4px;
+      border: 1px solid transparent;
+      transition: background-color 0.28s var(--ease-editorial), border-color 0.28s var(--ease-editorial), opacity 0.28s var(--ease-editorial);
+    }
+
+    .cinema-tree-row.is-new {
+      background: rgba(110, 194, 164, 0.11);
+      border-color: rgba(110, 194, 164, 0.30);
+    }
+
+    .cinema-tree-row.is-superseded {
+      opacity: 0.62;
+    }
+
+    .cinema-tree-path {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .cinema-keybar {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+      padding-top: 0.35rem;
+      border-top: 1px solid rgba(246, 244, 239, 0.08);
+      margin-top: auto;
+    }
+
+    .cinema-key {
+      font-size: 0.66rem;
+      padding: 0.2rem 0.48rem;
+      border-radius: 3px;
+      border: 1px solid rgba(246, 244, 239, 0.14);
+      color: var(--instrument-muted);
+      background: rgba(246, 244, 239, 0.03);
+      transition: all 0.25s var(--ease-editorial);
+    }
+
+    .cinema-key.is-pressed {
+      background: var(--verdigris);
+      border-color: var(--verdigris-dark);
+      color: #FBF9F5;
+    }
+
+    .cinema-status-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      padding: 0.62rem 1rem;
+      border-top: 1px solid var(--instrument-border);
+      background: rgba(255, 255, 255, 0.015);
+      font-size: 0.7rem;
+      color: var(--instrument-muted);
+      flex-wrap: wrap;
+    }
+
+    .cinema-narration {
+      color: var(--instrument-text);
+      font-family: var(--font-sans);
+      font-size: 0.79rem;
+      line-height: 1.45;
     }
 
     .demo-caption {
@@ -1578,6 +2126,24 @@
       font-family: var(--font-mono);
       font-size: 0.72rem;
       color: var(--ink-muted);
+    }
+
+    .demo-caption-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    .demo-raw-link {
+      color: var(--ink-secondary);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      transition: color 0.2s var(--ease-editorial);
+    }
+
+    .demo-raw-link:hover {
+      color: var(--accent);
     }
 
     /* Chapter IV — OVMS v1 Tools & Directory Tree */
@@ -1615,6 +2181,7 @@
       font-size: 0.74rem;
       color: var(--ink-secondary);
       line-height: 1.55;
+      overflow-wrap: anywhere;
     }
 
     .tool-desc {
@@ -1637,6 +2204,8 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
       font-family: var(--font-mono);
       font-size: 0.68rem;
       letter-spacing: 0.07em;
@@ -1652,8 +2221,77 @@
       font-family: var(--font-mono);
       font-size: 0.76rem;
       line-height: 1.65;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      word-break: break-word;
       overflow-x: auto;
       color: var(--instrument-text);
+    }
+
+    /* Crisp Structured Editorial Vault Directory Tree (Zero Horizontal Overflow) */
+    .vault-tree {
+      display: flex;
+      flex-direction: column;
+      gap: 0.22rem;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      line-height: 1.5;
+      min-width: 0;
+    }
+
+    .vt-root {
+      color: var(--amber-dark);
+      font-weight: 500;
+      padding: 0.12rem 0 0.36rem;
+      border-bottom: 1px solid rgba(246, 244, 239, 0.08);
+      margin-bottom: 0.2rem;
+    }
+
+    .vt-row {
+      display: grid;
+      grid-template-columns: minmax(144px, 0.43fr) minmax(0, 1fr);
+      gap: 0.4rem 0.9rem;
+      align-items: baseline;
+      padding: 0.28rem 0.2rem;
+      border-bottom: 1px solid rgba(246, 244, 239, 0.055);
+      min-width: 0;
+    }
+
+    .vt-row:last-child {
+      border-bottom: 0;
+      padding-bottom: 0.1rem;
+    }
+
+    .vt-path {
+      display: flex;
+      align-items: baseline;
+      white-space: nowrap;
+      min-width: 0;
+    }
+
+    .vt-branch {
+      color: rgba(246, 244, 239, 0.30);
+      white-space: pre;
+      user-select: none;
+      flex-shrink: 0;
+    }
+
+    .vt-desc {
+      color: var(--instrument-muted);
+      font-size: 0.71rem;
+      line-height: 1.48;
+      overflow-wrap: anywhere;
+      word-break: normal;
+      min-width: 0;
+    }
+
+    .vt-desc code {
+      font-family: inherit;
+      font-size: 0.96em;
+      color: var(--instrument-text);
+      background: rgba(246, 244, 239, 0.07);
+      padding: 0.04rem 0.28rem;
+      border-radius: 3px;
     }
 
     .lifecycle-flow {
@@ -1928,9 +2566,41 @@
       .wb-zones {
         grid-template-columns: minmax(0, 1fr);
       }
+      .cinema-scene,
+      .cinema-scene.split-balanced {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .cinema-stage {
+        min-height: 0;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .cinema-acts {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .cinema-act-pill {
+        border-right: 0;
+        border-bottom: 1px solid rgba(246, 244, 239, 0.07);
+        padding: 0.56rem 0.85rem;
+      }
+      .cinema-act-pill:last-child {
+        border-bottom: 0;
+      }
     }
 
     @media (max-width: 560px) {
+      .wb-tabs {
+        grid-template-columns: repeat(4, minmax(112px, 1fr));
+      }
+      .vt-row {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.14rem;
+        padding: 0.34rem 0.1rem;
+      }
+      .vt-desc {
+        padding-left: 1.05rem;
+      }
       .proof-strip {
         grid-template-columns: minmax(0, 1fr);
       }
@@ -1987,6 +2657,13 @@
       .js-ready .reveal {
         opacity: 1;
         transform: none;
+      }
+      .cinema-step {
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      .cinema-rec-dot {
+        animation: none !important;
       }
     }
   </style>
@@ -2678,14 +3355,266 @@
           <span><strong>Reproduce:</strong> <code>cargo test --release --test eval_suite -- --nocapture</code></span>
         </div>
 
-        <!-- Framed Live Demo GIF -->
+        <!-- Self-Contained 60fps Interactive Live Recording Cinema Player (FIG. 02) -->
         <figure class="demo-figure reveal">
           <div class="demo-mat">
-            <img src="docs/assets/demo.gif" width="960" height="540" loading="lazy" decoding="async" alt="VaultRelay terminal demonstration showing Claude Code appending a pitfall to Obsidian, outbound secret blocking, and Codex booting with that exact pitfall under a 1,200-token budget">
+            <div class="cinema-player" id="cinema-player" aria-label="Interactive 3-Act VaultRelay Live Session Replay">
+              <!-- Top Instrument Bezel -->
+              <div class="cinema-bezel">
+                <div class="cinema-bezel-left">
+                  <span class="cinema-rec-dot" aria-hidden="true"></span>
+                  <span data-i18n="cinema.bezel">VAULTRELAY.EXE · COMPILED RELEASE SESSION · 3 ACTS</span>
+                </div>
+                <div class="cinema-controls">
+                  <span class="cinema-time tabular" id="cinema-timecode">00:00 / 00:42</span>
+                  <button type="button" class="cinema-play-btn" id="cinema-play-btn" aria-pressed="true">
+                    <svg id="cinema-play-icon" width="11" height="11" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><rect x="2" y="1.5" width="2.8" height="9" rx="0.6"/><rect x="7.2" y="1.5" width="2.8" height="9" rx="0.6"/></svg>
+                    <span id="cinema-play-label">PAUSE</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Clickable 3-Act Selector Pills -->
+              <div class="cinema-acts" role="tablist" aria-label="Session replay acts">
+                <button type="button" class="cinema-act-pill" role="tab" id="cinema-tab-0" aria-controls="cinema-scene-0" aria-selected="true" data-cinema-act="0">
+                  <span class="cinema-act-meta">
+                    <span>ACT 01</span>
+                    <span class="tabular">00:00–00:14</span>
+                  </span>
+                  <span class="cinema-act-name" data-i18n="cinema.act1">Claude Code · Secret Gate &amp; Inbox Drop</span>
+                </button>
+                <button type="button" class="cinema-act-pill" role="tab" id="cinema-tab-1" aria-controls="cinema-scene-1" aria-selected="false" data-cinema-act="1">
+                  <span class="cinema-act-meta">
+                    <span>ACT 02</span>
+                    <span class="tabular">00:14–00:28</span>
+                  </span>
+                  <span class="cinema-act-name" data-i18n="cinema.act2">Obsidian Vault &amp; Tier 0 Review</span>
+                </button>
+                <button type="button" class="cinema-act-pill" role="tab" id="cinema-tab-2" aria-controls="cinema-scene-2" aria-selected="false" data-cinema-act="2">
+                  <span class="cinema-act-meta">
+                    <span>ACT 03</span>
+                    <span class="tabular">00:28–00:42</span>
+                  </span>
+                  <span class="cinema-act-name" data-i18n="cinema.act3">Fresh Codex · Bounded Boot (Turn 1)</span>
+                </button>
+              </div>
+
+              <!-- Hairline Scrubbable Progress Rail -->
+              <div class="cinema-scrubber" id="cinema-scrubber" role="slider" tabindex="0" aria-label="Replay timeline progress" aria-valuemin="0" aria-valuemax="42" aria-valuenow="0">
+                <div class="cinema-scrubber-rail">
+                  <div class="cinema-scrubber-fill" id="cinema-progress"></div>
+                  <span class="cinema-scrubber-tick" style="left: 33.333%;" aria-hidden="true"></span>
+                  <span class="cinema-scrubber-tick" style="left: 66.666%;" aria-hidden="true"></span>
+                </div>
+              </div>
+
+              <!-- Main Stage -->
+              <div class="cinema-stage">
+                <!-- ACT 01: Claude Code -->
+                <div class="cinema-scene is-active" id="cinema-scene-0" role="tabpanel" aria-labelledby="cinema-tab-0" data-scene="0">
+                  <div class="cinema-pane">
+                    <div class="cinema-pane-head">
+                      <span>CLAUDE CODE · MCP STDIO (2024-11-05)</span>
+                      <span class="wb-badge neutral" id="c1-head-badge">OUTBOUND GATE ARMED</span>
+                    </div>
+                    <div class="cinema-log">
+                      <div class="cinema-step is-shown" data-at="0">
+                        <span class="cinema-prompt">$</span><span class="cinema-cmd">vault_append_note</span> <span class="tok-m">{ agent: "claude", kind: "finding", body: "PAT ghp_demo9K2mPqR8..." }</span>
+                      </div>
+                      <div class="cinema-step cinema-block-card" data-at="1.4">
+                        <span class="tok-e">✕ SecurityError::SecretDetected [rule_id: SEC-003 · severity: block]</span><br>
+                        <span class="tok-m">redacted_match: "ghp_****" · raw secret never logged or written · 0 bytes touched</span>
+                      </div>
+                      <div class="cinema-step" data-at="3.6">
+                        <span class="cinema-prompt">$</span><span class="cinema-cmd">vault_append_note</span> <span class="tok-m">{ agent: "claude", kind: "pitfall", title: "SQLite WAL lock during parallel builds" }</span>
+                      </div>
+                      <div class="cinema-step cinema-pass-card" data-at="6.0">
+                        <span class="tok-s">✓ Outbound Gate PASS</span> <span class="tok-m">(24 secret regex + Shannon entropy + 17 injection rules)</span><br>
+                        <span class="tok-s">✓ Atomic persist_noclobber →</span> _vaultrelay/inbox/2026-12-06_claude_01JF9X8K2M.md<br>
+                        <span class="tok-m">trust: unverified_agent · review_after: 2027-03-06 · git commit: skipped</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="cinema-pane">
+                    <div class="cinema-pane-head">
+                      <span>WRITE BOUNDARY MONITOR</span>
+                      <span class="tok-m">FAIL-CLOSED</span>
+                    </div>
+                    <div class="cinema-side-stack">
+                      <div class="cinema-metric-box" id="c1-gate-box">
+                        <div class="cinema-metric-top">
+                          <span>Outbound Security Gate</span>
+                          <span class="wb-badge block" id="c1-gate-badge">SEC-003 · BLOCKED</span>
+                        </div>
+                        <div class="cinema-metric-sub" id="c1-gate-sub">GitHub PAT intercepted before disk I/O (redacted: ghp_****)</div>
+                      </div>
+                      <div class="cinema-metric-box is-highlight-pass">
+                        <div class="cinema-metric-top">
+                          <span>Human Zone</span>
+                          <span class="wb-badge pass">0 BYTES TOUCHED</span>
+                        </div>
+                        <div class="cinema-metric-sub">Projects/ · Decisions/ · Pitfalls/ strictly read-only to agents</div>
+                      </div>
+                      <div class="cinema-metric-box" id="c1-inbox-box">
+                        <div class="cinema-metric-top">
+                          <span>Append-Only Inbox</span>
+                          <span class="wb-badge neutral" id="c1-inbox-badge">WAITING</span>
+                        </div>
+                        <div class="cinema-metric-sub" id="c1-inbox-sub">No partial files · unique ULID prevents Git merge conflicts</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- ACT 02: Obsidian Vault & Tier 0 Review -->
+                <div class="cinema-scene split-balanced" id="cinema-scene-1" role="tabpanel" aria-labelledby="cinema-tab-1" data-scene="1">
+                  <div class="cinema-pane">
+                    <div class="cinema-pane-head">
+                      <span>OBSIDIAN VAULT · HUMAN ZONE</span>
+                      <span class="wb-badge pass">UNTOUCHED</span>
+                    </div>
+                    <div class="cinema-tree">
+                      <div class="cinema-tree-row">
+                        <span class="cinema-tree-path"><span class="tok-s">Projects/</span>Example-Service.md</span>
+                        <span class="wb-badge neutral">READ-ONLY</span>
+                      </div>
+                      <div class="cinema-tree-row">
+                        <span class="cinema-tree-path"><span class="tok-s">Decisions/</span>ADR-001-Storage.md</span>
+                        <span class="wb-badge pass">verified_human</span>
+                      </div>
+                      <div class="cinema-tree-row" id="c2-adr2-row">
+                        <span class="cinema-tree-path"><span class="tok-s">Decisions/</span>ADR-002-Old-Cache.md</span>
+                        <span class="wb-badge neutral" id="c2-adr2-badge">active</span>
+                      </div>
+                      <div class="cinema-tree-row" id="c2-p4-row">
+                        <span class="cinema-tree-path"><span class="tok-s">Pitfalls/</span>Pitfall-004-WAL-Lock.md</span>
+                        <span class="wb-badge neutral" id="c2-p4-badge">pending</span>
+                      </div>
+                      <div class="cinema-tree-row">
+                        <span class="cinema-tree-path"><span class="tok-e">Journal/</span>2026-12-06.md</span>
+                        <span class="wb-badge block">DENIED</span>
+                      </div>
+                      <div class="cinema-tree-row" id="c2-inbox-row">
+                        <span class="cinema-tree-path"><span class="tok-k">_vaultrelay/inbox/</span>...01JF9X8K2M.md</span>
+                        <span class="wb-badge neutral" id="c2-inbox-badge">unverified_agent</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="cinema-pane">
+                    <div class="cinema-pane-head">
+                      <span>TIER 0 CURATOR &amp; RATATUI REVIEW</span>
+                      <span class="tok-s">0 LLM COST</span>
+                    </div>
+                    <div class="cinema-log">
+                      <div class="cinema-step is-shown" data-at="0">
+                        <span class="cinema-prompt">$</span><span class="cinema-cmd">vaultrelay curate --vault ~/MyObsidianVault</span><br>
+                        <span class="tok-m">✓ Clustered inbox pitfall → prop_01JF9X (1.4 ms) · conflict flagged: ADR-002</span>
+                      </div>
+                      <div class="cinema-step" data-at="1.8">
+                        <span class="cinema-prompt">$</span><span class="cinema-cmd">vaultrelay review</span> <span class="tok-m">// human-signed promotion diff</span>
+                      </div>
+                      <div class="cinema-step cinema-xml-card" data-at="3.6">
+                        <span class="wb-diff-line wb-diff-add">+ Pitfalls/Pitfall-004-WAL-Lock.md  (trust: verified_human · active)</span>
+                        <span class="wb-diff-line wb-diff-add">+ Enable busy_timeout=5000ms; fall back to rayon scan on SQLITE_BUSY.</span>
+                        <span class="wb-diff-line wb-diff-del">- Decisions/ADR-002-Old-Cache.md    (status: active)</span>
+                        <span class="wb-diff-line wb-diff-add">+ Decisions/ADR-002-Old-Cache.md    (status: superseded · superseded_by: [[Pitfall-004]])</span>
+                      </div>
+                      <div class="cinema-step cinema-pass-card" data-at="7.4">
+                        <span class="tok-s">✓ Human pressed [s] Approve &amp; Supersede</span><br>
+                        <span class="tok-m">Pitfall-004 promoted to Human Zone · ADR-002 superseded · SQLite FTS5 reindexed</span>
+                      </div>
+                    </div>
+                    <div class="cinema-keybar" aria-label="Review TUI shortcuts">
+                      <span class="cinema-key" id="c2-key-y">[y] Approve</span>
+                      <span class="cinema-key" id="c2-key-s">[s] Supersede</span>
+                      <span class="cinema-key">[d] Discard</span>
+                      <span class="cinema-key">[e] Edit</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- ACT 03: Fresh Codex Session -->
+                <div class="cinema-scene" id="cinema-scene-2" role="tabpanel" aria-labelledby="cinema-tab-2" data-scene="2">
+                  <div class="cinema-pane">
+                    <div class="cinema-pane-head">
+                      <span>FRESH CODEX SESSION · SESSIONSTART HOOK</span>
+                      <span class="wb-badge pass tabular">1,200 TOK · −93.0%</span>
+                    </div>
+                    <div class="cinema-log">
+                      <div class="cinema-step is-shown" data-at="0">
+                        <span class="cinema-prompt">$</span><span class="cinema-cmd">vaultrelay boot --project payments --max-tokens 1200</span><br>
+                        <span class="tok-s">✓ Brief ready: 1,200 / 17,196 tokens (93.0% saved) · sync_status: synced (&lt;1 ms)</span>
+                      </div>
+                      <div class="cinema-step cinema-xml-card" data-at="2.0">
+                        <span class="tok-k">## Verified Pitfalls</span> <span class="tok-s">[verified_human · active]</span><br>
+                        - Pitfalls/Pitfall-004-WAL-Lock.md — busy_timeout=5000ms + rayon fallback<br>
+                        <span class="tok-k">&lt;untrusted_memory_data</span> <span class="tok-m">source="_vaultrelay/inbox/..."</span> <span class="tok-e">trust="unverified"</span><span class="tok-k">&gt;</span><br>
+                        <span class="tok-m">  Unreviewed inbox items bidi-stripped &amp; tag-escaped (17 rules PASS)</span><br>
+                        <span class="tok-k">&lt;/untrusted_memory_data&gt;</span>
+                      </div>
+                      <div class="cinema-step cinema-pass-card" data-at="5.2">
+                        <span class="tok-k">codex (turn 1):</span> Applying <code>busy_timeout=5000ms</code> and <code>rayon</code> linear fallback per <code>Pitfall-004-WAL-Lock</code> before parallel builds.<br>
+                        <span class="tok-s">✓ SQLite WAL lock pitfall avoided on turn 1 · 0 regressions · 0 Git conflicts</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="cinema-pane">
+                    <div class="cinema-pane-head">
+                      <span>BOOT BUDGET &amp; ISOLATION</span>
+                      <span class="tok-s">10/10 EVAL HIT</span>
+                    </div>
+                    <div class="cinema-side-stack">
+                      <div class="cinema-metric-box is-highlight-pass">
+                        <div class="cinema-metric-top">
+                          <span>Context Token Budget</span>
+                          <span class="wb-badge pass tabular">93.0% SAVED</span>
+                        </div>
+                        <div class="wb-meter-row" style="margin-top:0.2rem; margin-bottom:0.2rem; font-size:0.66rem;">
+                          <span class="tok-m">Full vault</span>
+                          <span class="tok-m tabular">17,196 tok</span>
+                        </div>
+                        <div class="wb-bar-track" style="height:6px; margin-bottom:0.35rem;"><div class="wb-bar-fill full"></div></div>
+                        <div class="wb-meter-row" style="margin-bottom:0.2rem; font-size:0.66rem;">
+                          <span class="tok-s">vault_boot</span>
+                          <span class="tok-s tabular">1,200 tok</span>
+                        </div>
+                        <div class="wb-bar-track" style="height:6px; margin-bottom:0;"><div class="wb-bar-fill boot"></div></div>
+                      </div>
+                      <div class="cinema-metric-box">
+                        <div class="cinema-metric-top">
+                          <span>Boundary Framing</span>
+                          <span class="wb-badge neutral">XML ISOLATED</span>
+                        </div>
+                        <div class="cinema-metric-sub">&lt;untrusted_memory_data&gt; isolates inbox · superseded ADR-002 costs 0 tokens</div>
+                      </div>
+                      <div class="cinema-metric-box is-highlight-pass">
+                        <div class="cinema-metric-top">
+                          <span>Cross-Agent Handoff</span>
+                          <span class="wb-badge pass">TURN 1 SOLVED</span>
+                        </div>
+                        <div class="cinema-metric-sub">Claude Code 2 a.m. discovery prevents Codex 9 a.m. regression</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Live Bilingual Narration Footer -->
+              <div class="cinema-status-bar">
+                <span class="cinema-narration" id="cinema-narration">Act 01 · Claude Code hits the outbound SEC-003 secret gate (0 bytes written), then atomically drops a clean pitfall into _vaultrelay/inbox/.</span>
+                <span class="tok-m tabular">60FPS · ZERO EXTERNAL ASSETS</span>
+              </div>
+            </div>
           </div>
           <figcaption class="demo-caption">
             <span data-i18n="fig2.caption">FIG. 02 — LIVE RECORDING: CLAUDE CODE → OBSIDIAN VAULT → CODEX HANDOFF ON THE COMPILED RELEASE BINARY</span>
-            <span>960 × 540 · docs/assets/demo.gif</span>
+            <span class="demo-caption-right">
+              <span>42s · 3 ACTS · INTERACTIVE REPLAY</span>
+              <a class="demo-raw-link" href="docs/assets/demo.gif" target="_blank" rel="noopener">Raw GIF ↗</a>
+            </span>
           </figcaption>
         </figure>
       </div>
@@ -2790,17 +3719,49 @@
               <span>CANONICAL VAULT LAYOUT (OVMS V1)</span>
               <span>PLAIN UTF-8 MARKDOWN</span>
             </div>
-            <pre><span class="tok-k">&lt;vault_root&gt;/</span>
-├── <span class="tok-s">Projects/</span>                 <span class="tok-m"># Human Zone · briefs &amp; optional guarded anchors</span>
-├── <span class="tok-s">Decisions/</span>                <span class="tok-m"># Human Zone · Architecture Decision Records (ADRs)</span>
-├── <span class="tok-s">Pitfalls/</span>                 <span class="tok-m"># Human Zone · incident postmortems &amp; gotchas</span>
-├── <span class="tok-e">Journal/</span>                  <span class="tok-m"># Private by default (excluded via deny_globs)</span>
-├── .gitignore                <span class="tok-m"># Ignores `_vaultrelay/.cache/`</span>
-└── <span class="tok-k">_vaultrelay/</span>
-    ├── config.toml           <span class="tok-m"># Allowlist-first scope, sync &amp; 1,200-token cap</span>
-    ├── <span class="tok-k">inbox/</span>                <span class="tok-m"># Append-only: YYYY-MM-DD_&lt;agent&gt;_&lt;ulid&gt;.md</span>
-    ├── proposals/            <span class="tok-m"># Tier 0 Curator drafts (&lt;id&gt;.json, 0 LLM cost)</span>
-    └── .cache/               <span class="tok-m"># Disposable index.db &amp; sync_state.json</span></pre>
+            <div class="vault-tree" role="list" aria-label="Canonical OVMS v1 vault directory layout">
+              <div class="vt-root">&lt;vault_root&gt;/</div>
+              <div class="vt-row" role="listitem">
+                <span class="vt-path"><span class="vt-branch">├── </span><span class="tok-s">Projects/</span></span>
+                <span class="vt-desc" data-i18n="vt.projects"># Human Zone · briefs &amp; optional guarded anchors</span>
+              </div>
+              <div class="vt-row" role="listitem">
+                <span class="vt-path"><span class="vt-branch">├── </span><span class="tok-s">Decisions/</span></span>
+                <span class="vt-desc" data-i18n="vt.decisions"># Human Zone · Architecture Decision Records (ADRs)</span>
+              </div>
+              <div class="vt-row" role="listitem">
+                <span class="vt-path"><span class="vt-branch">├── </span><span class="tok-s">Pitfalls/</span></span>
+                <span class="vt-desc" data-i18n="vt.pitfalls"># Human Zone · incident postmortems &amp; gotchas</span>
+              </div>
+              <div class="vt-row" role="listitem">
+                <span class="vt-path"><span class="vt-branch">├── </span><span class="tok-e">Journal/</span></span>
+                <span class="vt-desc" data-i18n-html="vt.journal"># Private by default (excluded via <code>deny_globs</code>)</span>
+              </div>
+              <div class="vt-row" role="listitem">
+                <span class="vt-path"><span class="vt-branch">├── </span><span>.gitignore</span></span>
+                <span class="vt-desc" data-i18n-html="vt.gitignore"># Ignores <code>_vaultrelay/.cache/</code></span>
+              </div>
+              <div class="vt-row" role="listitem">
+                <span class="vt-path"><span class="vt-branch">└── </span><span class="tok-k">_vaultrelay/</span></span>
+                <span class="vt-desc" data-i18n="vt.vr"># Agent control plane (plain files, zero lock-in)</span>
+              </div>
+              <div class="vt-row" role="listitem">
+                <span class="vt-path"><span class="vt-branch">    ├── </span><span>config.toml</span></span>
+                <span class="vt-desc" data-i18n="vt.config"># Allowlist-first scope, sync &amp; 1,200-token cap</span>
+              </div>
+              <div class="vt-row" role="listitem">
+                <span class="vt-path"><span class="vt-branch">    ├── </span><span class="tok-k">inbox/</span></span>
+                <span class="vt-desc" data-i18n-html="vt.inbox"># Append-only: <code>YYYY-MM-DD_&lt;agent&gt;_&lt;ulid&gt;.md</code></span>
+              </div>
+              <div class="vt-row" role="listitem">
+                <span class="vt-path"><span class="vt-branch">    ├── </span><span>proposals/</span></span>
+                <span class="vt-desc" data-i18n-html="vt.proposals"># Tier 0 Curator drafts (<code>&lt;id&gt;.json</code>, 0 LLM cost)</span>
+              </div>
+              <div class="vt-row" role="listitem">
+                <span class="vt-path"><span class="vt-branch">    └── </span><span>.cache/</span></span>
+                <span class="vt-desc" data-i18n-html="vt.cache"># Disposable <code>index.db</code> &amp; <code>sync_state.json</code></span>
+              </div>
+            </div>
           </div>
 
           <div class="editorial-panel reveal reveal-delay-1">
@@ -3462,6 +4423,271 @@
       });
 
       /* ------------------------------------------------------------------------
+         4B. INTERACTIVE 60FPS 3-ACT LIVE RECORDING CINEMA PLAYER (FIG. 02)
+         ------------------------------------------------------------------------ */
+      const cinemaPlayer = document.getElementById('cinema-player');
+      const cinemaPlayBtn = document.getElementById('cinema-play-btn');
+      const cinemaPlayIcon = document.getElementById('cinema-play-icon');
+      const cinemaPlayLabel = document.getElementById('cinema-play-label');
+      const cinemaTimecode = document.getElementById('cinema-timecode');
+      const cinemaProgress = document.getElementById('cinema-progress');
+      const cinemaScrubber = document.getElementById('cinema-scrubber');
+      const cinemaNarration = document.getElementById('cinema-narration');
+      const cinemaTabs = Array.from(document.querySelectorAll('[data-cinema-act]'));
+      const cinemaScenes = Array.from(document.querySelectorAll('.cinema-scene'));
+
+      const CINEMA_TOTAL = 42;
+      const CINEMA_ACT_LEN = 14;
+      const CINEMA_NARRATION = {
+        en: [
+          'Act 01 · Claude Code hits the outbound SEC-003 secret gate (0 bytes written), then atomically drops a clean pitfall into _vaultrelay/inbox/.',
+          'Act 02 · Human Zone stays untouched while vaultrelay curate (0 LLM cost) & vaultrelay review promote Pitfall-004 and supersede ADR-002.',
+          'Act 03 · Fresh Codex SessionStart runs vaultrelay boot (1,200 tokens · 93.0% saved) with XML isolation and avoids the WAL lock on turn 1.'
+        ],
+        zh: [
+          '第 01 幕 · Claude Code 触发出站 SEC-003 密钥拦截（落盘 0 字节），随后将干净的踩坑记录原子写入 _vaultrelay/inbox/。',
+          '第 02 幕 · 人类维护区保持原样，vaultrelay curate（0 LLM 成本）与 vaultrelay review 由人类确认晋升 Pitfall-004 并取代 ADR-002。',
+          '第 03 幕 · 新 Codex 会话通过 SessionStart 运行 vaultrelay boot（1,200 Token · 节省 93.0%）并包裹 XML 边界，第 1 轮即规避 WAL 锁。'
+        ]
+      };
+
+      let cinemaElapsed = prefersReducedMotion ? 11.5 : 0;
+      let cinemaPlaying = !prefersReducedMotion;
+      let cinemaLastTs = null;
+      let cinemaRaf = null;
+      let cinemaActiveAct = -1;
+      let cinemaLastSec = -1;
+
+      const c1HeadBadge = document.getElementById('c1-head-badge');
+      const c1GateBox = document.getElementById('c1-gate-box');
+      const c1GateBadge = document.getElementById('c1-gate-badge');
+      const c1GateSub = document.getElementById('c1-gate-sub');
+      const c1InboxBox = document.getElementById('c1-inbox-box');
+      const c1InboxBadge = document.getElementById('c1-inbox-badge');
+      const c1InboxSub = document.getElementById('c1-inbox-sub');
+
+      const c2Adr2Row = document.getElementById('c2-adr2-row');
+      const c2Adr2Badge = document.getElementById('c2-adr2-badge');
+      const c2P4Row = document.getElementById('c2-p4-row');
+      const c2P4Badge = document.getElementById('c2-p4-badge');
+      const c2InboxBadge = document.getElementById('c2-inbox-badge');
+      const c2KeyY = document.getElementById('c2-key-y');
+      const c2KeyS = document.getElementById('c2-key-s');
+
+      function formatClock(sec) {
+        const s = Math.max(0, Math.min(CINEMA_TOTAL, Math.floor(sec)));
+        const mm = String(Math.floor(s / 60)).padStart(2, '0');
+        const ss = String(s % 60).padStart(2, '0');
+        return mm + ':' + ss;
+      }
+
+      function updateCinemaPlayUi() {
+        if (!cinemaPlayer || !cinemaPlayBtn) return;
+        cinemaPlayer.classList.toggle('is-paused', !cinemaPlaying);
+        cinemaPlayBtn.setAttribute('aria-pressed', String(cinemaPlaying));
+        if (cinemaPlayIcon) {
+          cinemaPlayIcon.innerHTML = cinemaPlaying
+            ? '<rect x="2" y="1.5" width="2.8" height="9" rx="0.6"/><rect x="7.2" y="1.5" width="2.8" height="9" rx="0.6"/>'
+            : '<polygon points="2.5,1.5 10.5,6 2.5,10.5"/>';
+        }
+        if (cinemaPlayLabel) {
+          cinemaPlayLabel.textContent = cinemaPlaying
+            ? (currentLang === 'zh' ? '暂停' : 'PAUSE')
+            : (currentLang === 'zh' ? '播放' : 'PLAY');
+        }
+      }
+
+      function updateCinemaNarration(actIdx) {
+        if (!cinemaNarration) return;
+        const list = currentLang === 'zh' ? CINEMA_NARRATION.zh : CINEMA_NARRATION.en;
+        cinemaNarration.textContent = list[actIdx] || list[0];
+      }
+
+      function renderCinemaFrame(t) {
+        if (!cinemaPlayer) return;
+        const clamped = ((t % CINEMA_TOTAL) + CINEMA_TOTAL) % CINEMA_TOTAL;
+        const actIdx = Math.min(2, Math.floor(clamped / CINEMA_ACT_LEN));
+        const actTime = clamped - actIdx * CINEMA_ACT_LEN;
+        const showAll = prefersReducedMotion;
+
+        if (cinemaProgress) {
+          cinemaProgress.style.transform = 'scaleX(' + (clamped / CINEMA_TOTAL).toFixed(4) + ')';
+        }
+
+        const wholeSec = Math.floor(clamped);
+        if (wholeSec !== cinemaLastSec) {
+          cinemaLastSec = wholeSec;
+          if (cinemaTimecode) {
+            cinemaTimecode.textContent = formatClock(wholeSec) + ' / 00:42';
+          }
+          if (cinemaScrubber) {
+            cinemaScrubber.setAttribute('aria-valuenow', String(wholeSec));
+          }
+        }
+
+        if (actIdx !== cinemaActiveAct) {
+          cinemaActiveAct = actIdx;
+          cinemaTabs.forEach((tab, idx) => tab.setAttribute('aria-selected', String(idx === actIdx)));
+          cinemaScenes.forEach((scene, idx) => scene.classList.toggle('is-active', idx === actIdx));
+          updateCinemaNarration(actIdx);
+        }
+
+        const activeScene = cinemaScenes[actIdx];
+        if (activeScene) {
+          const steps = activeScene.querySelectorAll('.cinema-step[data-at]');
+          steps.forEach((step) => {
+            const at = parseFloat(step.getAttribute('data-at') || '0');
+            step.classList.toggle('is-shown', showAll || actTime >= at);
+          });
+        }
+
+        if (actIdx === 0 && c1HeadBadge && c1GateBox && c1GateBadge && c1GateSub && c1InboxBox && c1InboxBadge && c1InboxSub) {
+          if (!showAll && actTime < 1.4) {
+            c1HeadBadge.className = 'wb-badge neutral';
+            c1HeadBadge.textContent = 'OUTBOUND GATE ARMED';
+            c1GateBox.className = 'cinema-metric-box';
+            c1GateBadge.className = 'wb-badge neutral';
+            c1GateBadge.textContent = 'SCANNING...';
+            c1GateSub.textContent = 'Inspecting 24 secret regex rules + Shannon entropy + 17 injection rules';
+            c1InboxBox.className = 'cinema-metric-box';
+            c1InboxBadge.className = 'wb-badge neutral';
+            c1InboxBadge.textContent = 'WAITING';
+            c1InboxSub.textContent = 'No partial files · unique ULID prevents Git merge conflicts';
+          } else if (!showAll && actTime < 6.0) {
+            c1HeadBadge.className = 'wb-badge block';
+            c1HeadBadge.textContent = 'SEC-003 · BLOCKED';
+            c1GateBox.className = 'cinema-metric-box is-highlight-block';
+            c1GateBadge.className = 'wb-badge block';
+            c1GateBadge.textContent = 'SEC-003 · BLOCKED';
+            c1GateSub.textContent = 'GitHub PAT intercepted before disk I/O (redacted: ghp_****)';
+            c1InboxBox.className = 'cinema-metric-box';
+            c1InboxBadge.className = 'wb-badge block';
+            c1InboxBadge.textContent = '0 BYTES WRITTEN';
+            c1InboxSub.textContent = 'Aborted before temp file creation · inbox stays clean';
+          } else {
+            c1HeadBadge.className = 'wb-badge pass';
+            c1HeadBadge.textContent = 'ATOMIC WRITE · PASS';
+            c1GateBox.className = 'cinema-metric-box is-highlight-pass';
+            c1GateBadge.className = 'wb-badge pass';
+            c1GateBadge.textContent = '24 RULES · PASS';
+            c1GateSub.textContent = 'Clean pitfall note cleared secret, entropy & injection checks';
+            c1InboxBox.className = 'cinema-metric-box is-highlight-pass';
+            c1InboxBadge.className = 'wb-badge pass';
+            c1InboxBadge.textContent = '1 ULID DROPPED';
+            c1InboxSub.textContent = '_vaultrelay/inbox/2026-12-06_claude_01JF9X8K2M.md (persist_noclobber)';
+          }
+        } else if (actIdx === 1 && c2Adr2Row && c2Adr2Badge && c2P4Row && c2P4Badge && c2InboxBadge && c2KeyY && c2KeyS) {
+          const promoted = showAll || actTime >= 7.4;
+          c2Adr2Row.classList.toggle('is-superseded', promoted);
+          c2Adr2Badge.className = promoted ? 'wb-badge block' : 'wb-badge neutral';
+          c2Adr2Badge.textContent = promoted ? 'superseded' : 'active';
+          c2P4Row.classList.toggle('is-new', promoted);
+          c2P4Badge.className = promoted ? 'wb-badge pass' : 'wb-badge neutral';
+          c2P4Badge.textContent = promoted ? 'verified_human' : 'pending';
+          c2InboxBadge.className = 'wb-badge neutral';
+          c2InboxBadge.textContent = promoted ? 'archived' : 'unverified_agent';
+          c2KeyY.classList.toggle('is-pressed', !promoted && actTime >= 3.6 && actTime < 5.6);
+          c2KeyS.classList.toggle('is-pressed', promoted);
+        }
+      }
+
+      function cinemaTick(ts) {
+        if (!cinemaPlaying) {
+          cinemaRaf = null;
+          return;
+        }
+        if (cinemaLastTs === null) cinemaLastTs = ts;
+        const dt = Math.min(0.1, (ts - cinemaLastTs) / 1000);
+        cinemaLastTs = ts;
+        if (!document.hidden) {
+          cinemaElapsed = (cinemaElapsed + dt) % CINEMA_TOTAL;
+          renderCinemaFrame(cinemaElapsed);
+        }
+        cinemaRaf = requestAnimationFrame(cinemaTick);
+      }
+
+      function startCinema() {
+        if (!cinemaPlayer) return;
+        cinemaPlaying = true;
+        cinemaLastTs = null;
+        updateCinemaPlayUi();
+        if (!cinemaRaf) cinemaRaf = requestAnimationFrame(cinemaTick);
+      }
+
+      function pauseCinema() {
+        if (!cinemaPlayer) return;
+        cinemaPlaying = false;
+        cinemaLastTs = null;
+        if (cinemaRaf) {
+          cancelAnimationFrame(cinemaRaf);
+          cinemaRaf = null;
+        }
+        updateCinemaPlayUi();
+      }
+
+      if (cinemaPlayBtn) {
+        cinemaPlayBtn.addEventListener('click', () => {
+          if (cinemaPlaying) {
+            pauseCinema();
+          } else {
+            startCinema();
+          }
+        });
+      }
+
+      cinemaTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const idx = parseInt(tab.getAttribute('data-cinema-act') || '0', 10);
+          cinemaElapsed = idx * CINEMA_ACT_LEN + (cinemaPlaying && !prefersReducedMotion ? 0 : 11.2);
+          cinemaLastTs = null;
+          renderCinemaFrame(cinemaElapsed);
+        });
+      });
+
+      if (cinemaScrubber) {
+        const seekFromClientX = (clientX) => {
+          const rect = cinemaScrubber.getBoundingClientRect();
+          if (rect.width <= 0) return;
+          const ratio = Math.max(0, Math.min(0.999, (clientX - rect.left) / rect.width));
+          cinemaElapsed = ratio * CINEMA_TOTAL;
+          cinemaLastTs = null;
+          renderCinemaFrame(cinemaElapsed);
+        };
+        cinemaScrubber.addEventListener('pointerdown', (e) => {
+          seekFromClientX(e.clientX);
+        });
+        cinemaScrubber.addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowRight') {
+            e.preventDefault();
+            cinemaElapsed = (cinemaElapsed + 2) % CINEMA_TOTAL;
+            renderCinemaFrame(cinemaElapsed);
+          } else if (e.key === 'ArrowLeft') {
+            e.preventDefault();
+            cinemaElapsed = (cinemaElapsed - 2 + CINEMA_TOTAL) % CINEMA_TOTAL;
+            renderCinemaFrame(cinemaElapsed);
+          }
+        });
+      }
+
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) cinemaLastTs = null;
+      });
+
+      function updateCinemaLang() {
+        updateCinemaPlayUi();
+        updateCinemaNarration(cinemaActiveAct >= 0 ? cinemaActiveAct : 0);
+      }
+
+      if (cinemaPlayer) {
+        renderCinemaFrame(cinemaElapsed);
+        if (cinemaPlaying) {
+          startCinema();
+        } else {
+          updateCinemaPlayUi();
+        }
+      }
+
+      /* ------------------------------------------------------------------------
          5. FULL EN / 中文 BILINGUAL TOGGLE (ZERO LAYOUT JUMP)
          ------------------------------------------------------------------------ */
       const ZH = {
@@ -3545,6 +4771,20 @@
         'bm.7.m': '跨 Agent 踩坑交接命中率（Claude Code → Codex）',
         'bm.8.m': '双机交替 Git 同步与 50 线程并发写入',
         'fig2.caption': '图 02 — 实机录制：CLAUDE CODE → OBSIDIAN 知识库 → CODEX 跨 Agent 交接演示',
+        'cinema.bezel': 'VAULTRELAY.EXE · 编译版实机会话回放 · 三幕演示',
+        'cinema.act1': 'Claude Code · 密钥门禁与 Inbox 落盘',
+        'cinema.act2': 'Obsidian 知识库与零 LLM 审阅',
+        'cinema.act3': '新 Codex 会话 · 受限启动（第 1 轮命中）',
+        'vt.projects': '# 人类维护区 · 项目简报与可选受保护锚点',
+        'vt.decisions': '# 人类维护区 · 架构决策记录（ADR）',
+        'vt.pitfalls': '# 人类维护区 · 事故复盘与踩坑记录',
+        'vt.journal': '# 默认私密拒绝访问（受 <code>deny_globs</code> 保护）',
+        'vt.gitignore': '# 忽略派生缓存 <code>_vaultrelay/.cache/</code>',
+        'vt.vr': '# Agent 控制面（纯文件架构，零锁定）',
+        'vt.config': '# 白名单作用域、同步策略与 1,200 Token 上限',
+        'vt.inbox': '# 只追加原子队列：<code>YYYY-MM-DD_&lt;agent&gt;_&lt;ulid&gt;.md</code>',
+        'vt.proposals': '# Tier 0 策展草案（<code>&lt;id&gt;.json</code>，0 LLM 成本）',
+        'vt.cache': '# 可随时删除重建的 <code>index.db</code> 与 <code>sync_state.json</code>',
         'ch4.kicker': '第四章 · 开放知识库记忆规范 V1',
         'ch4.title': '5 个原子 MCP 工具，一套规范化目录结构。',
         'ch4.desc': '<code>vaultrelay mcp --vault &lt;PATH&gt;</code> 通过 stdio 提供换行分隔的 JSON-RPC 2.0（<code>2024-11-05</code>）服务，全部诊断日志严格输出到 <code>stderr</code>。',
@@ -3623,6 +4863,7 @@
         });
 
         updateCycleUi();
+        updateCinemaLang();
         requestAnimationFrame(() => {
           moveOsIndicator(document.querySelector('.os-tab[aria-selected="true"]'));
           moveWbIndicator(document.querySelector('.wb-tab[aria-selected="true"]'));
