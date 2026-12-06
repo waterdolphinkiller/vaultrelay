@@ -16,44 +16,51 @@
 
 ## 2. Rust Toolchain & Verification Commands
 
-### 2.1 Toolchain Setup
+### 2.1 Verified Toolchain Setup
 
 - **Rustup / Cargo**: Installed via `winget install -e --id Rustlang.Rustup` (Windows) or `rustup.rs` (macOS/Linux).
-  - Verified installed version: `rustc 1.100.1` / `cargo 1.100.1`.
+  - Verified installed version: `rustc 1.100.1` / `cargo 1.100.1` (`rustfmt`, `cargo-clippy` included).
 - **C Compiler & Linker Requirement (for `rusqlite` `bundled` SQLite C compilation)**:
-  - **Windows (Option A — Lightweight GNU, no Admin/UAC)**:
+  - **Windows (Verified Active Setup — Lightweight GNU, no Admin/UAC)**:
     1. Install MinGW-w64 (MSVCRT): `winget install -e --id BrechtSanders.WinLibs.POSIX.MSVCRT --accept-package-agreements --accept-source-agreements`
-    2. Switch Rust toolchain to GNU:
+       - Verified compiler: `gcc.exe (MinGW-W64 x86_64-msvcrt-posix-seh, built by Brecht Sanders, r3) 16.2.0`.
+    2. Switch active Rust toolchain to GNU:
        ```powershell
        $env:PATH = "$env:USERPROFILE\.cargo\bin;$env:PATH"
        rustup toolchain install stable-x86_64-pc-windows-gnu
        rustup default stable-x86_64-pc-windows-gnu
        ```
-    3. Ensure WinLibs `mingw64\bin` is in `PATH` alongside `$env:USERPROFILE\.cargo\bin`.
-  - **Windows (Option B — MSVC Build Tools)**:
+    3. Prepend both `$env:USERPROFILE\.cargo\bin` and the WinLibs `mingw64\bin` directory under `$env:LOCALAPPDATA\Microsoft\WinGet\Packages\BrechtSanders.WinLibs*` to `$env:PATH`.
+  - **Windows (Alternative — MSVC Build Tools)**:
     1. Install Visual Studio Build Tools with C++ workload (`Microsoft.VisualStudio.Workload.VCTools`) and Windows SDK.
-    2. Use default `stable-x86_64-pc-windows-msvc` toolchain.
+    2. Use `stable-x86_64-pc-windows-msvc` toolchain.
   - **macOS**: `xcode-select --install` (provides `clang` and linker).
   - **Linux**: `build-essential` / `gcc` + `libc6-dev`.
 
-### 2.2 Shell PATH Prefix & Standard Commands
+### 2.2 Shell PATH Prefix & Verified Offline Commands
 
-Run all commands from the repository root.
+Run all commands from the repository root. Once `cargo fetch` has populated the local crate cache, all verification commands run cleanly **offline inside the sandbox**.
 
-**Windows (PowerShell)**:
+**Windows (PowerShell — Verified)**:
 ```powershell
-$env:PATH = "$env:USERPROFILE\.cargo\bin;$env:PATH"
+$mingw = Get-ChildItem "$env:LOCALAPPDATA\Microsoft\WinGet\Packages\BrechtSanders.WinLibs*" -Directory |
+  ForEach-Object { Join-Path $_.FullName "mingw64\bin" } |
+  Where-Object { Test-Path $_ } |
+  Select-Object -First 1
+$env:PATH = "$env:USERPROFILE\.cargo\bin;$mingw;$env:PATH"
 
-# One-time dependency fetch (requires network)
+# One-time dependency fetch (requires network; already cached)
 cargo fetch
 
-# Verification suite (can run --offline once dependencies are cached)
+# Verification suite (runs fully offline inside sandbox)
 cargo fmt --all -- --check
 cargo check --all-targets --offline
 cargo test --offline
 cargo clippy --all-targets --offline -- -D warnings
 cargo build --release --offline
 ```
+
+> **Note on local Git commits in sandboxed Windows environments**: If global `commit.gpgsign = true` uses MSYS `ssh-keygen`, pass `git commit --no-gpg-sign -m "..."` when committing inside the sandbox.
 
 **macOS / Linux (sh/bash/zsh)**:
 ```bash

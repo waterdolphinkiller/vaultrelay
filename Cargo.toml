@@ -37,6 +37,10 @@ toml = "0.8"
 ulid = "1.1"
 walkdir = "2.5"
 
+[lints.cargo]
+# Dependencies are pre-frozen in Phase 1 for parallel Phase 2 coders; remove in Phase 3 once all modules are wired.
+unused_dependencies = "allow"
+
 [profile.release]
 opt-level = "z"
 lto = true
