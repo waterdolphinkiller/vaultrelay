@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: GitHub Discussions (Q&A & Vault Workflows)
+    url: https://github.com/waterdolphinkiller/vaultrelay/discussions
+    about: Ask usage questions, share Obsidian + AI agent workflows, or brainstorm ideas with the community.
+  - name: Security Vulnerability Disclosure
+    url: https://github.com/waterdolphinkiller/vaultrelay/security/advisories/new
+    about: Privately report a security vulnerability in VaultRelay without opening a public issue.
