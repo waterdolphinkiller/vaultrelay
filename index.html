@@ -1,0 +1,3656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VaultRelay — Shared Local Obsidian Memory for Claude Code, Codex &amp; MCP Agents</title>
+  <meta name="description" content="Share one local Obsidian Markdown vault safely across Claude Code, Codex, and MCP coding agents. Single 3.33 MB Rust binary, 10.16 ms P99 bilingual FTS5 search, 93.0% boot token savings, bidirectional security gates, and zero Git conflicts.">
+  <meta name="author" content="waterdolphinkiller">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#F6F4EF">
+  <link rel="canonical" href="https://waterdolphinkiller.github.io/vaultrelay/">
+  <link rel="alternate" type="text/plain" href="llms.txt" title="LLM Context for AI Agents">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="VaultRelay">
+  <meta property="og:url" content="https://waterdolphinkiller.github.io/vaultrelay/">
+  <meta property="og:title" content="VaultRelay — Give Every AI Agent One Memory, Without Surrendering Your Vault">
+  <meta property="og:description" content="Single 3.33 MB Rust binary turning your local Obsidian vault into a human-sovereign shared memory layer for Claude Code, Codex, and MCP agents. 10.16 ms P99 search, 93.0% token savings, 0 Git conflicts.">
+  <meta property="og:image" content="https://waterdolphinkiller.github.io/vaultrelay/docs/assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="VaultRelay — Open Vault Memory Spec v1: 3.33 MB Rust binary, 10.16 ms P99 search, 93.0% token savings, 0 Git conflicts">
+  <meta property="article:modified_time" content="2026-12-06T00:00:00Z">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="VaultRelay — Local Shared Obsidian Memory for AI Coding Agents">
+  <meta name="twitter:description" content="Single 3.33 MB Rust binary · 10.16 ms P99 bilingual search · 93.0% token savings · 24 secret regex rules + entropy · 17 injection rules · 0 Git conflicts.">
+  <meta name="twitter:image" content="https://waterdolphinkiller.github.io/vaultrelay/docs/assets/og-card.png">
+
+  <!-- Inline SVG Favicon (Zero 404s) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23181816'/%3E%3Crect x='2.5' y='2.5' width='27' height='27' rx='4' fill='none' stroke='%23B84A27' stroke-width='1.5'/%3E%3Cpath d='M9.5 10.5L16 22.5L22.5 10.5' fill='none' stroke='%23F6F4EF' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='16' cy='10.5' r='2' fill='%23B84A27'/%3E%3C/svg%3E">
+
+  <!-- Editorial Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Structured Data (@graph: SoftwareApplication + TechArticle + FAQPage + HowTo) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://waterdolphinkiller.github.io/vaultrelay/#software",
+        "name": "VaultRelay",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "macOS, Linux, Windows",
+        "softwareVersion": "0.1.0",
+        "datePublished": "2026-12-06",
+        "dateModified": "2026-12-06",
+        "license": "https://github.com/waterdolphinkiller/vaultrelay/blob/main/LICENSE-MIT",
+        "url": "https://waterdolphinkiller.github.io/vaultrelay/",
+        "downloadUrl": "https://github.com/waterdolphinkiller/vaultrelay/releases",
+        "codeRepository": "https://github.com/waterdolphinkiller/vaultrelay",
+        "programmingLanguage": "Rust",
+        "fileSize": "3.33 MB",
+        "description": "Cross-platform single-binary Rust CLI, stdio JSON-RPC 2.0 MCP server (2024-11-05), and Agent Hooks tool that lets Claude Code, Codex, and MCP coding agents safely share a local Obsidian Markdown vault under the Open Vault Memory Specification (OVMS v1).",
+        "featureList": [
+          "3.33 MB single static Rust binary with bundled SQLite FTS5",
+          "Three-layer write defense: read-only Human Zone, append-only ULID inbox, SHA-256 etag guarded anchors",
+          "Bidirectional security gates: 24 secret regex rules + Shannon entropy and 17 prompt-injection rules with XML boundary framing",
+          "Bilingual English and CJK FTS5 + RRF search (100.0% Top-5 recall, 0.57 ms P50, 10.16 ms P99)",
+          "Strict 1,200-token active-only boot brief saving 93.0% of vault context tokens",
+          "Zero-LLM Tier 0 Curator and interactive ratatui review TUI",
+          "Byte-for-byte SHA-256 verified rollback of Claude Code and Codex client configs"
+        ],
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "waterdolphinkiller",
+          "url": "https://github.com/waterdolphinkiller"
+        }
+      },
+      {
+        "@type": "TechArticle",
+        "@id": "https://waterdolphinkiller.github.io/vaultrelay/#article",
+        "headline": "VaultRelay & Open Vault Memory Spec v1: Human-Sovereign Shared Memory for AI Coding Agents",
+        "description": "Architectural specification, bidirectional security model, and verified performance benchmarks for sharing a local Obsidian Markdown vault across Claude Code, Codex, and MCP clients.",
+        "datePublished": "2026-12-06",
+        "dateModified": "2026-12-06",
+        "inLanguage": "en",
+        "mainEntityOfPage": "https://waterdolphinkiller.github.io/vaultrelay/",
+        "image": "https://waterdolphinkiller.github.io/vaultrelay/docs/assets/og-card.png",
+        "author": {
+          "@type": "Person",
+          "name": "waterdolphinkiller",
+          "url": "https://github.com/waterdolphinkiller"
+        },
+        "about": {
+          "@id": "https://waterdolphinkiller.github.io/vaultrelay/#software"
+        }
+      },
+      {
+        "@type": "HowTo",
+        "@id": "https://waterdolphinkiller.github.io/vaultrelay/#quickstart",
+        "name": "Install VaultRelay and Connect Claude Code and Codex in 30 Seconds",
+        "description": "Zero-compilation setup to install the prebuilt 3.33 MB VaultRelay static binary, initialize a local Obsidian vault, and verify security and search health.",
+        "totalTime": "PT30S",
+        "step": [
+          {
+            "@type": "HowToStep",
+            "position": 1,
+            "name": "Install the prebuilt static binary",
+            "text": "Run curl -fsSL https://raw.githubusercontent.com/waterdolphinkiller/vaultrelay/main/scripts/install.sh | sh on macOS/Linux, or irm https://raw.githubusercontent.com/waterdolphinkiller/vaultrelay/main/scripts/install.ps1 | iex on Windows PowerShell. Both scripts verify SHA256SUMS.txt."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 2,
+            "name": "Initialize your vault and snapshot client configs",
+            "text": "Run vaultrelay init ~/MyObsidianVault --scope Projects,Decisions,Pitfalls to scaffold _vaultrelay/config.toml, snapshot existing ~/.claude/settings.json and ~/.codex/config.toml to ~/.vaultrelay/backups/, and wire up MCP and hooks."
+          },
+          {
+            "@type": "HowToStep",
+            "position": 3,
+            "name": "Verify health and build the bilingual FTS5 index",
+            "text": "Run vaultrelay doctor --vault ~/MyObsidianVault and vaultrelay index --vault ~/MyObsidianVault to confirm scope hygiene, FTS5 readiness, and test a 1,200-token boot brief."
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://waterdolphinkiller.github.io/vaultrelay/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is VaultRelay and how does it connect Claude Code and Codex to Obsidian?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "VaultRelay is a single 3.33 MB cross-platform Rust binary that provides a CLI, a newline-delimited JSON-RPC 2.0 MCP server (2024-11-05) with five focused tools (vault_boot, vault_search, vault_read, vault_append_note, vault_whoami_diff), and lifecycle hooks. It lets Claude Code, Codex, and any MCP client read and append to one local Obsidian Markdown folder under strict write boundaries."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can an AI agent accidentally overwrite or delete my existing Obsidian notes?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. VaultRelay enforces a three-layer write defense: Layer 1 keeps your Human Zone (Projects/, Decisions/, Pitfalls/, Journal/) strictly read-only to agents; Layer 2 routes default agent writes to append-only ULID files under _vaultrelay/inbox/ using atomic persist_noclobber; Layer 3 only permits appends inside explicit <!-- agent-notes:start --> and <!-- agent-notes:end --> anchors with a matching SHA-256 etag while preserving human bytes identically."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does VaultRelay prevent API keys, tokens, or prompt injections from polluting my vault?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "VaultRelay enforces bidirectional security gates. On write, 24 secret regex detectors plus Shannon entropy scanning (25/25 red-team cases blocked with zero raw echoes) and 17 prompt-injection rules abort poisoned writes before disk I/O. On read, boot, and diff, all _vaultrelay/inbox/ notes are unconditionally treated as unverified_agent, stripped of Unicode bidi overrides, neutralized against tag breakouts, and wrapped in <untrusted_memory_data trust=\"unverified\">."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does bilingual English and Chinese (CJK) search work without external services?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "VaultRelay compiles SQLite FTS5 directly into its 3.33 MB binary with a dual-table index: fts_en using porter unicode61, fts_cjk using trigram tokenization, and a parameterized LIKE fallback for 2-character CJK queries, combined via Reciprocal Rank Fusion (RRF) and 1-hop [[wikilink]] boost. In a 2,000-note bilingual benchmark across 50 mixed queries, it achieved 50/50 (100.0%) Top-5 recall at 0.57 ms P50 and 10.16 ms P99."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens if I want to undo Claude Code or Codex config changes?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Before vaultrelay init modifies ~/.claude/settings.json or ~/.codex/config.toml, it snapshots the original files into ~/.vaultrelay/backups/<timestamp>/. Running vaultrelay rollback restores those files byte-for-byte with SHA-256 verification. You can also pass --no-hooks during init to register MCP only."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does VaultRelay send any data to the cloud or require an LLM API key?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Never. VaultRelay is strictly local-only with zero cloud services and zero external telemetry. Even inbox deduplication and clustering via vaultrelay curate runs a deterministic Tier 0 Curator at zero LLM cost, and promotion into Human Zone directories happens only when you confirm inside vaultrelay review."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens if Git is offline, SSH fails, or SQLite is locked?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "VaultRelay degrades non-blockingly so an agent never hangs. If SQLite is locked, missing, or corrupted, search degrades automatically to a parallel rayon in-memory scan (used_fallback: true). Git sync enforces GIT_TERMINAL_PROMPT=0, BatchMode SSH, a hard 5-second timeout, and automatic git rebase --abort on conflicts, returning cached SyncStatus::OfflineQueued or CredentialError in under 1 ms during boot."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    /* ==========================================================================
+       VAULTRELAY — EDITORIAL & QUIET LUXURY DESIGN SYSTEM (60-30-10 PALETTE)
+       ========================================================================== */
+    :root {
+      /* 60% Primary Canvas — Archival Alabaster Paper & Obsidian Ink (15.4:1 AAA) */
+      --canvas: #F6F4EF;
+      --ink: #181816;
+      --ink-secondary: #5A5852;
+      --ink-muted: #726F67;
+
+      /* 30% Secondary Surfaces & Architectural Instrument Stage */
+      --surface: #ECE8DF;
+      --surface-elevated: #FBF9F5;
+      --rule: rgba(24, 24, 22, 0.10);
+      --rule-strong: rgba(24, 24, 22, 0.19);
+      --instrument-bg: #141513;
+      --instrument-surface: #1C1D1A;
+      --instrument-surface-2: #242521;
+      --instrument-border: rgba(246, 244, 239, 0.12);
+      --instrument-text: #ECE8DF;
+      --instrument-muted: #9D998F;
+
+      /* 10% Restrained Signature Accent — Wax-Seal Terracotta & Forest Verdigris */
+      --accent: #B84A27;
+      --accent-hover: #98391B;
+      --accent-soft: rgba(184, 74, 39, 0.08);
+      --accent-border: rgba(184, 74, 39, 0.28);
+      --verdigris: #2C5E4F;
+      --verdigris-soft: rgba(44, 94, 79, 0.09);
+      --verdigris-border: rgba(44, 94, 79, 0.26);
+      --verdigris-dark: #6EC2A4;
+      --amber-dark: #D89B72;
+      --danger-dark: #E47A59;
+
+      /* Typography */
+      --font-serif: 'Instrument Serif', Georgia, 'Times New Roman', 'Songti SC', serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+      /* Motion & Rhythm */
+      --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+      --section-pad: clamp(4.75rem, 8.5vw, 8.25rem);
+      --container-max: 1320px;
+      --radius-sm: 4px;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--canvas);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--canvas);
+      color: var(--ink);
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Subtle Pointer-Following Paper Ambient Light (GPU-friendly) */
+    .ambient-paper {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background: radial-gradient(
+        620px circle at var(--px, 50%) var(--py, 22%),
+        rgba(184, 74, 39, 0.055),
+        transparent 68%
+      );
+      opacity: 0.9;
+      transition: opacity 0.6s var(--ease-editorial);
+    }
+
+    main, header, footer {
+      position: relative;
+      z-index: 1;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--ink);
+      color: var(--canvas);
+      padding: 0.75rem 1.25rem;
+      z-index: 999;
+      font-size: 0.875rem;
+      text-decoration: none;
+    }
+    .skip-link:focus {
+      left: 1rem;
+      top: 1rem;
+    }
+
+    a {
+      color: inherit;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin-inline: auto;
+      padding-inline: clamp(1.25rem, 3.5vw, 2.75rem);
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+    }
+
+    /* ==========================================================================
+       ISSUE BAR & EDITORIAL MASTHEAD
+       ========================================================================== */
+    .colophon-bar {
+      border-bottom: 1px solid var(--rule);
+      background: var(--surface);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-secondary);
+    }
+
+    .colophon-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      min-height: 2rem;
+      padding-block: 0.35rem;
+      flex-wrap: wrap;
+    }
+
+    .colophon-right {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(246, 244, 239, 0.95);
+      border-bottom: 1px solid var(--rule);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      min-height: 3.75rem;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      text-decoration: none;
+      color: var(--ink);
+      flex-shrink: 0;
+    }
+
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      line-height: 1;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-tag {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      border-left: 1px solid var(--rule-strong);
+      padding-left: 0.6rem;
+      margin-left: 0.1rem;
+    }
+
+    .primary-nav {
+      display: flex;
+      align-items: center;
+      gap: 1.6rem;
+    }
+
+    .primary-nav a {
+      font-size: 0.86rem;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      text-decoration: none;
+      position: relative;
+      padding-block: 0.25rem;
+      transition: color 0.25s var(--ease-editorial);
+    }
+
+    .primary-nav a:hover {
+      color: var(--ink);
+    }
+
+    .primary-nav a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -2px;
+      height: 1px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s var(--ease-editorial);
+    }
+
+    .primary-nav a:hover::after {
+      transform: scaleX(1);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-shrink: 0;
+    }
+
+    /* Sliding Language Pill */
+    .lang-toggle {
+      position: relative;
+      display: inline-grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--rule-strong);
+      border-radius: 999px;
+      padding: 2px;
+      width: 88px;
+      height: 30px;
+    }
+
+    .lang-slider {
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: calc(50% - 2px);
+      height: calc(100% - 4px);
+      background: var(--ink);
+      border-radius: 999px;
+      transition: transform 0.36s var(--ease-editorial);
+      pointer-events: none;
+    }
+
+    .lang-toggle[data-lang="zh"] .lang-slider {
+      transform: translateX(100%);
+    }
+
+    .lang-btn {
+      position: relative;
+      z-index: 1;
+      border: 0;
+      background: transparent;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      padding: 0;
+      height: 100%;
+      transition: color 0.25s var(--ease-editorial);
+    }
+
+    .lang-btn[aria-pressed="true"] {
+      color: var(--canvas);
+    }
+
+    .btn-github {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      height: 32px;
+      padding-inline: 0.85rem;
+      border: 1px solid var(--rule-strong);
+      border-radius: var(--radius-sm);
+      background: var(--surface-elevated);
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--ink);
+      text-decoration: none;
+      transition: border-color 0.25s var(--ease-editorial), background-color 0.25s var(--ease-editorial), color 0.25s var(--ease-editorial);
+    }
+
+    .btn-github:hover {
+      border-color: var(--ink);
+      background: var(--ink);
+      color: var(--canvas);
+    }
+
+    /* ==========================================================================
+       HERO SPREAD (ABOVE THE FOLD AT 1440x900)
+       ========================================================================== */
+    .hero {
+      padding-block: clamp(1.5rem, 2.7vw, 2.35rem) clamp(2.75rem, 4.5vw, 4rem);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.13fr);
+      gap: clamp(1.75rem, 3.5vw, 3.25rem);
+      align-items: start;
+    }
+
+    .hero-grid > *,
+    .two-col-ledger > *,
+    .rollback-banner > *,
+    .story-grid > *,
+    .chapter-head > *,
+    .footer-grid > * {
+      min-width: 0;
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: flex-start;
+      flex-wrap: nowrap;
+      gap: 0.55rem;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      line-height: 1.45;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.85rem;
+    }
+
+    .eyebrow-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+      margin-top: 0.45em;
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: clamp(2.3rem, 3.8vw, 3.65rem);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      margin: 0 0 0.95rem;
+      color: var(--ink);
+    }
+
+    html[lang="zh-CN"] .hero-title {
+      font-size: clamp(2.05rem, 3.35vw, 3.1rem);
+      line-height: 1.18;
+      letter-spacing: -0.01em;
+    }
+
+    .hero-title em {
+      font-style: italic;
+      color: var(--accent);
+      padding-right: 0.04em;
+    }
+
+    html[lang="zh-CN"] .hero-title em {
+      font-style: normal;
+    }
+
+    .hero-lead {
+      font-size: clamp(0.96rem, 1.1vw, 1.05rem);
+      line-height: 1.62;
+      color: var(--ink-secondary);
+      max-width: 54ch;
+      margin: 0 0 1.2rem;
+    }
+
+    /* Zero-Compile 30-Second Install Bar */
+    .install-card {
+      background: var(--surface-elevated);
+      border: 1px solid var(--rule-strong);
+      border-radius: var(--radius-md);
+      padding: 0.72rem;
+      margin-bottom: 1.05rem;
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .install-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .os-tabs {
+      position: relative;
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius-sm);
+      padding: 2px;
+    }
+
+    .os-indicator {
+      position: absolute;
+      top: 2px;
+      bottom: 2px;
+      left: 2px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--rule-strong);
+      border-radius: 3px;
+      transition: transform 0.35s var(--ease-editorial), width 0.35s var(--ease-editorial);
+      pointer-events: none;
+    }
+
+    .os-tab {
+      position: relative;
+      z-index: 1;
+      border: 0;
+      background: transparent;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      padding: 0.3rem 0.68rem;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.25s var(--ease-editorial);
+    }
+
+    .os-tab[aria-selected="true"] {
+      color: var(--ink);
+    }
+
+    .install-meta {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--verdigris);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .install-cmd-row {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      background: var(--instrument-bg);
+      color: var(--instrument-text);
+      border-radius: var(--radius-sm);
+      padding: 0.62rem 0.72rem 0.62rem 0.85rem;
+      border: 1px solid rgba(24, 24, 22, 0.22);
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .install-prompt {
+      color: var(--amber-dark);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      user-select: none;
+      flex-shrink: 0;
+    }
+
+    .install-code {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      line-height: 1.4;
+      color: var(--instrument-text);
+      overflow-x: auto;
+      white-space: nowrap;
+      scrollbar-width: none;
+      flex: 1 1 0%;
+      min-width: 0;
+    }
+
+    .install-code::-webkit-scrollbar {
+      display: none;
+    }
+
+    .copy-btn {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      border: 1px solid rgba(246, 244, 239, 0.18);
+      background: rgba(246, 244, 239, 0.06);
+      color: var(--instrument-text);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      padding: 0.32rem 0.65rem;
+      border-radius: 3px;
+      cursor: pointer;
+      transition: background-color 0.22s var(--ease-editorial), border-color 0.22s var(--ease-editorial), color 0.22s var(--ease-editorial);
+    }
+
+    .copy-btn:hover {
+      background: rgba(246, 244, 239, 0.13);
+      border-color: rgba(246, 244, 239, 0.35);
+    }
+
+    .copy-btn.copied {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FBF9F5;
+    }
+
+    /* Hero CTAs */
+    .cta-row {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.2rem;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.68rem 1.2rem;
+      background: var(--accent);
+      color: #FBF9F5;
+      border: 1px solid var(--accent);
+      border-radius: var(--radius-sm);
+      font-size: 0.86rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: background-color 0.25s var(--ease-editorial), transform 0.25s var(--ease-editorial);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.68rem 1.1rem;
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid var(--rule-strong);
+      border-radius: var(--radius-sm);
+      font-size: 0.86rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: border-color 0.25s var(--ease-editorial), background-color 0.25s var(--ease-editorial);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--ink);
+      background: var(--surface);
+    }
+
+    .cta-inline-link {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--ink-secondary);
+      text-decoration: underline;
+      padding: 0.35rem 0.25rem;
+      transition: color 0.2s var(--ease-editorial);
+    }
+
+    .cta-inline-link:hover {
+      color: var(--accent);
+    }
+
+    /* Hairline Verified Stat Strip */
+    .stat-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border-top: 1px solid var(--rule-strong);
+      border-bottom: 1px solid var(--rule);
+      padding-block: 0.9rem;
+      gap: 0.75rem;
+    }
+
+    .stat-item {
+      padding-right: 0.75rem;
+      border-right: 1px solid var(--rule);
+    }
+
+    .stat-item:last-child {
+      border-right: 0;
+      padding-right: 0;
+    }
+
+    .stat-value {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.2vw, 1.85rem);
+      line-height: 1.05;
+      color: var(--ink);
+      margin-bottom: 0.2rem;
+    }
+
+    .stat-label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.03em;
+      color: var(--ink-muted);
+      line-height: 1.3;
+    }
+
+    /* ==========================================================================
+       OBSIDIAN INK RELAY WORKBENCH (HERO INSTRUMENT STAGE)
+       ========================================================================== */
+    .workbench {
+      position: relative;
+      background: var(--instrument-bg);
+      color: var(--instrument-text);
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(24, 24, 22, 0.85);
+      overflow: hidden;
+      isolation: isolate;
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .workbench-glow {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background: radial-gradient(
+        460px circle at var(--wx, 70%) var(--wy, 25%),
+        rgba(216, 155, 114, 0.075),
+        transparent 68%
+      );
+    }
+
+    .workbench-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .wb-bezel {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.72rem 1rem;
+      border-bottom: 1px solid var(--instrument-border);
+      background: rgba(255, 255, 255, 0.015);
+    }
+
+    .wb-bezel-left {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--instrument-muted);
+    }
+
+    .wb-led {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--verdigris-dark);
+      flex-shrink: 0;
+    }
+
+    .wb-cycle-btn {
+      border: 1px solid var(--instrument-border);
+      background: transparent;
+      color: var(--instrument-muted);
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 0.2rem 0.52rem;
+      border-radius: 3px;
+      cursor: pointer;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .wb-cycle-btn:hover {
+      color: var(--instrument-text);
+      border-color: rgba(246, 244, 239, 0.3);
+    }
+
+    .wb-tabs-wrap {
+      position: relative;
+      border-bottom: 1px solid var(--instrument-border);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .wb-tabs-wrap::-webkit-scrollbar {
+      display: none;
+    }
+
+    .wb-tabs {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(128px, 1fr));
+    }
+
+    .wb-tab-indicator {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      height: 2px;
+      background: var(--accent);
+      transition: transform 0.38s var(--ease-editorial), width 0.38s var(--ease-editorial);
+      pointer-events: none;
+    }
+
+    .wb-tab {
+      border: 0;
+      background: transparent;
+      color: var(--instrument-muted);
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      text-align: left;
+      padding: 0.72rem 0.85rem;
+      cursor: pointer;
+      border-right: 1px solid rgba(246, 244, 239, 0.06);
+      transition: color 0.25s var(--ease-editorial), background-color 0.25s var(--ease-editorial);
+    }
+
+    .wb-tab:last-of-type {
+      border-right: 0;
+    }
+
+    .wb-tab:hover {
+      color: var(--instrument-text);
+      background: rgba(246, 244, 239, 0.025);
+    }
+
+    .wb-tab[aria-selected="true"] {
+      color: #FBF9F5;
+      background: rgba(184, 74, 39, 0.10);
+    }
+
+    .wb-tab-num {
+      display: block;
+      font-size: 0.62rem;
+      color: var(--amber-dark);
+      margin-bottom: 0.14rem;
+    }
+
+    .wb-stage {
+      padding: 1.05rem 1.15rem 1.15rem;
+      min-height: 416px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .wb-panel {
+      display: none;
+      flex-direction: column;
+      gap: 0.85rem;
+      flex: 1;
+      animation: panelFade 0.38s var(--ease-editorial);
+    }
+
+    .wb-panel.active {
+      display: flex;
+    }
+
+    @keyframes panelFade {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .wb-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .wb-btn-group {
+      display: flex;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    .wb-action {
+      border: 1px solid var(--instrument-border);
+      background: var(--instrument-surface);
+      color: var(--instrument-muted);
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      padding: 0.34rem 0.68rem;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.22s var(--ease-editorial);
+    }
+
+    .wb-action:hover {
+      color: var(--instrument-text);
+      border-color: rgba(246, 244, 239, 0.28);
+    }
+
+    .wb-action.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FBF9F5;
+    }
+
+    .wb-action.verdigris.active {
+      background: var(--verdigris);
+      border-color: var(--verdigris);
+      color: #FBF9F5;
+    }
+
+    .wb-badge {
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      padding: 0.2rem 0.5rem;
+      border-radius: 3px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      white-space: nowrap;
+    }
+
+    .wb-badge.pass {
+      background: rgba(110, 194, 164, 0.13);
+      color: var(--verdigris-dark);
+      border: 1px solid rgba(110, 194, 164, 0.26);
+    }
+
+    .wb-badge.block {
+      background: rgba(184, 74, 39, 0.20);
+      color: #F39B7F;
+      border: 1px solid rgba(228, 122, 89, 0.35);
+    }
+
+    .wb-badge.neutral {
+      background: rgba(246, 244, 239, 0.06);
+      color: var(--instrument-muted);
+      border: 1px solid var(--instrument-border);
+    }
+
+    .wb-codebox {
+      background: var(--instrument-surface);
+      border: 1px solid var(--instrument-border);
+      border-radius: 6px;
+      padding: 0.8rem 0.9rem;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      line-height: 1.58;
+      color: var(--instrument-text);
+      overflow-x: auto;
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .wb-codebox pre {
+      margin: 0;
+      font-family: inherit;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .tok-k { color: var(--amber-dark); }
+    .tok-s { color: var(--verdigris-dark); }
+    .tok-m { color: var(--instrument-muted); }
+    .tok-e { color: var(--danger-dark); font-weight: 500; }
+
+    .wb-zones {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.65rem;
+    }
+
+    .wb-zone-card {
+      background: rgba(246, 244, 239, 0.03);
+      border: 1px solid var(--instrument-border);
+      border-radius: 6px;
+      padding: 0.68rem 0.8rem;
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+    }
+
+    .wb-zone-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--instrument-text);
+      margin-bottom: 0.32rem;
+    }
+
+    .wb-zone-sub {
+      color: var(--instrument-muted);
+      font-size: 0.68rem;
+      line-height: 1.45;
+    }
+
+    /* Search results inside workbench */
+    .wb-results {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .wb-result-row {
+      background: var(--instrument-surface);
+      border: 1px solid var(--instrument-border);
+      border-radius: 6px;
+      padding: 0.65rem 0.8rem;
+      transition: border-color 0.25s var(--ease-editorial);
+    }
+
+    .wb-result-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.25rem;
+      flex-wrap: wrap;
+    }
+
+    .wb-result-path {
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      color: #FBF9F5;
+    }
+
+    .wb-result-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+    }
+
+    .wb-result-snippet {
+      font-size: 0.76rem;
+      color: var(--instrument-muted);
+      line-height: 1.45;
+    }
+
+    /* Boot meter inside workbench */
+    .wb-meter-card {
+      background: var(--instrument-surface);
+      border: 1px solid var(--instrument-border);
+      border-radius: 6px;
+      padding: 0.8rem 0.9rem;
+    }
+
+    .wb-meter-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .wb-bar-track {
+      height: 8px;
+      background: rgba(246, 244, 239, 0.08);
+      border-radius: 99px;
+      overflow: hidden;
+      margin-bottom: 0.6rem;
+    }
+
+    .wb-bar-fill {
+      height: 100%;
+      border-radius: 99px;
+      transition: width 0.6s var(--ease-editorial);
+    }
+
+    .wb-bar-fill.full {
+      width: 100%;
+      background: rgba(246, 244, 239, 0.22);
+    }
+
+    .wb-bar-fill.boot {
+      width: 7%;
+      background: var(--verdigris-dark);
+    }
+
+    .wb-diff-line {
+      display: block;
+      padding: 0.08rem 0.35rem;
+      border-radius: 2px;
+    }
+
+    .wb-diff-add {
+      background: rgba(110, 194, 164, 0.13);
+      color: var(--verdigris-dark);
+    }
+
+    .wb-diff-del {
+      background: rgba(184, 74, 39, 0.18);
+      color: #F39B7F;
+    }
+
+    .wb-footer-note {
+      margin-top: auto;
+      padding-top: 0.65rem;
+      border-top: 1px solid var(--instrument-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-family: var(--font-mono);
+      font-size: 0.67rem;
+      color: var(--instrument-muted);
+      flex-wrap: wrap;
+    }
+
+    /* ==========================================================================
+       CHAPTER SECTIONS (GENEROUS EDITORIAL RHYTHM)
+       ========================================================================== */
+    .chapter {
+      padding-block: var(--section-pad);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .chapter.tinted {
+      background: var(--surface);
+    }
+
+    .chapter-head {
+      display: grid;
+      grid-template-columns: minmax(0, 0.42fr) minmax(0, 1fr);
+      gap: clamp(1.5rem, 4vw, 3.5rem);
+      align-items: baseline;
+      margin-bottom: clamp(2.25rem, 4vw, 3.5rem);
+      padding-bottom: 1.4rem;
+      border-bottom: 1px solid var(--rule-strong);
+    }
+
+    .chapter-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .chapter-title {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: clamp(2rem, 3.4vw, 3.05rem);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      margin: 0 0 0.75rem;
+      color: var(--ink);
+    }
+
+    html[lang="zh-CN"] .chapter-title {
+      font-size: clamp(1.75rem, 2.8vw, 2.55rem);
+      line-height: 1.2;
+    }
+
+    .chapter-desc {
+      margin: 0;
+      color: var(--ink-secondary);
+      font-size: 1.02rem;
+      max-width: 62ch;
+    }
+
+    /* Chapter I — Story Spread */
+    .story-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+      gap: clamp(2rem, 5vw, 4.5rem);
+      align-items: start;
+    }
+
+    .pullquote {
+      border-left: 2px solid var(--accent);
+      padding-left: 1.35rem;
+      margin: 0 0 1.5rem;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(1.45rem, 2.2vw, 1.9rem);
+      line-height: 1.28;
+      color: var(--ink);
+    }
+
+    html[lang="zh-CN"] .pullquote {
+      font-style: normal;
+      font-size: clamp(1.25rem, 1.85vw, 1.55rem);
+      line-height: 1.5;
+    }
+
+    .story-prose p {
+      margin: 0 0 1.1rem;
+      color: var(--ink-secondary);
+      font-size: 0.98rem;
+    }
+
+    .invariants-ledger {
+      border-top: 1px solid var(--rule-strong);
+    }
+
+    .invariant-row {
+      display: grid;
+      grid-template-columns: 56px minmax(0, 1fr);
+      gap: 1rem;
+      padding-block: 1.35rem;
+      border-bottom: 1px solid var(--rule);
+      align-items: start;
+    }
+
+    .invariant-num {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--accent);
+      padding-top: 0.25rem;
+    }
+
+    .invariant-row h3 {
+      margin: 0 0 0.35rem;
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: 1.42rem;
+      line-height: 1.15;
+      color: var(--ink);
+    }
+
+    html[lang="zh-CN"] .invariant-row h3 {
+      font-size: 1.2rem;
+    }
+
+    .invariant-row p {
+      margin: 0;
+      font-size: 0.93rem;
+      color: var(--ink-secondary);
+    }
+
+    /* Chapter II — Architecture Schematic & Security */
+    .schematic-frame {
+      background: var(--surface-elevated);
+      border: 1px solid var(--rule-strong);
+      border-radius: var(--radius-md);
+      padding: clamp(1rem, 2.4vw, 1.8rem);
+      margin-bottom: 2.25rem;
+    }
+
+    .schematic-caption {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--ink-muted);
+      padding-bottom: 0.9rem;
+      margin-bottom: 0.9rem;
+      border-bottom: 1px solid var(--rule);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .schematic-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .two-col-ledger {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(1.5rem, 3.2vw, 2.75rem);
+    }
+
+    .editorial-panel {
+      background: var(--surface-elevated);
+      border: 1px solid var(--rule-strong);
+      border-radius: var(--radius-md);
+      padding: clamp(1.35rem, 2.5vw, 1.85rem);
+    }
+
+    .panel-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+
+    .editorial-panel h3 {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: 1.6rem;
+      line-height: 1.15;
+      margin: 0 0 1rem;
+      color: var(--ink);
+    }
+
+    .spec-dl {
+      margin: 0;
+    }
+
+    .spec-dl-row {
+      padding-block: 0.8rem;
+      border-top: 1px solid var(--rule);
+    }
+
+    .spec-dl dt {
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--ink);
+      margin-bottom: 0.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .spec-dl dd {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--ink-secondary);
+      line-height: 1.55;
+    }
+
+    .pill-tag {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      padding: 0.14rem 0.45rem;
+      border-radius: 3px;
+      border: 1px solid var(--rule-strong);
+      color: var(--ink-secondary);
+      background: var(--surface);
+      font-weight: 500;
+    }
+
+    .pill-tag.verdigris {
+      background: var(--verdigris-soft);
+      border-color: var(--verdigris-border);
+      color: var(--verdigris);
+    }
+
+    .pill-tag.accent {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+
+    /* Chapter III — Benchmarks Ledger & Demo GIF */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface-elevated);
+      border: 1px solid var(--rule-strong);
+      border-radius: var(--radius-md);
+      margin-bottom: 1.25rem;
+    }
+
+    .ledger-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 720px;
+      font-size: 0.9rem;
+    }
+
+    .ledger-table th {
+      text-align: left;
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      padding: 0.9rem 1.1rem;
+      border-bottom: 1px solid var(--rule-strong);
+      background: var(--surface);
+    }
+
+    .ledger-table td {
+      padding: 0.95rem 1.1rem;
+      border-bottom: 1px solid var(--rule);
+      vertical-align: top;
+      color: var(--ink-secondary);
+    }
+
+    .ledger-table tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .ledger-table td:first-child {
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .ledger-strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .env-note {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+      color: var(--ink-secondary);
+      padding: 0.85rem 1.1rem;
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius-sm);
+      margin-bottom: 2.5rem;
+    }
+
+    .demo-figure {
+      margin: 0;
+      background: var(--surface-elevated);
+      border: 1px solid var(--rule-strong);
+      border-radius: var(--radius-md);
+      padding: clamp(0.9rem, 2vw, 1.4rem);
+    }
+
+    .demo-mat {
+      background: var(--instrument-bg);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      border: 1px solid rgba(24, 24, 22, 0.25);
+    }
+
+    .demo-mat img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+    }
+
+    .demo-caption {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      padding-top: 0.85rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+    }
+
+    /* Chapter IV — OVMS v1 Tools & Directory Tree */
+    .tools-list {
+      border-top: 1px solid var(--rule-strong);
+      margin-bottom: 2.5rem;
+    }
+
+    .tool-row {
+      display: grid;
+      grid-template-columns: minmax(190px, 0.34fr) minmax(0, 0.62fr) minmax(0, 1fr);
+      gap: 1.5rem;
+      padding-block: 1.25rem;
+      border-bottom: 1px solid var(--rule);
+      align-items: start;
+    }
+
+    .tool-name {
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .tool-num {
+      display: block;
+      font-size: 0.65rem;
+      color: var(--accent);
+      margin-bottom: 0.2rem;
+      letter-spacing: 0.08em;
+    }
+
+    .tool-sig {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--ink-secondary);
+      line-height: 1.55;
+    }
+
+    .tool-desc {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--ink-secondary);
+    }
+
+    .specimen-dark {
+      background: var(--instrument-bg);
+      color: var(--instrument-text);
+      border-radius: var(--radius-md);
+      padding: 1.35rem 1.45rem;
+      border: 1px solid rgba(24, 24, 22, 0.85);
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .specimen-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--amber-dark);
+      padding-bottom: 0.75rem;
+      margin-bottom: 0.85rem;
+      border-bottom: 1px solid var(--instrument-border);
+    }
+
+    .specimen-dark pre {
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      line-height: 1.65;
+      overflow-x: auto;
+      color: var(--instrument-text);
+    }
+
+    .lifecycle-flow {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.15rem;
+      padding: 0.8rem 0.95rem;
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius-sm);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+    }
+
+    .lifecycle-arrow {
+      color: var(--ink-muted);
+    }
+
+    /* Chapter V — Verification Proof & FAQ */
+    .proof-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .proof-cell {
+      background: var(--surface-elevated);
+      border: 1px solid var(--rule-strong);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+    }
+
+    .proof-figure {
+      font-family: var(--font-serif);
+      font-size: 2.15rem;
+      line-height: 1.05;
+      color: var(--ink);
+      margin-bottom: 0.35rem;
+    }
+
+    .proof-title {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 0.3rem;
+    }
+
+    .proof-sub {
+      font-size: 0.8rem;
+      color: var(--ink-secondary);
+      line-height: 1.48;
+      margin: 0;
+    }
+
+    .rollback-banner {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 1.5rem;
+      align-items: center;
+      background: var(--surface-elevated);
+      border: 1px solid var(--verdigris-border);
+      border-left: 3px solid var(--verdigris);
+      border-radius: var(--radius-md);
+      padding: 1.35rem 1.5rem;
+      margin-bottom: 2.75rem;
+    }
+
+    .rollback-banner h3 {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: 1.5rem;
+      margin: 0 0 0.35rem;
+      color: var(--ink);
+    }
+
+    .rollback-banner p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--ink-secondary);
+    }
+
+    .faq-list {
+      border-top: 1px solid var(--rule-strong);
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .faq-item summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+      padding-block: 1.25rem;
+      font-size: 1.02rem;
+      font-weight: 500;
+      color: var(--ink);
+      transition: color 0.2s var(--ease-editorial);
+    }
+
+    .faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-item summary:hover {
+      color: var(--accent);
+    }
+
+    .faq-icon {
+      flex-shrink: 0;
+      width: 20px;
+      height: 20px;
+      font-family: var(--font-mono);
+      font-size: 1rem;
+      line-height: 20px;
+      text-align: center;
+      color: var(--accent);
+      transition: transform 0.32s var(--ease-editorial);
+    }
+
+    .faq-item[open] .faq-icon {
+      transform: rotate(45deg);
+    }
+
+    .faq-body {
+      padding: 0 2rem 1.35rem 0;
+      font-size: 0.93rem;
+      color: var(--ink-secondary);
+      max-width: 78ch;
+      line-height: 1.65;
+    }
+
+    .faq-body code {
+      font-family: var(--font-mono);
+      font-size: 0.82em;
+      background: var(--surface);
+      padding: 0.1rem 0.35rem;
+      border-radius: 3px;
+      color: var(--ink);
+    }
+
+    /* ==========================================================================
+       COLOPHON FOOTER
+       ========================================================================== */
+    .site-footer {
+      padding-block: 3.25rem 2.75rem;
+      background: var(--surface);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) repeat(2, minmax(0, 0.7fr));
+      gap: 2.25rem;
+      padding-bottom: 2.25rem;
+      border-bottom: 1px solid var(--rule-strong);
+      margin-bottom: 1.5rem;
+    }
+
+    .footer-title {
+      font-family: var(--font-serif);
+      font-size: 1.7rem;
+      margin: 0 0 0.55rem;
+      color: var(--ink);
+    }
+
+    .footer-col-label {
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 0.75rem;
+    }
+
+    .footer-links {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      font-size: 0.88rem;
+      color: var(--ink-secondary);
+    }
+
+    .footer-links a {
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover {
+      color: var(--accent);
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      color: var(--ink-muted);
+    }
+
+    /* Inline code inside paper copy */
+    p code, dd code, td code {
+      font-family: var(--font-mono);
+      font-size: 0.83em;
+      background: rgba(24, 24, 22, 0.055);
+      padding: 0.1rem 0.34rem;
+      border-radius: 3px;
+      color: var(--ink);
+    }
+
+    /* ==========================================================================
+       SCROLL REVEAL (PROGRESSIVE ENHANCEMENT)
+       ========================================================================== */
+    .js-ready .reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.72s var(--ease-editorial), transform 0.72s var(--ease-editorial);
+    }
+
+    .js-ready .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .js-ready .reveal-delay-1 { transition-delay: 0.08s; }
+    .js-ready .reveal-delay-2 { transition-delay: 0.16s; }
+
+    /* ==========================================================================
+       RESPONSIVE BREAKPOINTS
+       ========================================================================== */
+    @media (max-width: 1120px) {
+      .hero-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .proof-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .tool-row {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.55rem;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .primary-nav, .brand-tag {
+        display: none;
+      }
+      .chapter-head,
+      .story-grid,
+      .two-col-ledger,
+      .rollback-banner,
+      .footer-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .stat-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .stat-item:nth-child(2) {
+        border-right: 0;
+      }
+      .wb-zones {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 560px) {
+      .proof-strip {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .colophon-right {
+        display: none;
+      }
+      .header-inner {
+        gap: 0.65rem;
+      }
+      .brand-name {
+        font-size: 1.28rem;
+      }
+      .header-actions {
+        gap: 0.5rem;
+      }
+      .lang-toggle {
+        width: 78px;
+      }
+      .btn-github {
+        width: 32px;
+        padding-inline: 0;
+        justify-content: center;
+      }
+      .btn-github span {
+        display: none;
+      }
+      .eyebrow {
+        font-size: 0.65rem;
+        letter-spacing: 0.05em;
+      }
+      .os-tabs {
+        max-width: 100%;
+        overflow-x: auto;
+      }
+      .os-tab {
+        padding: 0.28rem 0.55rem;
+        font-size: 0.69rem;
+      }
+    }
+
+    /* Reduced Motion Accessibility */
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      .ambient-paper, .workbench-glow {
+        display: none;
+      }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .js-ready .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div class="ambient-paper" aria-hidden="true"></div>
+
+  <!-- Editorial Issue Bar -->
+  <div class="colophon-bar">
+    <div class="container colophon-inner">
+      <span data-i18n="colophon.left">NO. 01 · OPEN VAULT MEMORY SPEC V1 · DECEMBER 2026</span>
+      <div class="colophon-right">
+        <span data-i18n="colophon.right">3.33 MB RUST BINARY · ZERO CLOUD · MIT / APACHE-2.0</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Editorial Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#" aria-label="VaultRelay Home">
+        <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="6" fill="#181816"/>
+          <rect x="2.5" y="2.5" width="27" height="27" rx="4" stroke="#B84A27" stroke-width="1.5"/>
+          <path d="M9.5 10.5L16 22.5L22.5 10.5" stroke="#F6F4EF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="16" cy="10.5" r="2" fill="#B84A27"/>
+        </svg>
+        <span class="brand-name">VaultRelay</span>
+        <span class="brand-tag">OVMS v1</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary Navigation">
+        <a href="#story" data-i18n="nav.story">Story</a>
+        <a href="#architecture" data-i18n="nav.architecture">Architecture</a>
+        <a href="#benchmarks" data-i18n="nav.benchmarks">Benchmarks</a>
+        <a href="#spec" data-i18n="nav.spec">OVMS v1</a>
+        <a href="#verification" data-i18n="nav.verification">Security &amp; FAQ</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-toggle" data-lang="en" role="group" aria-label="Language switcher">
+          <span class="lang-slider" aria-hidden="true"></span>
+          <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-set-lang="zh" aria-pressed="false">中文</button>
+        </div>
+        <a class="btn-github" href="https://github.com/waterdolphinkiller/vaultrelay" target="_blank" rel="noopener" aria-label="GitHub repository">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.7 1.25 3.36.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.95 10.95 0 0 1 5.76 0c2.19-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+          <span>GitHub</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- ======================================================================
+         HERO REGION — ASYMMETRIC EDITORIAL SPREAD + LIVING RELAY WORKBENCH
+         ====================================================================== -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="container hero-grid">
+        <!-- Left Editorial Column -->
+        <div>
+          <div class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span data-i18n="hero.eyebrow">EDITION 0.1 · 3.33 MB RUST BINARY · ZERO CLOUD · ZERO TELEMETRY</span>
+          </div>
+
+          <h1 id="hero-heading" class="hero-title" data-i18n-html="hero.title">
+            Give every AI agent <em>one memory</em>—without surrendering your vault.
+          </h1>
+
+          <p class="hero-lead" data-i18n="hero.lead">
+            Claude Code, Codex, and humans share a single local Obsidian Markdown folder with strict three-layer write boundaries, bidirectional secret &amp; prompt-injection gates, zero Git conflicts, and a hard 1,200-token context budget.
+          </p>
+
+          <!-- Zero-Compile 30-Second Install Bar -->
+          <div class="install-card" aria-label="Zero-compile 30-second installation">
+            <div class="install-top">
+              <div class="os-tabs" role="tablist" aria-label="Install method">
+                <span class="os-indicator" aria-hidden="true"></span>
+                <button type="button" class="os-tab" role="tab" aria-selected="true" data-os="unix">macOS / Linux</button>
+                <button type="button" class="os-tab" role="tab" aria-selected="false" data-os="win">Windows</button>
+                <button type="button" class="os-tab" role="tab" aria-selected="false" data-os="brew">Homebrew</button>
+              </div>
+              <span class="install-meta" data-i18n="install.meta">✓ SHA256SUMS.txt verified · zero toolchain</span>
+            </div>
+            <div class="install-cmd-row">
+              <span class="install-prompt" id="install-prompt">$</span>
+              <code class="install-code" id="install-command">curl -fsSL https://raw.githubusercontent.com/waterdolphinkiller/vaultrelay/main/scripts/install.sh | sh</code>
+              <button type="button" class="copy-btn" id="copy-install-btn" aria-live="polite">
+                <span data-i18n="install.copy">Copy</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="cta-row">
+            <a class="btn-primary" href="https://github.com/waterdolphinkiller/vaultrelay/releases" target="_blank" rel="noopener" data-i18n="cta.releases">
+              Download Releases →
+            </a>
+            <a class="btn-secondary" href="https://github.com/waterdolphinkiller/vaultrelay/blob/main/docs/OPEN_VAULT_MEMORY_SPEC.md" target="_blank" rel="noopener" data-i18n="cta.spec">
+              Read OVMS v1 Spec
+            </a>
+            <a class="cta-inline-link" href="llms.txt">llms.txt</a>
+          </div>
+
+          <!-- Hairline Verified Stat Strip -->
+          <div class="stat-strip" aria-label="Verified benchmark summary">
+            <div class="stat-item">
+              <span class="stat-value tabular">3.33 MB</span>
+              <span class="stat-label" data-i18n="stat.binary">Single static binary</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value tabular">10.16 ms</span>
+              <span class="stat-label" data-i18n="stat.p99">P99 bilingual search</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value tabular">93.0%</span>
+              <span class="stat-label" data-i18n="stat.tokens">Boot tokens saved</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value tabular">0</span>
+              <span class="stat-label" data-i18n="stat.conflicts">Git merge conflicts</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Interactive Instrument Stage — Relay Workbench -->
+        <aside class="workbench" id="relay-workbench" aria-label="Interactive VaultRelay Workbench">
+          <div class="workbench-glow" aria-hidden="true"></div>
+          <div class="workbench-inner">
+            <div class="wb-bezel">
+              <div class="wb-bezel-left">
+                <span class="wb-led" aria-hidden="true"></span>
+                <span>RELAY WORKBENCH · MCP 2024-11-05 · STDIO</span>
+              </div>
+              <button type="button" class="wb-cycle-btn" id="wb-cycle-toggle" aria-pressed="true">AUTO · ON</button>
+            </div>
+
+            <div class="wb-tabs-wrap">
+              <div class="wb-tabs" role="tablist" aria-label="Workbench feature tabs">
+                <span class="wb-tab-indicator" id="wb-indicator" aria-hidden="true"></span>
+                <button type="button" class="wb-tab" role="tab" id="tab-write" aria-controls="panel-write" aria-selected="true" data-wb="0">
+                  <span class="wb-tab-num">01</span>
+                  <span data-i18n="wb.t1">Guarded Write</span>
+                </button>
+                <button type="button" class="wb-tab" role="tab" id="tab-search" aria-controls="panel-search" aria-selected="false" data-wb="1">
+                  <span class="wb-tab-num">02</span>
+                  <span data-i18n="wb.t2">Bilingual FTS5</span>
+                </button>
+                <button type="button" class="wb-tab" role="tab" id="tab-boot" aria-controls="panel-boot" aria-selected="false" data-wb="2">
+                  <span class="wb-tab-num">03</span>
+                  <span data-i18n="wb.t3">Bounded Boot</span>
+                </button>
+                <button type="button" class="wb-tab" role="tab" id="tab-curate" aria-controls="panel-curate" aria-selected="false" data-wb="3">
+                  <span class="wb-tab-num">04</span>
+                  <span data-i18n="wb.t4">Curate &amp; Supersede</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="wb-stage">
+              <!-- Panel 01: Guarded Write -->
+              <div class="wb-panel active" id="panel-write" role="tabpanel" aria-labelledby="tab-write">
+                <div class="wb-toolbar">
+                  <div class="wb-btn-group">
+                    <button type="button" class="wb-action verdigris active" data-write-mode="pitfall" data-i18n="wb.w.btnPitfall">Append Pitfall</button>
+                    <button type="button" class="wb-action" data-write-mode="secret" data-i18n="wb.w.btnSecret">Simulate Secret Leak (ghp_...)</button>
+                  </div>
+                  <span class="wb-badge pass" id="wb-write-badge">OUTBOUND GATE · PASS</span>
+                </div>
+
+                <div class="wb-codebox" id="wb-write-code">
+                  <pre><span class="tok-m">// MCP tools/call → vault_append_note</span>
+{
+  <span class="tok-k">"agent"</span>: <span class="tok-s">"claude"</span>,
+  <span class="tok-k">"kind"</span>: <span class="tok-s">"pitfall"</span>,
+  <span class="tok-k">"title"</span>: <span class="tok-s">"SQLite WAL lock during parallel builds"</span>,
+  <span class="tok-k">"body"</span>: <span class="tok-s">"Enable busy_timeout=5000ms; fall back to rayon scan on SQLITE_BUSY."</span>
+}
+
+<span class="tok-s">✓ Outbound Gate: 24 regex rules + Shannon entropy + 17 injection rules PASS</span>
+<span class="tok-s">✓ Atomic write (persist_noclobber):</span> _vaultrelay/inbox/2026-12-06_claude_01JF9X8K2M.md
+<span class="tok-m">  trust: unverified_agent · review_after: 2027-03-06 · git commit: skipped</span></pre>
+                </div>
+
+                <div class="wb-zones">
+                  <div class="wb-zone-card">
+                    <div class="wb-zone-title">
+                      <span>Human Zone</span>
+                      <span class="wb-badge neutral">READ-ONLY</span>
+                    </div>
+                    <div class="wb-zone-sub" id="wb-write-human">Projects/ · Decisions/ · Pitfalls/ — 0 bytes modified by agent</div>
+                  </div>
+                  <div class="wb-zone-card">
+                    <div class="wb-zone-title">
+                      <span>Git Conflict Surface</span>
+                      <span class="wb-badge pass" id="wb-write-git-badge">0 CONFLICTS</span>
+                    </div>
+                    <div class="wb-zone-sub" id="wb-write-git-sub">Unique ULID filename per append · 50-thread concurrent safe</div>
+                  </div>
+                </div>
+
+                <div class="wb-footer-note">
+                  <span data-i18n="wb.w.foot">Layer 1 read-only · Layer 2 append-only inbox · Layer 3 SHA-256 etag anchor</span>
+                  <span class="tabular">persist_noclobber</span>
+                </div>
+              </div>
+
+              <!-- Panel 02: Bilingual FTS5 -->
+              <div class="wb-panel" id="panel-search" role="tabpanel" aria-labelledby="tab-search">
+                <div class="wb-toolbar">
+                  <div class="wb-btn-group" aria-label="Sample bilingual search queries">
+                    <button type="button" class="wb-action active" data-q="sqlite-zh">SQLite 索引</button>
+                    <button type="button" class="wb-action" data-q="cache-zh">缓存</button>
+                    <button type="button" class="wb-action" data-q="wal-en">WAL lock</button>
+                    <button type="button" class="wb-action" data-q="atomic-en">atomic rename</button>
+                  </div>
+                  <span class="wb-badge pass tabular" id="wb-search-latency">0.57 ms · FTS5 + RRF</span>
+                </div>
+
+                <div class="wb-codebox" style="padding: 0.55rem 0.85rem;">
+                  <pre id="wb-search-trace"><span class="tok-k">tables:</span> fts_en(porter unicode61) + fts_cjk(trigram) + 1-hop [[wikilink]] boost · <span class="tok-s">used_fallback: false</span></pre>
+                </div>
+
+                <div class="wb-results" id="wb-search-results">
+                  <!-- Populated dynamically & initialized with default SSR content -->
+                  <div class="wb-result-row">
+                    <div class="wb-result-head">
+                      <span class="wb-result-path">Decisions/ADR-001-Storage.md</span>
+                      <div class="wb-result-meta">
+                        <span class="wb-badge pass">verified_human</span>
+                        <span class="tok-m tabular">RRF 0.942</span>
+                      </div>
+                    </div>
+                    <div class="wb-result-snippet">Bundled SQLite FTS5 dual-table 索引 (fts_en + fts_cjk trigram) rebuilds 5,000 notes in 816.28 ms with zero external DB.</div>
+                  </div>
+                  <div class="wb-result-row">
+                    <div class="wb-result-head">
+                      <span class="wb-result-path">Pitfalls/Pitfall-003-CJK-Two-Char.md</span>
+                      <div class="wb-result-meta">
+                        <span class="wb-badge pass">verified_human</span>
+                        <span class="tok-m tabular">RRF 0.887</span>
+                      </div>
+                    </div>
+                    <div class="wb-result-snippet">FTS5 trigram skips 2-char CJK terms; VaultRelay routes short Chinese queries through parameterized LIKE fallback (100% recall).</div>
+                  </div>
+                  <div class="wb-result-row">
+                    <div class="wb-result-head">
+                      <span class="wb-result-path">_vaultrelay/inbox/2026-12-06_claude_01JF9X.md</span>
+                      <div class="wb-result-meta">
+                        <span class="wb-badge neutral">unverified_agent</span>
+                        <span class="tok-m tabular">RRF 0.741</span>
+                      </div>
+                    </div>
+                    <div class="wb-result-snippet">Linked via [[ADR-001-Storage]]: verified 1-hop graph boost preserves active architectural context across Claude &amp; Codex.</div>
+                  </div>
+                </div>
+
+                <div class="wb-footer-note">
+                  <span data-i18n="wb.s.foot">2,000-note eval: 50/50 (100.0%) Top-5 recall · P50 0.57 ms / P99 10.16 ms</span>
+                  <span class="tabular">rayon fallback ready</span>
+                </div>
+              </div>
+
+              <!-- Panel 03: Bounded Boot -->
+              <div class="wb-panel" id="panel-boot" role="tabpanel" aria-labelledby="tab-boot">
+                <div class="wb-toolbar">
+                  <div class="wb-btn-group">
+                    <button type="button" class="wb-action verdigris active" data-boot-mode="budget" data-i18n="wb.b.btnBudget">Active Brief (1,200 tok)</button>
+                    <button type="button" class="wb-action" data-boot-mode="xml" data-i18n="wb.b.btnXml">Inspect XML Framing</button>
+                  </div>
+                  <span class="wb-badge pass tabular">93.0% TOKENS SAVED</span>
+                </div>
+
+                <div class="wb-meter-card">
+                  <div class="wb-meter-row">
+                    <span class="tok-m" data-i18n="wb.b.fullLabel">Full vault dump (superseded + archived + all notes)</span>
+                    <span class="tabular tok-m">17,196 tokens</span>
+                  </div>
+                  <div class="wb-bar-track"><div class="wb-bar-fill full"></div></div>
+                  <div class="wb-meter-row">
+                    <span class="tok-s" data-i18n="wb.b.bootLabel">vault_boot (active only · strict max_tokens ceiling)</span>
+                    <span class="tabular tok-s">1,200 tokens (−93.0%)</span>
+                  </div>
+                  <div class="wb-bar-track" style="margin-bottom:0;"><div class="wb-bar-fill boot"></div></div>
+                </div>
+
+                <div class="wb-codebox" id="wb-boot-code">
+                  <pre><span class="tok-k">## 1. Verified Decisions</span> <span class="tok-s">[verified_human · active]</span>
+- Decisions/ADR-001-Storage.md — Bundled SQLite FTS5 dual-table index
+
+<span class="tok-k">## 2. Verified Pitfalls</span> <span class="tok-s">[verified_human · active]</span>
+- Pitfalls/Pitfall-001-Retry-Storm.md — Cap exponential backoff + jitter
+
+<span class="tok-k">## 3. Excluded Automatically</span>
+<span class="tok-m">✕ Decisions/ADR-002-Old-Cache.md (status: superseded) → 0 tokens spent</span>
+<span class="tok-m">✕ Projects/Legacy-Migration.md (status: archived)     → 0 tokens spent</span>
+<span class="tok-s">sync_status: synced (&lt;1 ms cached read)</span></pre>
+                </div>
+
+                <div class="wb-footer-note">
+                  <span data-i18n="wb.b.foot">Invariant: token_count &lt;= max_tokens · 92.2% saved vs active vault (15,320 tok)</span>
+                  <span class="tabular">15.73 MB RSS</span>
+                </div>
+              </div>
+
+              <!-- Panel 04: Curate & Supersede -->
+              <div class="wb-panel" id="panel-curate" role="tabpanel" aria-labelledby="tab-curate">
+                <div class="wb-toolbar">
+                  <div class="wb-btn-group">
+                    <button type="button" class="wb-action verdigris" data-curate-action="approve">[y] Approve &amp; Promote</button>
+                    <button type="button" class="wb-action" data-curate-action="supersede">[s] Approve &amp; Supersede</button>
+                    <button type="button" class="wb-action" data-curate-action="reset">[r] Reset</button>
+                  </div>
+                  <span class="wb-badge neutral" id="wb-curate-badge">PENDING HUMAN REVIEW</span>
+                </div>
+
+                <div class="wb-codebox" id="wb-curate-diff">
+                  <pre><span class="tok-m">// vaultrelay review (Tier 0 Curator · 0 LLM cost · prop_01JF9X)</span>
+<span class="tok-k">Cluster:</span> 2 inbox notes (claude + codex) → <span class="tok-s">Pitfalls/Pitfall-004-WAL-Lock.md</span>
+<span class="tok-e">Conflict detected:</span> Decisions/ADR-002-Old-Cache.md (status: active)
+
+<span class="wb-diff-line wb-diff-add">+ trust: verified_human   # promoted from unverified_agent on human approval</span>
+<span class="wb-diff-line wb-diff-add">+ status: active</span>
+<span class="wb-diff-line wb-diff-add">+ Always set busy_timeout=5000ms and allow rayon linear fallback on lock.</span>
+<span class="wb-diff-line tok-m">  Press [y] to promote only, or [s] to promote &amp; mark ADR-002 superseded.</span></pre>
+                </div>
+
+                <div class="wb-zones">
+                  <div class="wb-zone-card">
+                    <div class="wb-zone-title">
+                      <span>Pitfalls/Pitfall-004</span>
+                      <span class="wb-badge neutral" id="wb-curate-p4">INBOX DRAFT</span>
+                    </div>
+                    <div class="wb-zone-sub" id="wb-curate-p4-sub">Awaiting explicit human confirmation in ratatui TUI</div>
+                  </div>
+                  <div class="wb-zone-card">
+                    <div class="wb-zone-title">
+                      <span>Decisions/ADR-002</span>
+                      <span class="wb-badge neutral" id="wb-curate-adr2">status: active</span>
+                    </div>
+                    <div class="wb-zone-sub" id="wb-curate-adr2-sub">Currently injected into vault_boot until superseded</div>
+                  </div>
+                </div>
+
+                <div class="wb-footer-note">
+                  <span data-i18n="wb.c.foot">Only human confirmation mutates Human Zone or creates a Git commit</span>
+                  <span class="tabular">0 LLM tokens</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         CHAPTER I — THE AMNESIA TAX (STORYTELLING & 3 PHYSICAL INVARIANTS)
+         ====================================================================== -->
+    <section class="chapter" id="story" aria-labelledby="story-heading">
+      <div class="container">
+        <div class="chapter-head reveal">
+          <div class="chapter-kicker">
+            <span>CHAPTER I</span>
+            <span>·</span>
+            <span data-i18n="ch1.kicker">THE AMNESIA TAX</span>
+          </div>
+          <div>
+            <h2 id="story-heading" class="chapter-title" data-i18n="ch1.title">Why AI coding agents keep repeating yesterday’s 2 a.m. mistakes.</h2>
+            <p class="chapter-desc" data-i18n="ch1.desc">
+              Switching from Claude Code to Codex should feel like handing a well-kept lab notebook to a colleague—not starting from scratch while risking your personal Markdown archive.
+            </p>
+          </div>
+        </div>
+
+        <div class="story-grid">
+          <div class="story-prose reveal">
+            <blockquote class="pullquote" data-i18n="ch1.quote">
+              “You spend two hours at 2 a.m. tracking down a SQLite WAL lock with Claude Code. At 9 a.m., you open Codex—and it confidently re-introduces the exact same bug.”
+            </blockquote>
+            <p data-i18n="ch1.p1">
+              Most agent memory tools ask you to choose between two bad trades: lock your engineering decisions inside a cloud vector database you do not own, or point an LLM directly at your local Obsidian vault and hope a misfired tool call never overwrites an ADR or commits a GitHub PAT into Git history.
+            </p>
+            <p data-i18n="ch1.p2">
+              VaultRelay takes a quieter, firmer position. Your local Markdown vault stays the single plain-text source of truth. Agents get structured, token-budgeted read access and an append-only inbox—nothing more—so knowledge flows across tools without sacrificing human sovereignty.
+            </p>
+          </div>
+
+          <div class="invariants-ledger reveal reveal-delay-1" aria-label="Three physical invariants">
+            <article class="invariant-row">
+              <div class="invariant-num">01</div>
+              <div>
+                <h3 data-i18n="inv1.title">Vendor Fragmentation</h3>
+                <p data-i18n-html="inv1.body">
+                  Session transcripts live in siloed folders per agent. VaultRelay exposes five standard stdio MCP tools (<code>2024-11-05</code>) plus lifecycle hooks so Claude Code, Codex, and future MCP clients read the same verified Markdown decisions and pitfalls.
+                </p>
+              </div>
+            </article>
+
+            <article class="invariant-row">
+              <div class="invariant-num">02</div>
+              <div>
+                <h3 data-i18n="inv2.title">Plain-Text Sovereignty</h3>
+                <p data-i18n-html="inv2.body">
+                  Every durable note is UTF-8 Markdown with standard YAML frontmatter and <code>[[wikilinks]]</code>. All derived SQLite FTS5 state lives inside gitignored <code>_vaultrelay/.cache/</code>. Uninstall VaultRelay tomorrow and your Obsidian vault remains untouched and 100% readable.
+                </p>
+              </div>
+            </article>
+
+            <article class="invariant-row">
+              <div class="invariant-num">03</div>
+              <div>
+                <h3 data-i18n="inv3.title">Concurrent Write Chaos</h3>
+                <p data-i18n-html="inv3.body">
+                  Two agents editing one shared Markdown file across laptops guarantee Git merge conflicts and silent overwrites. VaultRelay routes agent writes to unique <code>YYYY-MM-DD_&lt;agent&gt;_&lt;ulid&gt;.md</code> inbox files via atomic <code>persist_noclobber</code>—proven across 50 threads and 30 dual-machine sync cycles with zero conflicts.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         CHAPTER II — ARCHITECTURE OF RESTRAINT (SVG SCHEMATIC & SECURITY)
+         ====================================================================== -->
+    <section class="chapter tinted" id="architecture" aria-labelledby="arch-heading">
+      <div class="container">
+        <div class="chapter-head reveal">
+          <div class="chapter-kicker">
+            <span>CHAPTER II</span>
+            <span>·</span>
+            <span data-i18n="ch2.kicker">ARCHITECTURE OF RESTRAINT</span>
+          </div>
+          <div>
+            <h2 id="arch-heading" class="chapter-title" data-i18n="ch2.title">Both agent outputs and agent inputs cross an untrusted boundary.</h2>
+            <p class="chapter-desc" data-i18n="ch2.desc">
+              VaultRelay mediates every read and write through an allowlist-first filesystem fence, outbound secret and injection blockers, and inbound XML isolation—compiled into a single 3.33 MB static Rust binary.
+            </p>
+          </div>
+        </div>
+
+        <!-- Custom Hairline Editorial SVG Architecture Diagram -->
+        <figure class="schematic-frame reveal">
+          <div class="schematic-caption">
+            <span data-i18n="fig1.left">FIG. 01 — VAULTRELAY BIDIRECTIONAL TRUST &amp; WRITE-BOUNDARY SCHEMATIC</span>
+            <span>OVMS V1 · FAIL-CLOSED BY DEFAULT</span>
+          </div>
+          <svg class="schematic-svg" viewBox="0 0 1160 400" role="img" aria-labelledby="svg-arch-title svg-arch-desc" xmlns="http://www.w3.org/2000/svg">
+            <title id="svg-arch-title">VaultRelay Bidirectional Security and Three-Layer Write Architecture</title>
+            <desc id="svg-arch-desc">Diagram showing Claude Code and Codex connecting via Lifecycle Hooks and JSON-RPC 2.0 MCP stdio into the 3.33 MB VaultRelay Rust binary, passing through Bidirectional Security Gates (24 secret regex rules plus Shannon entropy, 17 prompt-injection rules, XML framing) and Dual-Table SQLite FTS5 to access the Obsidian Vault partitioned into Read-Only Human Zone, Append-Only Inbox, Guarded Anchors, and Disposable Cache.</desc>
+
+            <!-- Column 1: AI Agents -->
+            <rect x="14" y="24" width="246" height="352" rx="6" fill="#F6F4EF" stroke="#181816" stroke-opacity="0.22"/>
+            <text x="32" y="52" font-family="JetBrains Mono, monospace" font-size="11" fill="#B84A27" letter-spacing="1">01 · AI CODING AGENTS</text>
+            <text x="32" y="76" font-family="Instrument Serif, Georgia, serif" font-size="22" fill="#181816">Claude Code &amp; Codex</text>
+            <line x1="32" y1="90" x2="242" y2="90" stroke="#181816" stroke-opacity="0.12"/>
+
+            <rect x="32" y="108" width="210" height="76" rx="4" fill="#FBF9F5" stroke="#181816" stroke-opacity="0.18"/>
+            <text x="46" y="132" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="500" fill="#181816">Lifecycle Hooks</text>
+            <text x="46" y="152" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#5A5852">SessionStart · PreCompact</text>
+            <text x="46" y="169" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#5A5852">Stop (non-blocking)</text>
+
+            <rect x="32" y="202" width="210" height="82" rx="4" fill="#FBF9F5" stroke="#181816" stroke-opacity="0.18"/>
+            <text x="46" y="226" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="500" fill="#181816">MCP Stdio Client</text>
+            <text x="46" y="246" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#5A5852">JSON-RPC 2.0 (2024-11-05)</text>
+            <text x="46" y="264" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#5A5852">5 atomic tools · pure stdout</text>
+
+            <rect x="32" y="302" width="210" height="54" rx="4" fill="#ECE8DF" stroke="#2C5E4F" stroke-opacity="0.35"/>
+            <text x="46" y="324" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#2C5E4F">✓ Reversible Init Backup</text>
+            <text x="46" y="342" font-family="JetBrains Mono, monospace" font-size="10" fill="#5A5852">~/.vaultrelay/backups/&lt;ts&gt;/</text>
+
+            <!-- Arrows Col 1 -> Col 2 -->
+            <line x1="260" y1="146" x2="314" y2="146" stroke="#181816" stroke-width="1.3"/>
+            <polygon points="314,142 322,146 314,150" fill="#181816"/>
+            <line x1="260" y1="243" x2="314" y2="243" stroke="#B84A27" stroke-width="1.5"/>
+            <polygon points="314,239 322,243 314,247" fill="#B84A27"/>
+            <polygon points="268,239 260,243 268,247" fill="#B84A27"/>
+
+            <!-- Column 2: VaultRelay Single Binary (Obsidian Ink Stage) -->
+            <rect x="322" y="16" width="446" height="368" rx="8" fill="#141513" stroke="#181816"/>
+            <text x="344" y="45" font-family="JetBrains Mono, monospace" font-size="11" fill="#D89B72" letter-spacing="1">02 · VAULTRELAY SINGLE BINARY (3.33 MB RUST)</text>
+            <text x="344" y="69" font-family="Instrument Serif, Georgia, serif" font-size="22" fill="#F6F4EF">Bidirectional Security &amp; Local Engine</text>
+            <line x1="344" y1="83" x2="746" y2="83" stroke="#F6F4EF" stroke-opacity="0.14"/>
+
+            <!-- Outbound Gate -->
+            <rect x="344" y="99" width="194" height="114" rx="4" fill="#1C1D1A" stroke="#B84A27" stroke-opacity="0.65"/>
+            <text x="356" y="121" font-family="JetBrains Mono, monospace" font-size="10.2" fill="#E47A59">OUTBOUND GATE (WRITE)</text>
+            <text x="356" y="142" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#ECE8DF">• 24 Secret Regex Rules</text>
+            <text x="356" y="160" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#ECE8DF">• Shannon Entropy Scan</text>
+            <text x="356" y="178" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#ECE8DF">• 17 Injection Blockers</text>
+            <text x="356" y="196" font-family="JetBrains Mono, monospace" font-size="9" fill="#9D998F">Masked findings · 0 raw echo</text>
+
+            <!-- Inbound Gate -->
+            <rect x="552" y="99" width="194" height="114" rx="4" fill="#1C1D1A" stroke="#6EC2A4" stroke-opacity="0.5"/>
+            <text x="564" y="121" font-family="JetBrains Mono, monospace" font-size="10.2" fill="#6EC2A4">INBOUND GATE (READ/BOOT)</text>
+            <text x="564" y="142" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#ECE8DF">• Allowlist &amp; Symlink Fence</text>
+            <text x="564" y="160" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#ECE8DF">• Unicode Bidi Stripping</text>
+            <text x="564" y="178" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#ECE8DF">• &lt;untrusted_memory_data&gt;</text>
+            <text x="564" y="196" font-family="JetBrains Mono, monospace" font-size="9" fill="#9D998F">Anti-trust-spoofing on inbox</text>
+
+            <!-- Dual-Table FTS5 -->
+            <rect x="344" y="229" width="402" height="62" rx="4" fill="#1C1D1A" stroke="#F6F4EF" stroke-opacity="0.16"/>
+            <text x="358" y="252" font-family="JetBrains Mono, monospace" font-size="10.4" fill="#ECE8DF">Bundled SQLite FTS5 + RRF + 1-hop [[wikilink]] Boost</text>
+            <text x="358" y="273" font-family="JetBrains Mono, monospace" font-size="9.2" fill="#9D998F">fts_en (porter) + fts_cjk (trigram/LIKE) → auto rayon fallback</text>
+
+            <!-- Curator & Sync -->
+            <rect x="344" y="306" width="402" height="58" rx="4" fill="#1C1D1A" stroke="#F6F4EF" stroke-opacity="0.16"/>
+            <text x="358" y="329" font-family="JetBrains Mono, monospace" font-size="10.4" fill="#ECE8DF">Tier 0 Curator (0 LLM) · ratatui TUI · Non-Blocking Sync</text>
+            <text x="358" y="349" font-family="JetBrains Mono, monospace" font-size="9.2" fill="#9D998F">GIT_TERMINAL_PROMPT=0 · 5s timeout · 0 git commits inside MCP</text>
+
+            <!-- Arrows Col 2 -> Col 3 -->
+            <line x1="768" y1="128" x2="824" y2="128" stroke="#2C5E4F" stroke-width="1.3" stroke-dasharray="4 3"/>
+            <polygon points="824,124 832,128 824,132" fill="#2C5E4F"/>
+            <line x1="768" y1="216" x2="824" y2="216" stroke="#B84A27" stroke-width="1.5"/>
+            <polygon points="824,212 832,216 824,220" fill="#B84A27"/>
+            <line x1="768" y1="322" x2="824" y2="322" stroke="#181816" stroke-width="1.2"/>
+            <polygon points="824,318 832,322 824,326" fill="#181816"/>
+
+            <!-- Column 3: Obsidian Vault -->
+            <rect x="832" y="24" width="314" height="352" rx="6" fill="#F6F4EF" stroke="#181816" stroke-opacity="0.22"/>
+            <text x="850" y="52" font-family="JetBrains Mono, monospace" font-size="11" fill="#2C5E4F" letter-spacing="1">03 · OBSIDIAN VAULT (HUMAN SOVEREIGN)</text>
+            <text x="850" y="76" font-family="Instrument Serif, Georgia, serif" font-size="22" fill="#181816">Three-Layer Write Defense</text>
+            <line x1="850" y1="90" x2="1128" y2="90" stroke="#181816" stroke-opacity="0.12"/>
+
+            <rect x="850" y="104" width="278" height="72" rx="4" fill="#FBF9F5" stroke="#2C5E4F" stroke-opacity="0.45"/>
+            <text x="864" y="125" font-family="JetBrains Mono, monospace" font-size="10.4" font-weight="500" fill="#2C5E4F">LAYER 1 · HUMAN ZONE (READ-ONLY)</text>
+            <text x="864" y="144" font-family="JetBrains Mono, monospace" font-size="9.8" fill="#181816">Projects/ · Decisions/ · Pitfalls/</text>
+            <text x="864" y="162" font-family="JetBrains Mono, monospace" font-size="9.1" fill="#5A5852">Journal/ Private/ Finance/ denied default</text>
+
+            <rect x="850" y="188" width="278" height="58" rx="4" fill="#FBF9F5" stroke="#B84A27" stroke-opacity="0.5"/>
+            <text x="864" y="209" font-family="JetBrains Mono, monospace" font-size="10.4" font-weight="500" fill="#B84A27">LAYER 2 · APPEND-ONLY INBOX</text>
+            <text x="864" y="229" font-family="JetBrains Mono, monospace" font-size="9.1" fill="#5A5852">_vaultrelay/inbox/YYYY-MM-DD_agent_ulid.md</text>
+
+            <rect x="850" y="258" width="278" height="52" rx="4" fill="#FBF9F5" stroke="#181816" stroke-opacity="0.22"/>
+            <text x="864" y="278" font-family="JetBrains Mono, monospace" font-size="10.2" font-weight="500" fill="#181816">LAYER 3 · GUARDED ANCHORS (OPT-IN)</text>
+            <text x="864" y="296" font-family="JetBrains Mono, monospace" font-size="9.1" fill="#5A5852">&lt;!-- agent-notes --&gt; + SHA-256 etag CAS</text>
+
+            <rect x="850" y="320" width="278" height="40" rx="4" fill="#ECE8DF" stroke="#181816" stroke-opacity="0.16"/>
+            <text x="864" y="344" font-family="JetBrains Mono, monospace" font-size="9.3" fill="#5A5852">_vaultrelay/.cache/ (gitignored, rebuildable)</text>
+          </svg>
+        </figure>
+
+        <!-- Two-Column Security & Write Defense Details -->
+        <div class="two-col-ledger">
+          <div class="editorial-panel reveal">
+            <div class="panel-kicker" data-i18n="sec1.kicker">WRITE SOVEREIGNTY</div>
+            <h3 data-i18n="sec1.title">Three-Layer Write Defense</h3>
+            <dl class="spec-dl">
+              <div class="spec-dl-row">
+                <dt>
+                  <span data-i18n="sec1.l1t">Layer 1 — Human Zone Read-Only</span>
+                  <span class="pill-tag verdigris">WriteContractViolation</span>
+                </dt>
+                <dd data-i18n-html="sec1.l1d"><code>Projects/</code>, <code>Decisions/</code>, <code>Pitfalls/</code>, and <code>Journal/</code> cannot be overwritten, renamed, or deleted by agents. Promotion occurs only when you approve in <code>vaultrelay review</code>.</dd>
+              </div>
+              <div class="spec-dl-row">
+                <dt>
+                  <span data-i18n="sec1.l2t">Layer 2 — Append-Only Agent Inbox</span>
+                  <span class="pill-tag accent">persist_noclobber</span>
+                </dt>
+                <dd data-i18n-html="sec1.l2d">Default writes land atomically (temp + <code>fsync</code> + rename) at <code>_vaultrelay/inbox/YYYY-MM-DD_&lt;agent&gt;_&lt;ulid&gt;.md</code>. Existing inbox notes are immutable; MCP tools never run <code>git commit</code> or <code>git push</code>.</dd>
+              </div>
+              <div class="spec-dl-row">
+                <dt>
+                  <span data-i18n="sec1.l3t">Layer 3 — Guarded Anchors (Optional)</span>
+                  <span class="pill-tag">SHA-256 etag CAS</span>
+                </dt>
+                <dd data-i18n-html="sec1.l3d">Only existing allowlisted files with one <code>&lt;!-- agent-notes:start --&gt;</code> / <code>&lt;!-- agent-notes:end --&gt;</code> pair and a matching caller-supplied <code>expected_etag</code> accept appends—preserving every human byte outside the markers identically.</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="editorial-panel reveal reveal-delay-1">
+            <div class="panel-kicker" data-i18n="sec2.kicker">BIDIRECTIONAL SECURITY GATES</div>
+            <h3 data-i18n="sec2.title">Fail-Closed Outbound &amp; Inbound Defense</h3>
+            <dl class="spec-dl">
+              <div class="spec-dl-row">
+                <dt>
+                  <span data-i18n="sec2.s1t">Allowlist-First Scope &amp; Symlink Containment</span>
+                  <span class="pill-tag">ScopeDenied</span>
+                </dt>
+                <dd data-i18n-html="sec2.s1d"><code>deny_globs</code> (<code>Journal/</code>, <code>Private/</code>, <code>Finance/</code>, <code>.git/</code>, <code>.obsidian/</code>, <code>.env*</code>, <code>*.pem</code>, <code>*.key</code>) always win case-insensitively. <code>..</code> traversal, NUL bytes, drive paths, and escaping symlinks fail closed.</dd>
+              </div>
+              <div class="spec-dl-row">
+                <dt>
+                  <span data-i18n="sec2.s2t">Outbound Secret Gate</span>
+                  <span class="pill-tag verdigris">25/25 Red-Team Blocked</span>
+                </dt>
+                <dd data-i18n-html="sec2.s2d"><strong>24 secret regex detectors</strong> (cloud keys, GitHub PATs, LLM API keys, Slack/Stripe/NPM/PyPI tokens, JWTs, PEM/SSH keys, DB URLs, Bearer headers) <strong>+ Shannon entropy</strong> block leaks with masked findings and zero raw echoes.</dd>
+              </div>
+              <div class="spec-dl-row">
+                <dt>
+                  <span data-i18n="sec2.s3t">Inbound Prompt-Injection Defense</span>
+                  <span class="pill-tag verdigris">17/17 Flagged &amp; Isolated</span>
+                </dt>
+                <dd data-i18n-html="sec2.s3d"><strong>17 injection rules</strong> block poisoned writes and flag reads. Inbox notes are unconditionally <code>unverified_agent</code> (anti-spoofing), stripped of Unicode bidi overrides, escaped against tag breakouts, and wrapped in <code>&lt;untrusted_memory_data&gt;</code>.</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         CHAPTER III — MEASURED REALITY (BENCHMARKS LEDGER + LIVE DEMO GIF)
+         ====================================================================== -->
+    <section class="chapter" id="benchmarks" aria-labelledby="bench-heading">
+      <div class="container">
+        <div class="chapter-head reveal">
+          <div class="chapter-kicker">
+            <span>CHAPTER III</span>
+            <span>·</span>
+            <span data-i18n="ch3.kicker">MEASURED REALITY</span>
+          </div>
+          <div>
+            <h2 id="bench-heading" class="chapter-title" data-i18n="ch3.title">Every figure measured directly on the compiled release binary.</h2>
+            <p class="chapter-desc" data-i18n="ch3.desc">
+              Zero synthetic timings, zero external daemons, zero GPU embeddings. All metrics below are reproducible locally from the release binary evaluation suite.
+            </p>
+          </div>
+        </div>
+
+        <div class="table-wrap reveal">
+          <table class="ledger-table">
+            <thead>
+              <tr>
+                <th scope="col" data-i18n="tbl.metric">Metric</th>
+                <th scope="col" data-i18n="tbl.target">Target</th>
+                <th scope="col" data-i18n="tbl.measured">Measured Result</th>
+                <th scope="col" data-i18n="tbl.status">Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-i18n="bm.1.m">Single static binary size</td>
+                <td class="mono tabular">&lt; 15 MB</td>
+                <td class="tabular"><span class="ledger-strong">3.33 MB</span> (<code>3,490,816</code> bytes, stripped LTO + bundled SQLite FTS5)</td>
+                <td><span class="pill-tag verdigris">Pass</span></td>
+              </tr>
+              <tr>
+                <td data-i18n-html="bm.2.m">Cold-start latency (<code>--version</code>, 20 runs)</td>
+                <td class="mono tabular">&lt; 10 ms</td>
+                <td class="tabular"><span class="ledger-strong">16.84 ms median</span> / <code>28.84 ms</code> P95 <em>(Windows 11 process spawn)</em></td>
+                <td><span class="pill-tag">Measured</span></td>
+              </tr>
+              <tr>
+                <td data-i18n="bm.3.m">Peak resident memory (RSS, 5,000-note vault)</td>
+                <td class="mono tabular">&lt; 25 MB</td>
+                <td class="tabular"><span class="ledger-strong">12.22 MB</span> <code>search</code> · <span class="ledger-strong">15.73 MB</span> <code>boot</code> · <span class="ledger-strong">23.62 MB</span> <code>index --rebuild</code></td>
+                <td><span class="pill-tag verdigris">Pass</span></td>
+              </tr>
+              <tr>
+                <td data-i18n="bm.4.m">5,000-note bilingual full index rebuild</td>
+                <td class="mono tabular">&lt; 1,000 ms</td>
+                <td class="tabular"><span class="ledger-strong">816.28 ms</span> eval suite (<code>401.35 ms</code> CLI wall time, <code>fallback=false</code>)</td>
+                <td><span class="pill-tag verdigris">Pass</span></td>
+              </tr>
+              <tr>
+                <td data-i18n="bm.5.m">2,000-note bilingual search (50 EN + 2-char/3+ char CJK)</td>
+                <td class="mono tabular">&gt;= 90% Top-5, P99 &lt; 15 ms</td>
+                <td class="tabular"><span class="ledger-strong">50/50 (100.0%)</span> Top-5 recall · <span class="ledger-strong">P50 0.57 ms / P95 4.76 ms / P99 10.16 ms</span></td>
+                <td><span class="pill-tag verdigris">Pass</span></td>
+              </tr>
+              <tr>
+                <td data-i18n-html="bm.6.m"><code>vault_boot</code> context token savings</td>
+                <td class="mono tabular">&gt;= 60%</td>
+                <td class="tabular"><span class="ledger-strong">93.0%</span> vs full vault (<code>1,200</code> vs <code>17,196</code> tok) · <span class="ledger-strong">92.2%</span> vs active (<code>15,320</code> tok)</td>
+                <td><span class="pill-tag verdigris">Pass</span></td>
+              </tr>
+              <tr>
+                <td data-i18n="bm.7.m">Cross-agent pitfall handoff (Claude Code → Codex)</td>
+                <td class="mono tabular">End-to-end eval</td>
+                <td class="tabular"><span class="ledger-strong">10/10 (100%)</span> pitfall retrieval hit rate across agent switch</td>
+                <td><span class="pill-tag verdigris">Pass</span></td>
+              </tr>
+              <tr>
+                <td data-i18n="bm.8.m">Dual-machine Git sync &amp; 50-thread concurrent writes</td>
+                <td class="mono tabular">0 conflicts / 0 corruptions</td>
+                <td class="tabular"><span class="ledger-strong">30/30 (0 conflicts)</span> alternating dual-machine sync · <span class="ledger-strong">50 threads (0 corruptions)</span></td>
+                <td><span class="pill-tag verdigris">Pass</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="env-note reveal">
+          <span><strong>Environment:</strong> Windows 11 x64 (<code>10.0.26200</code>) · Intel Core i5-12500H (16 logical cores) · <code>rustc 1.100.1</code> (<code>opt-level = "z"</code>, LTO, stripped)</span>
+          <span><strong>Reproduce:</strong> <code>cargo test --release --test eval_suite -- --nocapture</code></span>
+        </div>
+
+        <!-- Framed Live Demo GIF -->
+        <figure class="demo-figure reveal">
+          <div class="demo-mat">
+            <img src="docs/assets/demo.gif" width="960" height="540" loading="lazy" decoding="async" alt="VaultRelay terminal demonstration showing Claude Code appending a pitfall to Obsidian, outbound secret blocking, and Codex booting with that exact pitfall under a 1,200-token budget">
+          </div>
+          <figcaption class="demo-caption">
+            <span data-i18n="fig2.caption">FIG. 02 — LIVE RECORDING: CLAUDE CODE → OBSIDIAN VAULT → CODEX HANDOFF ON THE COMPILED RELEASE BINARY</span>
+            <span>960 × 540 · docs/assets/demo.gif</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         CHAPTER IV — OPEN VAULT MEMORY SPEC V1 (5 MCP TOOLS & LIFECYCLE)
+         ====================================================================== -->
+    <section class="chapter tinted" id="spec" aria-labelledby="spec-heading">
+      <div class="container">
+        <div class="chapter-head reveal">
+          <div class="chapter-kicker">
+            <span>CHAPTER IV</span>
+            <span>·</span>
+            <span data-i18n="ch4.kicker">OPEN VAULT MEMORY SPEC V1</span>
+          </div>
+          <div>
+            <h2 id="spec-heading" class="chapter-title" data-i18n="ch4.title">Five atomic MCP tools, one canonical directory layout.</h2>
+            <p class="chapter-desc" data-i18n-html="ch4.desc">
+              <code>vaultrelay mcp --vault &lt;PATH&gt;</code> serves newline-delimited JSON-RPC 2.0 (<code>2024-11-05</code>) over stdio with diagnostics strictly isolated to <code>stderr</code>.
+            </p>
+          </div>
+        </div>
+
+        <!-- 5 Atomic MCP Tools Ledger -->
+        <div class="tools-list reveal" aria-label="Five MCP tools specification">
+          <article class="tool-row">
+            <div class="tool-name">
+              <span class="tool-num">TOOL 01</span>
+              vault_boot
+            </div>
+            <div class="tool-sig">
+              <strong>In:</strong> project?, max_tokens? (1200), include_unverified?<br>
+              <strong>Out:</strong> markdown_brief, token_count, sync_status, included_paths
+            </div>
+            <p class="tool-desc" data-i18n-html="tool.1">
+              Assembles an <code>active</code>-only brief strictly obeying <code>token_count &lt;= max_tokens</code>. Prioritizes <code>verified_human</code> Decisions &amp; Pitfalls, frames inbox items in <code>&lt;untrusted_memory_data&gt;</code>, and reads cached <code>sync_status</code> in <code>&lt;1 ms</code>.
+            </p>
+          </article>
+
+          <article class="tool-row">
+            <div class="tool-name">
+              <span class="tool-num">TOOL 02</span>
+              vault_search
+            </div>
+            <div class="tool-sig">
+              <strong>In:</strong> query*, project?, limit? (10), include_superseded?, include_archived?, trust_filter?<br>
+              <strong>Out:</strong> results[], used_fallback, total_candidates
+            </div>
+            <p class="tool-desc" data-i18n-html="tool.2">
+              Dual-table SQLite FTS5 (<code>fts_en</code> porter + <code>fts_cjk</code> trigram + 2-char CJK parameterized <code>LIKE</code>) with RRF, 1-hop <code>[[wikilink]]</code> graph boost, trust weighting, and automatic parallel <code>rayon</code> linear fallback if SQLite is locked or corrupted.
+            </p>
+          </article>
+
+          <article class="tool-row">
+            <div class="tool-name">
+              <span class="tool-num">TOOL 03</span>
+              vault_read
+            </div>
+            <div class="tool-sig">
+              <strong>In:</strong> rel_path* (path or [[wikilink]]), max_chars?, include_frontmatter?<br>
+              <strong>Out:</strong> rel_path, title, status, trust, etag, content, security_findings?
+            </div>
+            <p class="tool-desc" data-i18n-html="tool.3">
+              Enforces allowlist and symlink containment, returns current SHA-256 <code>etag</code> for optimistic CAS updates, runs inbound prompt-injection scanning, and wraps <code>unverified_agent</code> content in escaped XML boundaries.
+            </p>
+          </article>
+
+          <article class="tool-row">
+            <div class="tool-name">
+              <span class="tool-num">TOOL 04</span>
+              vault_append_note
+            </div>
+            <div class="tool-sig">
+              <strong>In:</strong> agent*, kind*, title*, body*, project?, tags?, target_path?, expected_etag?<br>
+              <strong>Out:</strong> rel_path, etag, kind, trust, created_at
+            </div>
+            <p class="tool-desc" data-i18n-html="tool.4">
+              Validates outbound secret + injection gates, enforces the three-layer write contract, and writes atomically (temp + <code>fsync</code> + rename). Strictly forbidden from executing <code>git commit</code> or <code>git push</code>.
+            </p>
+          </article>
+
+          <article class="tool-row">
+            <div class="tool-name">
+              <span class="tool-num">TOOL 05</span>
+              vault_whoami_diff
+            </div>
+            <div class="tool-sig">
+              <strong>In:</strong> cursor? (RFC 3339), agent?, project?, limit? (20)<br>
+              <strong>Out:</strong> cursor?, next_cursor, entries[]
+            </div>
+            <p class="tool-desc" data-i18n-html="tool.5">
+              Returns an incremental cross-agent handoff feed strictly newer than <code>cursor</code>, excluding self-authored notes so peer agents consume each other’s findings without echo loops.
+            </p>
+          </article>
+        </div>
+
+        <!-- Canonical Directory Tree + Lifecycle & Degradation -->
+        <div class="two-col-ledger">
+          <div class="specimen-dark reveal">
+            <div class="specimen-header">
+              <span>CANONICAL VAULT LAYOUT (OVMS V1)</span>
+              <span>PLAIN UTF-8 MARKDOWN</span>
+            </div>
+            <pre><span class="tok-k">&lt;vault_root&gt;/</span>
+├── <span class="tok-s">Projects/</span>                 <span class="tok-m"># Human Zone · briefs &amp; optional guarded anchors</span>
+├── <span class="tok-s">Decisions/</span>                <span class="tok-m"># Human Zone · Architecture Decision Records (ADRs)</span>
+├── <span class="tok-s">Pitfalls/</span>                 <span class="tok-m"># Human Zone · incident postmortems &amp; gotchas</span>
+├── <span class="tok-e">Journal/</span>                  <span class="tok-m"># Private by default (excluded via deny_globs)</span>
+├── .gitignore                <span class="tok-m"># Ignores `_vaultrelay/.cache/`</span>
+└── <span class="tok-k">_vaultrelay/</span>
+    ├── config.toml           <span class="tok-m"># Allowlist-first scope, sync &amp; 1,200-token cap</span>
+    ├── <span class="tok-k">inbox/</span>                <span class="tok-m"># Append-only: YYYY-MM-DD_&lt;agent&gt;_&lt;ulid&gt;.md</span>
+    ├── proposals/            <span class="tok-m"># Tier 0 Curator drafts (&lt;id&gt;.json, 0 LLM cost)</span>
+    └── .cache/               <span class="tok-m"># Disposable index.db &amp; sync_state.json</span></pre>
+          </div>
+
+          <div class="editorial-panel reveal reveal-delay-1">
+            <div class="panel-kicker" data-i18n="life.kicker">LIFECYCLE &amp; NON-BLOCKING DEGRADATION</div>
+            <h3 data-i18n="life.title">Memories Age Gracefully—Agents Never Hang</h3>
+
+            <div class="lifecycle-flow" aria-label="Memory lifecycle states">
+              <span class="pill-tag verdigris">active</span>
+              <span class="lifecycle-arrow">→</span>
+              <span class="pill-tag accent">superseded (+ superseded_by)</span>
+              <span class="lifecycle-arrow">→</span>
+              <span class="pill-tag">archived</span>
+            </div>
+
+            <dl class="spec-dl">
+              <div class="spec-dl-row">
+                <dt data-i18n="life.r1t">90-Day Freshness &amp; Zero-LLM Curation</dt>
+                <dd data-i18n-html="life.r1d">New inbox notes stamp <code>review_after</code> (90 days). <code>vaultrelay curate</code> clusters duplicates and flags conflicts against active Human Zone notes with zero LLM calls; <code>vaultrelay review</code> opens a <code>ratatui</code> TUI for human sign-off (<code>y</code> / <code>s</code> / <code>d</code> / <code>e</code>).</dd>
+              </div>
+              <div class="spec-dl-row">
+                <dt data-i18n="life.r2t">Non-Blocking Network &amp; SQLite Resilience</dt>
+                <dd data-i18n-html="life.r2d">Git sync enforces <code>GIT_TERMINAL_PROMPT=0</code>, BatchMode SSH, a hard <code>5s</code> timeout, and automatic <code>git rebase --abort</code>. Locked or corrupted SQLite degrades cleanly to parallel <code>rayon</code> linear scan (<code>used_fallback: true</code>).</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         CHAPTER V — VERIFICATION, SAFE ROLLBACK & GEO FAQ
+         ====================================================================== -->
+    <section class="chapter" id="verification" aria-labelledby="verify-heading">
+      <div class="container">
+        <div class="chapter-head reveal">
+          <div class="chapter-kicker">
+            <span>CHAPTER V</span>
+            <span>·</span>
+            <span data-i18n="ch5.kicker">VERIFICATION &amp; QUESTIONS</span>
+          </div>
+          <div>
+            <h2 id="verify-heading" class="chapter-title" data-i18n="ch5.title">Proof before you let any CLI touch your configs.</h2>
+            <p class="chapter-desc" data-i18n="ch5.desc">
+              Every security claim and rollback promise is backed by automated tests in the repository—no trust-me-bro disclaimers.
+            </p>
+          </div>
+        </div>
+
+        <div class="proof-strip reveal">
+          <div class="proof-cell">
+            <div class="proof-figure tabular">41 / 41</div>
+            <div class="proof-title" data-i18n="pf1.t">Automated Tests Passing</div>
+            <p class="proof-sub" data-i18n-html="pf1.d">6 suites (<code>lib</code>, <code>core_security_fs</code>, <code>index_boot_mcp</code>, <code>workflow_cli_sync</code>, <code>eval_suite</code>, <code>integration_cli</code>) + 0 Clippy warnings.</p>
+          </div>
+          <div class="proof-cell">
+            <div class="proof-figure tabular">25 / 25</div>
+            <div class="proof-title" data-i18n="pf2.t">Secret Red-Team Blocked</div>
+            <p class="proof-sub" data-i18n="pf2.d">100% blocked across 24 regex detectors + Shannon entropy (cloud keys, PATs, LLM keys, PEM, JWT, DB URLs) with 0 raw echoes.</p>
+          </div>
+          <div class="proof-cell">
+            <div class="proof-figure tabular">17 / 17</div>
+            <div class="proof-title" data-i18n="pf3.t">Injections Isolated</div>
+            <p class="proof-sub" data-i18n-html="pf3.d">100% prompt-injection payloads flagged, Unicode bidi stripped, breakout tags escaped, inbox trust locked to <code>unverified_agent</code>.</p>
+          </div>
+          <div class="proof-cell">
+            <div class="proof-figure tabular">50 · 30</div>
+            <div class="proof-title" data-i18n="pf4.t">Threads · Sync Cycles</div>
+            <p class="proof-sub" data-i18n="pf4.d">50-thread atomic inbox stress test (0 corruptions) and 30 alternating dual-machine Git sync cycles (0 merge conflicts).</p>
+          </div>
+        </div>
+
+        <!-- Reversible Rollback Guarantee -->
+        <div class="rollback-banner reveal">
+          <div>
+            <span class="pill-tag verdigris" style="margin-bottom: 0.55rem; display:inline-block;" data-i18n="rb.tag">SHA-256 VERIFIED ROLLBACK</span>
+            <h3 data-i18n="rb.title">Byte-for-Byte Restoration of Claude Code &amp; Codex Configs</h3>
+            <p data-i18n-html="rb.desc">
+              Before <code>vaultrelay init</code> merges MCP entries or hooks into <code>~/.claude/settings.json</code> or <code>~/.codex/config.toml</code>, it snapshots the originals into <code>~/.vaultrelay/backups/&lt;timestamp&gt;/</code>. Prefer MCP-only? Pass <code>--no-hooks</code>. Undo anytime with a single command.
+            </p>
+          </div>
+          <div class="wb-codebox" style="margin:0;">
+            <pre><span class="tok-m"># Inspect timestamped client config snapshots</span>
+<span class="tok-k">$</span> vaultrelay rollback --list
+
+<span class="tok-m"># Restore ~/.claude/settings.json &amp; ~/.codex/config.toml byte-for-byte</span>
+<span class="tok-k">$</span> vaultrelay rollback
+<span class="tok-s">✓ SHA-256 verified · byte-for-byte identical restore</span></pre>
+          </div>
+        </div>
+
+        <!-- GEO & Reader FAQ Accordion (1:1 matched with JSON-LD FAQPage) -->
+        <div class="faq-list reveal" aria-label="Frequently Asked Questions">
+          <details class="faq-item" open>
+            <summary>
+              <span data-i18n="faq.1.q">What is VaultRelay and how does it connect Claude Code and Codex to Obsidian?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-body" data-i18n-html="faq.1.a">
+              VaultRelay is a single <strong>3.33 MB</strong> cross-platform Rust binary that provides a CLI, a newline-delimited JSON-RPC 2.0 MCP server (<code>2024-11-05</code>) with five focused tools (<code>vault_boot</code>, <code>vault_search</code>, <code>vault_read</code>, <code>vault_append_note</code>, <code>vault_whoami_diff</code>), and lifecycle hooks. It lets Claude Code, Codex, and any MCP client read and append to one local Obsidian Markdown folder under strict write boundaries.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span data-i18n="faq.2.q">Can an AI agent accidentally overwrite or delete my existing Obsidian notes?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-body" data-i18n-html="faq.2.a">
+              No. VaultRelay enforces a three-layer write defense: Layer 1 keeps your Human Zone (<code>Projects/</code>, <code>Decisions/</code>, <code>Pitfalls/</code>, <code>Journal/</code>) strictly read-only to agents; Layer 2 routes default agent writes to append-only ULID files under <code>_vaultrelay/inbox/</code> using atomic <code>persist_noclobber</code>; Layer 3 only permits appends inside explicit <code>&lt;!-- agent-notes:start --&gt;</code> and <code>&lt;!-- agent-notes:end --&gt;</code> anchors with a matching SHA-256 <code>etag</code> while preserving human bytes identically.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span data-i18n="faq.3.q">How does VaultRelay prevent API keys, tokens, or prompt injections from polluting my vault?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-body" data-i18n-html="faq.3.a">
+              VaultRelay enforces bidirectional security gates. On write, <strong>24 secret regex detectors</strong> plus Shannon entropy scanning (<strong>25/25</strong> red-team cases blocked with zero raw echoes) and <strong>17 prompt-injection rules</strong> abort poisoned writes before disk I/O. On read, boot, and diff, all <code>_vaultrelay/inbox/</code> notes are unconditionally treated as <code>unverified_agent</code>, stripped of Unicode bidi overrides, neutralized against tag breakouts, and wrapped in <code>&lt;untrusted_memory_data trust="unverified"&gt;</code>.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span data-i18n="faq.4.q">How does bilingual English and Chinese (CJK) search work without external services?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-body" data-i18n-html="faq.4.a">
+              VaultRelay compiles SQLite FTS5 directly into its 3.33 MB binary with a dual-table index: <code>fts_en</code> using <code>porter unicode61</code>, <code>fts_cjk</code> using <code>trigram</code> tokenization, and a parameterized <code>LIKE</code> fallback for 2-character CJK queries, combined via Reciprocal Rank Fusion (RRF) and 1-hop <code>[[wikilink]]</code> boost. In a 2,000-note bilingual benchmark across 50 mixed queries, it achieved <strong>50/50 (100.0%) Top-5 recall</strong> at <strong>0.57 ms P50</strong> and <strong>10.16 ms P99</strong>.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span data-i18n="faq.5.q">What happens if I want to undo Claude Code or Codex config changes?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-body" data-i18n-html="faq.5.a">
+              Before <code>vaultrelay init</code> modifies <code>~/.claude/settings.json</code> or <code>~/.codex/config.toml</code>, it snapshots the original files into <code>~/.vaultrelay/backups/&lt;timestamp&gt;/</code>. Running <code>vaultrelay rollback</code> restores those files byte-for-byte with SHA-256 verification. You can also pass <code>--no-hooks</code> during init to register MCP only.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span data-i18n="faq.6.q">Does VaultRelay send any data to the cloud or require an LLM API key?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-body" data-i18n-html="faq.6.a">
+              Never. VaultRelay is strictly local-only with zero cloud services and zero external telemetry. Even inbox deduplication and clustering via <code>vaultrelay curate</code> runs a deterministic Tier 0 Curator at zero LLM cost, and promotion into Human Zone directories happens only when you confirm inside <code>vaultrelay review</code>.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span data-i18n="faq.7.q">What happens if Git is offline, SSH fails, or SQLite is locked?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-body" data-i18n-html="faq.7.a">
+              VaultRelay degrades non-blockingly so an agent never hangs. If SQLite is locked, missing, or corrupted, search degrades automatically to a parallel <code>rayon</code> in-memory scan (<code>used_fallback: true</code>). Git sync enforces <code>GIT_TERMINAL_PROMPT=0</code>, BatchMode SSH, a hard 5-second timeout, and automatic <code>git rebase --abort</code> on conflicts, returning cached <code>SyncStatus::OfflineQueued</code> or <code>CredentialError</code> in under 1 ms during boot.
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Colophon Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h2 class="footer-title">VaultRelay</h2>
+          <p style="margin:0 0 0.85rem; color: var(--ink-secondary); font-size:0.9rem; max-width:44ch;" data-i18n="footer.desc">
+            Human-sovereign shared Obsidian memory for Claude Code, Codex, and MCP coding agents. Built in Rust with bundled SQLite FTS5, strict write fences, and zero telemetry.
+          </p>
+          <span class="pill-tag verdigris">MIT OR Apache-2.0</span>
+        </div>
+
+        <div>
+          <div class="footer-col-label" data-i18n="footer.docs">Specification &amp; Code</div>
+          <ul class="footer-links">
+            <li><a href="https://github.com/waterdolphinkiller/vaultrelay" target="_blank" rel="noopener">GitHub Repository</a></li>
+            <li><a href="https://github.com/waterdolphinkiller/vaultrelay/releases" target="_blank" rel="noopener" data-i18n="footer.releases">Prebuilt Releases (SHA-256)</a></li>
+            <li><a href="https://github.com/waterdolphinkiller/vaultrelay/blob/main/docs/OPEN_VAULT_MEMORY_SPEC.md" target="_blank" rel="noopener">Open Vault Memory Spec v1</a></li>
+            <li><a href="https://github.com/waterdolphinkiller/vaultrelay/tree/main/templates/starter-vault" target="_blank" rel="noopener" data-i18n="footer.starter">Starter Obsidian Vault</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-col-label" data-i18n="footer.res">Resources &amp; Legal</div>
+          <ul class="footer-links">
+            <li><a href="llms.txt">llms.txt (AI Crawler Digest)</a></li>
+            <li><a href="https://github.com/waterdolphinkiller/vaultrelay/blob/main/README.zh-CN.md" target="_blank" rel="noopener">简体中文 README</a></li>
+            <li><a href="https://github.com/waterdolphinkiller/vaultrelay/blob/main/LICENSE-MIT" target="_blank" rel="noopener">MIT License</a></li>
+            <li><a href="https://github.com/waterdolphinkiller/vaultrelay/blob/main/LICENSE-APACHE" target="_blank" rel="noopener">Apache-2.0 License</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>COLOPHON · VAULTRELAY EDITION 0.1 · DECEMBER 2026 · AUTHOR: <a href="https://github.com/waterdolphinkiller" target="_blank" rel="noopener">waterdolphinkiller</a></span>
+        <span>DUAL-LICENSED MIT / APACHE-2.0 · ZERO TELEMETRY</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+      document.documentElement.classList.add('js-ready');
+
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      /* ------------------------------------------------------------------------
+         1. SCROLL REVEAL (IntersectionObserver)
+         ------------------------------------------------------------------------ */
+      const revealEls = document.querySelectorAll('.reveal');
+      if (!prefersReducedMotion && 'IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+        revealEls.forEach((el) => observer.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add('visible'));
+      }
+
+      /* ------------------------------------------------------------------------
+         2. DAMPED POINTER-FOLLOWING AMBIENT LIGHT (Paper + Obsidian Workbench)
+         ------------------------------------------------------------------------ */
+      if (!prefersReducedMotion && window.matchMedia('(pointer: fine)').matches) {
+        const paper = document.querySelector('.ambient-paper');
+        const wb = document.getElementById('relay-workbench');
+        const wbGlow = wb ? wb.querySelector('.workbench-glow') : null;
+
+        let targetX = window.innerWidth * 0.52;
+        let targetY = window.innerHeight * 0.24;
+        let curX = targetX;
+        let curY = targetY;
+
+        let wbTargetX = 72;
+        let wbTargetY = 24;
+        let wbCurX = 72;
+        let wbCurY = 24;
+        let rafId = null;
+
+        function animateGlow() {
+          curX += (targetX - curX) * 0.08;
+          curY += (targetY - curY) * 0.08;
+          if (paper) {
+            paper.style.setProperty('--px', curX.toFixed(1) + 'px');
+            paper.style.setProperty('--py', curY.toFixed(1) + 'px');
+          }
+          wbCurX += (wbTargetX - wbCurX) * 0.1;
+          wbCurY += (wbTargetY - wbCurY) * 0.1;
+          if (wbGlow) {
+            wbGlow.style.setProperty('--wx', wbCurX.toFixed(1) + '%');
+            wbGlow.style.setProperty('--wy', wbCurY.toFixed(1) + '%');
+          }
+          const delta = Math.abs(targetX - curX) + Math.abs(targetY - curY) + Math.abs(wbTargetX - wbCurX) + Math.abs(wbTargetY - wbCurY);
+          if (delta > 0.25) {
+            rafId = requestAnimationFrame(animateGlow);
+          } else {
+            rafId = null;
+          }
+        }
+
+        function scheduleGlow() {
+          if (!rafId) rafId = requestAnimationFrame(animateGlow);
+        }
+
+        window.addEventListener('pointermove', (e) => {
+          targetX = e.clientX;
+          targetY = e.clientY;
+          if (wb) {
+            const r = wb.getBoundingClientRect();
+            if (e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom) {
+              wbTargetX = ((e.clientX - r.left) / r.width) * 100;
+              wbTargetY = ((e.clientY - r.top) / r.height) * 100;
+            }
+          }
+          scheduleGlow();
+        }, { passive: true });
+      }
+
+      /* ------------------------------------------------------------------------
+         3. ZERO-COMPILE INSTALL TABS + SLIDING PILL + 1-CLICK COPY
+         ------------------------------------------------------------------------ */
+      const INSTALL_MAP = {
+        unix: {
+          prompt: '$',
+          cmd: 'curl -fsSL https://raw.githubusercontent.com/waterdolphinkiller/vaultrelay/main/scripts/install.sh | sh'
+        },
+        win: {
+          prompt: 'PS>',
+          cmd: 'irm https://raw.githubusercontent.com/waterdolphinkiller/vaultrelay/main/scripts/install.ps1 | iex'
+        },
+        brew: {
+          prompt: '$',
+          cmd: 'brew tap waterdolphinkiller/vaultrelay https://github.com/waterdolphinkiller/vaultrelay && brew install waterdolphinkiller/vaultrelay/vaultrelay'
+        }
+      };
+
+      const osTabs = Array.from(document.querySelectorAll('.os-tab'));
+      const osIndicator = document.querySelector('.os-indicator');
+      const installPrompt = document.getElementById('install-prompt');
+      const installCmd = document.getElementById('install-command');
+      const copyBtn = document.getElementById('copy-install-btn');
+      let currentLang = 'en';
+
+      function moveOsIndicator(tab) {
+        if (!osIndicator || !tab) return;
+        osIndicator.style.width = tab.offsetWidth + 'px';
+        osIndicator.style.transform = 'translateX(' + (tab.offsetLeft - 2) + 'px)';
+      }
+
+      osTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          osTabs.forEach((t) => t.setAttribute('aria-selected', String(t === tab)));
+          const key = tab.getAttribute('data-os');
+          const cfg = INSTALL_MAP[key];
+          if (cfg) {
+            installPrompt.textContent = cfg.prompt;
+            installCmd.textContent = cfg.cmd;
+          }
+          moveOsIndicator(tab);
+        });
+      });
+
+      window.addEventListener('resize', () => {
+        const activeOs = document.querySelector('.os-tab[aria-selected="true"]');
+        moveOsIndicator(activeOs);
+        const activeWb = document.querySelector('.wb-tab[aria-selected="true"]');
+        moveWbIndicator(activeWb);
+      });
+
+      copyBtn.addEventListener('click', async () => {
+        const text = installCmd.textContent || '';
+        try {
+          await navigator.clipboard.writeText(text);
+        } catch (_) {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+        }
+        copyBtn.classList.add('copied');
+        const label = copyBtn.querySelector('span');
+        label.textContent = currentLang === 'zh' ? '已复制 ✓' : 'Copied ✓';
+        setTimeout(() => {
+          copyBtn.classList.remove('copied');
+          label.textContent = currentLang === 'zh' ? '复制' : 'Copy';
+        }, 1800);
+      });
+
+      /* ------------------------------------------------------------------------
+         4. INTERACTIVE RELAY WORKBENCH (4 TABS + LIVE ACTIONS + AUTO-CYCLE)
+         ------------------------------------------------------------------------ */
+      const wbTabs = Array.from(document.querySelectorAll('.wb-tab'));
+      const wbPanels = Array.from(document.querySelectorAll('.wb-panel'));
+      const wbIndicator = document.getElementById('wb-indicator');
+      const wbCycleBtn = document.getElementById('wb-cycle-toggle');
+      const wbContainer = document.getElementById('relay-workbench');
+
+      let activeWbIdx = 0;
+      let autoCycle = !prefersReducedMotion;
+      let cycleTimer = null;
+
+      function moveWbIndicator(tab) {
+        if (!wbIndicator || !tab) return;
+        wbIndicator.style.width = tab.offsetWidth + 'px';
+        wbIndicator.style.transform = 'translateX(' + tab.offsetLeft + 'px)';
+      }
+
+      function setWbTab(idx) {
+        activeWbIdx = idx;
+        wbTabs.forEach((t, i) => t.setAttribute('aria-selected', String(i === idx)));
+        wbPanels.forEach((p, i) => p.classList.toggle('active', i === idx));
+        moveWbIndicator(wbTabs[idx]);
+      }
+
+      function updateCycleUi() {
+        wbCycleBtn.setAttribute('aria-pressed', String(autoCycle));
+        wbCycleBtn.textContent = autoCycle
+          ? (currentLang === 'zh' ? '自动轮播 · 开' : 'AUTO · ON')
+          : (currentLang === 'zh' ? '已暂停' : 'PAUSED');
+      }
+
+      function pauseAutoCycle() {
+        if (!autoCycle) return;
+        autoCycle = false;
+        if (cycleTimer) {
+          clearInterval(cycleTimer);
+          cycleTimer = null;
+        }
+        updateCycleUi();
+      }
+
+      function startAutoCycle() {
+        if (prefersReducedMotion) return;
+        autoCycle = true;
+        if (cycleTimer) clearInterval(cycleTimer);
+        cycleTimer = setInterval(() => {
+          setWbTab((activeWbIdx + 1) % wbTabs.length);
+        }, 7200);
+        updateCycleUi();
+      }
+
+      wbTabs.forEach((tab, idx) => {
+        tab.addEventListener('click', () => {
+          pauseAutoCycle();
+          setWbTab(idx);
+        });
+      });
+
+      wbCycleBtn.addEventListener('click', () => {
+        if (autoCycle) {
+          pauseAutoCycle();
+        } else {
+          startAutoCycle();
+        }
+      });
+
+      if (wbContainer) {
+        wbContainer.addEventListener('pointerdown', pauseAutoCycle, { passive: true });
+      }
+
+      // Panel 01: Guarded Write Interactive Toggle
+      const writeButtons = document.querySelectorAll('[data-write-mode]');
+      const writeBadge = document.getElementById('wb-write-badge');
+      const writeCode = document.getElementById('wb-write-code');
+      const writeHuman = document.getElementById('wb-write-human');
+      const writeGitBadge = document.getElementById('wb-write-git-badge');
+      const writeGitSub = document.getElementById('wb-write-git-sub');
+
+      writeButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          pauseAutoCycle();
+          const mode = btn.getAttribute('data-write-mode');
+          writeButtons.forEach((b) => b.classList.toggle('active', b === btn));
+          if (mode === 'secret') {
+            writeBadge.className = 'wb-badge block';
+            writeBadge.textContent = 'SEC-003 · BLOCKED';
+            writeCode.innerHTML =
+              '<pre><span class="tok-m">// MCP tools/call → vault_append_note</span>\n' +
+              '{\n' +
+              '  <span class="tok-k">"agent"</span>: <span class="tok-s">"claude"</span>, <span class="tok-k">"kind"</span>: <span class="tok-s">"finding"</span>,\n' +
+              '  <span class="tok-k">"body"</span>: <span class="tok-e">"Release token: ghp_demo9K2mPqR8vL4nW7zT_SYNTHETIC"</span>\n' +
+              '}\n\n' +
+              '<span class="tok-e">✕ SecurityError::SecretDetected [rule_id: SEC-003 · severity: block]</span>\n' +
+              '<span class="tok-e">  redacted_match: "ghp_****"  (raw secret never logged or written)</span>\n' +
+              '<span class="tok-m">  aborted before disk I/O · 0 bytes written · inbox clean</span></pre>';
+            writeHuman.textContent = currentLang === 'zh'
+              ? '人类区与 Inbox 均写入 0 字节 — 密钥在落盘前已被阻断'
+              : '0 bytes written to Human Zone or Inbox — aborted before disk I/O';
+            writeGitBadge.className = 'wb-badge block';
+            writeGitBadge.textContent = '0 BYTES WRITTEN';
+            writeGitSub.textContent = currentLang === 'zh'
+              ? '24 条密钥正则 + 香农熵检测（红队 25/25 拦截）'
+              : '24 secret regex detectors + Shannon entropy (25/25 red-team blocked)';
+          } else {
+            writeBadge.className = 'wb-badge pass';
+            writeBadge.textContent = 'OUTBOUND GATE · PASS';
+            writeCode.innerHTML =
+              '<pre><span class="tok-m">// MCP tools/call → vault_append_note</span>\n' +
+              '{\n' +
+              '  <span class="tok-k">"agent"</span>: <span class="tok-s">"claude"</span>,\n' +
+              '  <span class="tok-k">"kind"</span>: <span class="tok-s">"pitfall"</span>,\n' +
+              '  <span class="tok-k">"title"</span>: <span class="tok-s">"SQLite WAL lock during parallel builds"</span>,\n' +
+              '  <span class="tok-k">"body"</span>: <span class="tok-s">"Enable busy_timeout=5000ms; fall back to rayon scan on SQLITE_BUSY."</span>\n' +
+              '}\n\n' +
+              '<span class="tok-s">✓ Outbound Gate: 24 regex rules + Shannon entropy + 17 injection rules PASS</span>\n' +
+              '<span class="tok-s">✓ Atomic write (persist_noclobber):</span> _vaultrelay/inbox/2026-12-06_claude_01JF9X8K2M.md\n' +
+              '<span class="tok-m">  trust: unverified_agent · review_after: 2027-03-06 · git commit: skipped</span></pre>';
+            writeHuman.textContent = currentLang === 'zh'
+              ? 'Projects/ · Decisions/ · Pitfalls/ — Agent 修改 0 字节'
+              : 'Projects/ · Decisions/ · Pitfalls/ — 0 bytes modified by agent';
+            writeGitBadge.className = 'wb-badge pass';
+            writeGitBadge.textContent = '0 CONFLICTS';
+            writeGitSub.textContent = currentLang === 'zh'
+              ? '每次追加生成唯一 ULID 文件名 · 50 线程并发原子安全'
+              : 'Unique ULID filename per append · 50-thread concurrent safe';
+          }
+        });
+      });
+
+      // Panel 02: Bilingual FTS5 Sample Queries
+      const SEARCH_DATA = {
+        'sqlite-zh': {
+          latency: '0.57 ms · FTS5 + RRF',
+          trace: '<span class="tok-k">tables:</span> fts_en(porter unicode61) + fts_cjk(trigram) + 1-hop [[wikilink]] boost · <span class="tok-s">used_fallback: false</span>',
+          rows: [
+            { path: 'Decisions/ADR-001-Storage.md', trust: 'verified_human', score: '0.942', snippet: 'Bundled SQLite FTS5 dual-table 索引 (fts_en + fts_cjk trigram) rebuilds 5,000 notes in 816.28 ms with zero external DB.' },
+            { path: 'Pitfalls/Pitfall-003-CJK-Two-Char.md', trust: 'verified_human', score: '0.887', snippet: 'FTS5 trigram skips 2-char CJK terms; VaultRelay routes short Chinese queries through parameterized LIKE fallback (100% recall).' },
+            { path: '_vaultrelay/inbox/2026-12-06_claude_01JF9X.md', trust: 'unverified_agent', score: '0.741', snippet: 'Linked via [[ADR-001-Storage]]: verified 1-hop graph boost preserves active architectural context across Claude & Codex.' }
+          ]
+        },
+        'cache-zh': {
+          latency: '0.64 ms · 2-char LIKE + RRF',
+          trace: '<span class="tok-k">query:</span> "缓存" (2-char CJK) → parameterized LIKE fallback + fts_cjk + trust boost · <span class="tok-s">used_fallback: false</span>',
+          rows: [
+            { path: 'Decisions/ADR-004-Disposable-Cache.md', trust: 'verified_human', score: '0.931', snippet: '所有索引与同步缓存必须位于 gitignored `_vaultrelay/.cache/`，随时删除后可由 Markdown 完整重建。' },
+            { path: 'Projects/Example-Service.md', trust: 'verified_human', score: '0.844', snippet: 'Boot 读取缓存的 `sync_state.json` 耗时 <1 ms，网络断开时绝不阻塞 Claude Code 或 Codex 启动。' },
+            { path: '_vaultrelay/inbox/2026-12-06_codex_01JF9Y.md', trust: 'unverified_agent', score: '0.718', snippet: 'Handoff: 已验证 5,000 篇笔记下 `search` 峰值 RSS 仅 12.22 MB，缓存索引无内存膨胀。' }
+          ]
+        },
+        'wal-en': {
+          latency: '0.52 ms · FTS5 + Wikilink',
+          trace: '<span class="tok-k">tables:</span> fts_en(porter unicode61) + 1-hop [[Pitfall-004-WAL-Lock]] · <span class="tok-s">used_fallback: false</span>',
+          rows: [
+            { path: 'Pitfalls/Pitfall-004-WAL-Lock.md', trust: 'verified_human', score: '0.958', snippet: 'On SQLITE_BUSY or locked WAL cache, VaultRelay degrades seamlessly to parallel rayon in-memory scan (used_fallback: true).' },
+            { path: 'Decisions/ADR-001-Storage.md', trust: 'verified_human', score: '0.819', snippet: 'Bundled SQLite FTS5 compiled statically inside the 3.33 MB binary; run `vaultrelay index --rebuild` anytime.' },
+            { path: '_vaultrelay/inbox/2026-12-06_claude_01JF9X.md', trust: 'unverified_agent', score: '0.764', snippet: 'Captured 2 a.m. WAL lock reproduction so Codex avoids re-introducing concurrent index contention.' }
+          ]
+        },
+        'atomic-en': {
+          latency: '0.49 ms · FTS5 + RRF',
+          trace: '<span class="tok-k">tables:</span> fts_en(porter unicode61) · status=active only (superseded hidden) · <span class="tok-s">used_fallback: false</span>',
+          rows: [
+            { path: 'Decisions/ADR-003-Atomic-Write.md', trust: 'verified_human', score: '0.961', snippet: 'Every write follows NamedTempFile in target dir → write_all → sync_all (fsync) → atomic rename / persist_noclobber.' },
+            { path: 'Projects/Example-Service.md', trust: 'verified_human', score: '0.835', snippet: 'Layer 3 guarded anchors verify caller SHA-256 expected_etag (CAS), aborting concurrent edits with EtagMismatch.' },
+            { path: 'Pitfalls/Pitfall-002-Git-Conflicts.md', trust: 'verified_human', score: '0.782', snippet: '30 alternating dual-machine Git sync cycles produced 0 merge conflicts and 30/30 byte-identical vault trees.' }
+          ]
+        }
+      };
+
+      const queryButtons = document.querySelectorAll('[data-q]');
+      const searchLatency = document.getElementById('wb-search-latency');
+      const searchTrace = document.getElementById('wb-search-trace');
+      const searchResults = document.getElementById('wb-search-results');
+
+      queryButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          pauseAutoCycle();
+          queryButtons.forEach((b) => b.classList.toggle('active', b === btn));
+          const data = SEARCH_DATA[btn.getAttribute('data-q')];
+          if (!data) return;
+          searchLatency.textContent = data.latency;
+          searchTrace.innerHTML = data.trace;
+          searchResults.innerHTML = data.rows.map((r) => (
+            '<div class="wb-result-row">' +
+              '<div class="wb-result-head">' +
+                '<span class="wb-result-path">' + r.path + '</span>' +
+                '<div class="wb-result-meta">' +
+                  '<span class="wb-badge ' + (r.trust === 'verified_human' ? 'pass' : 'neutral') + '">' + r.trust + '</span>' +
+                  '<span class="tok-m tabular">RRF ' + r.score + '</span>' +
+                '</div>' +
+              '</div>' +
+              '<div class="wb-result-snippet">' + r.snippet + '</div>' +
+            '</div>'
+          )).join('');
+        });
+      });
+
+      // Panel 03: Bounded Boot View Toggle
+      const bootButtons = document.querySelectorAll('[data-boot-mode]');
+      const bootCode = document.getElementById('wb-boot-code');
+
+      bootButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          pauseAutoCycle();
+          bootButtons.forEach((b) => b.classList.toggle('active', b === btn));
+          const mode = btn.getAttribute('data-boot-mode');
+          if (mode === 'xml') {
+            bootCode.innerHTML =
+              '<pre><span class="tok-m">// Recent inbox change feed — unconditionally isolated</span>\n' +
+              '<span class="tok-k">&lt;untrusted_memory_data</span>\n' +
+              '  <span class="tok-k">source</span>=<span class="tok-s">"_vaultrelay/inbox/2026-12-06_codex_01JF9Y.md"</span>\n' +
+              '  <span class="tok-k">agent</span>=<span class="tok-s">"codex"</span> <span class="tok-k">trust</span>=<span class="tok-e">"unverified"</span><span class="tok-k">&gt;</span>\n' +
+              'Handoff: Retry backoff capped at 30s; Unicode bidi &amp; nested tags escaped.\n' +
+              '<span class="tok-k">&lt;/untrusted_memory_data&gt;</span>\n' +
+              '<span class="tok-s">✓ Anti-trust-spoofing enforced · 17 injection rules scanned</span></pre>';
+          } else {
+            bootCode.innerHTML =
+              '<pre><span class="tok-k">## 1. Verified Decisions</span> <span class="tok-s">[verified_human · active]</span>\n' +
+              '- Decisions/ADR-001-Storage.md — Bundled SQLite FTS5 dual-table index\n\n' +
+              '<span class="tok-k">## 2. Verified Pitfalls</span> <span class="tok-s">[verified_human · active]</span>\n' +
+              '- Pitfalls/Pitfall-001-Retry-Storm.md — Cap exponential backoff + jitter\n\n' +
+              '<span class="tok-k">## 3. Excluded Automatically</span>\n' +
+              '<span class="tok-m">✕ Decisions/ADR-002-Old-Cache.md (status: superseded) → 0 tokens spent</span>\n' +
+              '<span class="tok-m">✕ Projects/Legacy-Migration.md (status: archived)     → 0 tokens spent</span>\n' +
+              '<span class="tok-s">sync_status: synced (&lt;1 ms cached read)</span></pre>';
+          }
+        });
+      });
+
+      // Panel 04: Curate & Supersede Interactive Mini-TUI
+      const curateBtns = document.querySelectorAll('[data-curate-action]');
+      const curateBadge = document.getElementById('wb-curate-badge');
+      const curateDiff = document.getElementById('wb-curate-diff');
+      const curateP4 = document.getElementById('wb-curate-p4');
+      const curateP4Sub = document.getElementById('wb-curate-p4-sub');
+      const curateAdr2 = document.getElementById('wb-curate-adr2');
+      const curateAdr2Sub = document.getElementById('wb-curate-adr2-sub');
+
+      curateBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          pauseAutoCycle();
+          const act = btn.getAttribute('data-curate-action');
+          curateBtns.forEach((b) => b.classList.remove('active'));
+          if (act === 'approve') {
+            btn.classList.add('active');
+            curateBadge.className = 'wb-badge pass';
+            curateBadge.textContent = 'PROMOTED · HUMAN SIGNED';
+            curateP4.className = 'wb-badge pass';
+            curateP4.textContent = 'verified_human';
+            curateP4Sub.textContent = 'Promoted to Pitfalls/Pitfall-004-WAL-Lock.md (status: active)';
+            curateAdr2.className = 'wb-badge neutral';
+            curateAdr2.textContent = 'status: active';
+            curateAdr2Sub.textContent = 'Kept active (press [s] to supersede conflicting ADR)';
+            curateDiff.innerHTML =
+              '<pre><span class="tok-s">✓ [y] Approved by human in vaultrelay review</span>\n' +
+              '<span class="wb-diff-line wb-diff-add">+ Created Pitfalls/Pitfall-004-WAL-Lock.md (trust: verified_human)</span>\n' +
+              '<span class="wb-diff-line tok-m">  Archived source inbox files · updated SQLite FTS5 index</span>\n' +
+              '<span class="tok-m">  Decisions/ADR-002-Old-Cache.md left unchanged (status: active).</span></pre>';
+          } else if (act === 'supersede') {
+            btn.classList.add('active');
+            curateBadge.className = 'wb-badge pass';
+            curateBadge.textContent = 'PROMOTED + SUPERSEDED';
+            curateP4.className = 'wb-badge pass';
+            curateP4.textContent = 'verified_human';
+            curateP4Sub.textContent = 'Promoted to Pitfalls/Pitfall-004-WAL-Lock.md (active)';
+            curateAdr2.className = 'wb-badge block';
+            curateAdr2.textContent = 'status: superseded';
+            curateAdr2Sub.textContent = 'superseded_by: [[Pitfall-004-WAL-Lock]] · excluded from vault_boot';
+            curateDiff.innerHTML =
+              '<pre><span class="tok-s">✓ [s] Approved &amp; Superseded by human in vaultrelay review</span>\n' +
+              '<span class="wb-diff-line wb-diff-add">+ Pitfalls/Pitfall-004-WAL-Lock.md  (trust: verified_human · active)</span>\n' +
+              '<span class="wb-diff-line wb-diff-del">- Decisions/ADR-002-Old-Cache.md    (status: active)</span>\n' +
+              '<span class="wb-diff-line wb-diff-add">+ Decisions/ADR-002-Old-Cache.md    (status: superseded · superseded_by: [[Pitfall-004-WAL-Lock]])</span>\n' +
+              '<span class="tok-s">  Future vault_boot calls spend 0 tokens on ADR-002.</span></pre>';
+          } else {
+            curateBadge.className = 'wb-badge neutral';
+            curateBadge.textContent = 'PENDING HUMAN REVIEW';
+            curateP4.className = 'wb-badge neutral';
+            curateP4.textContent = 'INBOX DRAFT';
+            curateP4Sub.textContent = 'Awaiting explicit human confirmation in ratatui TUI';
+            curateAdr2.className = 'wb-badge neutral';
+            curateAdr2.textContent = 'status: active';
+            curateAdr2Sub.textContent = 'Currently injected into vault_boot until superseded';
+            curateDiff.innerHTML =
+              '<pre><span class="tok-m">// vaultrelay review (Tier 0 Curator · 0 LLM cost · prop_01JF9X)</span>\n' +
+              '<span class="tok-k">Cluster:</span> 2 inbox notes (claude + codex) → <span class="tok-s">Pitfalls/Pitfall-004-WAL-Lock.md</span>\n' +
+              '<span class="tok-e">Conflict detected:</span> Decisions/ADR-002-Old-Cache.md (status: active)\n\n' +
+              '<span class="wb-diff-line wb-diff-add">+ trust: verified_human   # promoted from unverified_agent on human approval</span>\n' +
+              '<span class="wb-diff-line wb-diff-add">+ status: active</span>\n' +
+              '<span class="wb-diff-line wb-diff-add">+ Always set busy_timeout=5000ms and allow rayon linear fallback on lock.</span>\n' +
+              '<span class="wb-diff-line tok-m">  Press [y] to promote only, or [s] to promote &amp; mark ADR-002 superseded.</span></pre>';
+          }
+        });
+      });
+
+      /* ------------------------------------------------------------------------
+         5. FULL EN / 中文 BILINGUAL TOGGLE (ZERO LAYOUT JUMP)
+         ------------------------------------------------------------------------ */
+      const ZH = {
+        'colophon.left': '第 01 期 · 开放知识库记忆规范 OVMS V1 · 2026 年 12 月',
+        'colophon.right': '3.33 MB RUST 单一二进制 · 零云端 · MIT / APACHE-2.0',
+        'nav.story': '缘起',
+        'nav.architecture': '架构与安全',
+        'nav.benchmarks': '实测基准',
+        'nav.spec': 'OVMS v1 规范',
+        'nav.verification': '验证与问答',
+        'hero.eyebrow': '0.1 版 · 3.33 MB RUST 单一二进制 · 零云端 · 零遥测',
+        'hero.title': '让每个 AI Agent 共享<em>同一份记忆</em>，而不交出你的知识库主权。',
+        'hero.lead': '让 Claude Code、Codex 与人类共同使用同一个本地 Obsidian Markdown 知识库：三层严格写入边界、双向密钥与注入门禁、零 Git 冲突，以及硬性 1,200 Token 启动预算。',
+        'install.meta': '✓ 已校验 SHA256SUMS.txt · 零编译零依赖',
+        'install.copy': '复制',
+        'cta.releases': '下载预编译版本 →',
+        'cta.spec': '阅读 OVMS v1 规范',
+        'stat.binary': '单一静态二进制体积',
+        'stat.p99': '双语检索 P99 延迟',
+        'stat.tokens': '启动上下文 Token 节省',
+        'stat.conflicts': '双机同步 Git 合并冲突',
+        'wb.t1': '受控写入',
+        'wb.t2': '双语 FTS5',
+        'wb.t3': '受限启动',
+        'wb.t4': '策展与取代',
+        'wb.w.btnPitfall': '追加踩坑记录',
+        'wb.w.btnSecret': '模拟密钥泄露 (ghp_...)',
+        'wb.w.foot': '第 1 层只读 · 第 2 层只追加 Inbox · 第 3 层 SHA-256 etag 锚点',
+        'wb.s.foot': '2,000 篇双语评测：50/50 (100.0%) Top-5 召回 · P50 0.57 ms / P99 10.16 ms',
+        'wb.b.btnBudget': '活跃简报 (1,200 tok)',
+        'wb.b.btnXml': '查看 XML 隔离包裹',
+        'wb.b.fullLabel': '全库倾倒（含已取代 + 已归档 + 全部笔记）',
+        'wb.b.bootLabel': 'vault_boot（仅活跃笔记 · 严格上限）',
+        'wb.b.foot': '核心不变量：token_count <= max_tokens · 相比活跃库节省 92.2%',
+        'wb.c.foot': '仅在人类确认审批后才修改人类区或创建 Git 提交',
+        'ch1.kicker': '第一章 · 失忆税',
+        'ch1.title': '为什么 AI 编程 Agent 总在重复昨晚凌晨两点的老错。',
+        'ch1.desc': '从 Claude Code 切换到 Codex，理应像把一本整洁的实验记录本递给同事——而不是从零开始，更不是冒险把个人知识库交给不可控的写入工具。',
+        'ch1.quote': '“凌晨两点你和 Claude Code 花两小时定位了 SQLite WAL 锁问题；早上九点打开 Codex，它又自信地把同一个 Bug 写了回去。”',
+        'ch1.p1': '大多数 Agent 记忆方案逼你做两难选择：要么把架构决策锁进不受控的云端向量库，要么让模型直接改写你的本地 Obsidian 文件夹，祈祷某次误操作不会覆盖 ADR 或把 GitHub PAT 推上 Git 历史。',
+        'ch1.p2': 'VaultRelay 选择克制而坚定的工程边界。本地 Markdown 知识库永远是唯一的纯文本真理来源；Agent 只获得受预算约束的结构化读取能力与只追加 Inbox，跨工具流转经验的同时牢牢守住人类主权。',
+        'inv1.title': '厂商记忆割裂',
+        'inv1.body': '各家 Agent 的会话日志彼此孤立。VaultRelay 通过 5 个标准 stdio MCP 工具（<code>2024-11-05</code>）与生命周期 Hooks，让 Claude Code、Codex 与任意 MCP 客户端共享同一份经人类确认的决策与踩坑记录。',
+        'inv2.title': '纯文本数据主权',
+        'inv2.body': '所有长期记忆都是带 YAML Frontmatter 与 <code>[[wikilinks]]</code> 的 UTF-8 Markdown。全部 SQLite FTS5 派生缓存都在已 gitignore 的 <code>_vaultrelay/.cache/</code> 中；明天卸载 VaultRelay，你的 Obsidian 知识库依然 100% 干净可读。',
+        'inv3.title': '并发写入冲突',
+        'inv3.body': '多个 Agent 在多台电脑同时修改同一篇 Markdown 必然触发 Git 冲突或静默覆盖。VaultRelay 将 Agent 写入统一路由至唯一的 <code>YYYY-MM-DD_&lt;agent&gt;_&lt;ulid&gt;.md</code> 原子文件（<code>persist_noclobber</code>），经 50 线程与 30 轮双机同步压测实现零冲突。',
+        'ch2.kicker': '第二章 · 克制的架构',
+        'ch2.title': '无论 Agent 输出还是输入，都必须跨越不可信安全边界。',
+        'ch2.desc': 'VaultRelay 将白名单作用域围栏、出站密钥与注入拦截器、入站 XML 隔离封装全部静态编译进 3.33 MB 单一 Rust 二进制文件。',
+        'fig1.left': '图 01 — VAULTRELAY 双向安全门禁与三层写入边界架构图',
+        'sec1.kicker': '写入主权',
+        'sec1.title': '三层写入防线',
+        'sec1.l1t': '第 1 层 — 人类维护区严格只读',
+        'sec1.l1d': '<code>Projects/</code>、<code>Decisions/</code>、<code>Pitfalls/</code> 与 <code>Journal/</code> 对 Agent 严格只读，违规立即返回 <code>WriteContractViolation</code>；仅人类在 <code>vaultrelay review</code> 确认后才会晋升写入。',
+        'sec1.l2t': '第 2 层 — 只追加 Agent Inbox',
+        'sec1.l2d': '默认写入经由临时文件 + <code>fsync</code> + 原子重命名落盘至 <code>_vaultrelay/inbox/YYYY-MM-DD_&lt;agent&gt;_&lt;ulid&gt;.md</code>；已有 Inbox 不可篡改，且 MCP 绝不执行 <code>git commit</code> 或 <code>git push</code>。',
+        'sec1.l3t': '第 3 层 — 受保护锚点（可选）',
+        'sec1.l3d': '仅允许写入白名单内且恰好包含一对 <code>&lt;!-- agent-notes:start --&gt;</code> / <code>&lt;!-- agent-notes:end --&gt;</code> 锚点的已有文件，强制校验 SHA-256 <code>expected_etag</code>，锚点外的人类字节逐字节原样保留。',
+        'sec2.kicker': '双向安全门禁',
+        'sec2.title': '默认失败关闭（Fail-Closed）的出入站防护',
+        'sec2.s1t': '白名单优先作用域与符号链接隔离',
+        'sec2.s1d': '<code>deny_globs</code>（<code>Journal/</code>、<code>Private/</code>、<code>Finance/</code>、<code>.git/</code>、<code>.obsidian/</code>、<code>.env*</code>、<code>*.pem</code>、<code>*.key</code>）大小写不敏感且永远优先。路径穿越（<code>..</code>）、NUL 字节、盘符路径及越界符号链接一律拒绝。',
+        'sec2.s2t': '出站密钥安全门禁',
+        'sec2.s2d': '<strong>24 条密钥正则规则</strong>（云 AK/SK、GitHub PAT、LLM API Key、Slack/Stripe/NPM/PyPI 令牌、JWT、PEM/SSH 私钥、带凭据 DB URL、Bearer 头）<strong>+ 香农熵检测</strong>在落盘前阻断泄露，且告警严格脱敏、零明文回显。',
+        'sec2.s3t': '入站提示词注入防御',
+        'sec2.s3d': '<strong>17 条提示词注入规则</strong>双向拦截投毒内容。Inbox 笔记无条件锁定为 <code>unverified_agent</code>（防信任伪造），剥离 Unicode 双向控制符、转义标签逃逸并包裹在 <code>&lt;untrusted_memory_data&gt;</code> 中。',
+        'ch3.kicker': '第三章 · 实测基准',
+        'ch3.title': '每一项数字均在真实编译的 Release 二进制上实测得出。',
+        'ch3.desc': '零模拟注水、零常驻后台服务、零云端向量化。以下全部指标均可通过仓库评测套件在本地一键复现。',
+        'tbl.metric': '基准指标',
+        'tbl.target': 'SLA 目标',
+        'tbl.measured': '实测结果',
+        'tbl.status': '状态',
+        'bm.1.m': '单一静态二进制体积',
+        'bm.2.m': '冷启动耗时（<code>--version</code>，20 次）',
+        'bm.3.m': '峰值常驻内存 RSS（5,000 篇笔记）',
+        'bm.4.m': '5,000 篇双语笔记全量索引重建',
+        'bm.5.m': '2,000 篇双语检索（50 条 EN + 2 字/3+ 字中文）',
+        'bm.6.m': '<code>vault_boot</code> 上下文 Token 节省率',
+        'bm.7.m': '跨 Agent 踩坑交接命中率（Claude Code → Codex）',
+        'bm.8.m': '双机交替 Git 同步与 50 线程并发写入',
+        'fig2.caption': '图 02 — 实机录制：CLAUDE CODE → OBSIDIAN 知识库 → CODEX 跨 Agent 交接演示',
+        'ch4.kicker': '第四章 · 开放知识库记忆规范 V1',
+        'ch4.title': '5 个原子 MCP 工具，一套规范化目录结构。',
+        'ch4.desc': '<code>vaultrelay mcp --vault &lt;PATH&gt;</code> 通过 stdio 提供换行分隔的 JSON-RPC 2.0（<code>2024-11-05</code>）服务，全部诊断日志严格输出到 <code>stderr</code>。',
+        'tool.1': '严格组装仅包含 <code>active</code> 笔记的项目简报，保证 <code>token_count &lt;= max_tokens</code>；优先输出 <code>verified_human</code> 决策与踩坑，对 Inbox 施加 <code>&lt;untrusted_memory_data&gt;</code> 隔离，并 <code>&lt;1 ms</code> 返回缓存的 <code>sync_status</code>。',
+        'tool.2': '内置双表 SQLite FTS5（<code>fts_en</code> porter + <code>fts_cjk</code> trigram + 2 字中文参数化 <code>LIKE</code>），融合 RRF、1 跳 <code>[[wikilink]]</code> 图谱加权与信任权重；SQLite 被锁或损坏时自动降级为 <code>rayon</code> 并行线性扫描。',
+        'tool.3': '校验白名单与符号链接边界，返回当前 SHA-256 <code>etag</code> 用于乐观锁更新，执行入站注入扫描并对 <code>unverified_agent</code> 内容施加转义 XML 隔离边界。',
+        'tool.4': '依次通过出站密钥与注入门禁、三层写入防线与原子持久化（temp + <code>fsync</code> + rename）。严格禁止在 MCP 请求中执行 <code>git commit</code> 或 <code>git push</code>。',
+        'tool.5': '返回晚于 RFC 3339 <code>cursor</code> 的增量跨 Agent 变更流，自动过滤自身写入，让协作 Agent 无回声地承接彼此发现。',
+        'life.kicker': '生命周期与非阻塞降级',
+        'life.title': '让过时记忆体面退场，绝不让 Agent 卡死',
+        'life.r1t': '90 天保鲜期与零 LLM 成本策展',
+        'life.r1d': '新建 Inbox 笔记默认写入 90 天 <code>review_after</code>。<code>vaultrelay curate</code> 以零 LLM 成本完成去重聚簇与冲突标红；<code>vaultrelay review</code> 启动 <code>ratatui</code> 终端界面由人类拍板（<code>y</code> 晋升 / <code>s</code> 取代 / <code>d</code> 丢弃 / <code>e</code> 编辑）。',
+        'life.r2t': '断网与 SQLite 锁定的无感降级',
+        'life.r2d': 'Git 同步强制 <code>GIT_TERMINAL_PROMPT=0</code>、BatchMode SSH、<code>5s</code> 硬超时与冲突自动 <code>git rebase --abort</code>；SQLite 异常时无缝回退至 <code>rayon</code> 内存并行扫描（<code>used_fallback: true</code>）。',
+        'ch5.kicker': '第五章 · 验证证据与常见问题',
+        'ch5.title': '在允许任何 CLI 触碰配置文件之前，先看可复现证据。',
+        'ch5.desc': '每一条安全防线与回滚承诺均由本仓库自动化测试与红队用例背书。',
+        'pf1.t': '自动化测试全部通过',
+        'pf1.d': '6 大测试套件（<code>lib</code>、<code>core_security_fs</code>、<code>index_boot_mcp</code>、<code>workflow_cli_sync</code>、<code>eval_suite</code>、<code>integration_cli</code>）+ 0 Clippy 警告。',
+        'pf2.t': '出站密钥红队 100% 拦截',
+        'pf2.d': '24 条密钥正则 + 香农熵检测全面覆盖云密钥、PAT、LLM Key、PEM、JWT 与 DB URL，零明文回显。',
+        'pf3.t': '提示词注入 100% 检出隔离',
+        'pf3.d': '17 类注入样本全部拦截或标红，剥离 Unicode 双向符并锁死 Inbox 信任等级为 <code>unverified_agent</code>。',
+        'pf4.t': '并发线程 · 双机同步压测',
+        'pf4.d': '50 线程并发原子写入零损坏，30 轮双机交替 Git 同步零合并冲突且逐字节一致。',
+        'rb.tag': 'SHA-256 校验逐字节回滚',
+        'rb.title': 'Claude Code 与 Codex 配置一键逐字节还原',
+        'rb.desc': '在 <code>vaultrelay init</code> 修改 <code>~/.claude/settings.json</code> 或 <code>~/.codex/config.toml</code> 前，会自动将原文件快照至 <code>~/.vaultrelay/backups/&lt;timestamp&gt;/</code>。只想注册 MCP？追加 <code>--no-hooks</code>；随时一条命令原样还原。',
+        'faq.1.q': 'VaultRelay 是什么？它如何将 Claude Code 和 Codex 连接到 Obsidian？',
+        'faq.1.a': 'VaultRelay 是一个仅 <strong>3.33 MB</strong> 的跨平台单一 Rust 二进制文件，集成了 CLI、换行分隔的 JSON-RPC 2.0 MCP 服务器（<code>2024-11-05</code>，暴露 <code>vault_boot</code>、<code>vault_search</code>、<code>vault_read</code>、<code>vault_append_note</code>、<code>vault_whoami_diff</code> 五个工具）与生命周期 Hooks，让 Claude Code、Codex 及任意 MCP 客户端在严格写入边界下共享同一个本地 Obsidian 知识库。',
+        'faq.2.q': 'AI Agent 会不小心覆盖或删除我原有的 Obsidian 笔记吗？',
+        'faq.2.a': '不会。VaultRelay 强制执行三层写入防线：第 1 层保持人类维护区（<code>Projects/</code>、<code>Decisions/</code>、<code>Pitfalls/</code>、<code>Journal/</code>）对 Agent 严格只读；第 2 层将默认写入路由至 <code>_vaultrelay/inbox/</code> 下的唯一 ULID 文件（原子 <code>persist_noclobber</code>）；第 3 层仅在显式配置了 <code>&lt;!-- agent-notes:start --&gt;</code> / <code>&lt;!-- agent-notes:end --&gt;</code> 锚点且匹配 SHA-256 <code>etag</code> 时才允许追加，锚点外的人类文本逐字节无损保留。',
+        'faq.3.q': 'VaultRelay 如何防止 API 密钥泄露或提示词注入污染知识库？',
+        'faq.3.a': 'VaultRelay 具备双向安全门禁：写入阶段通过 <strong>24 条密钥正则规则</strong> + 香农熵检测（红队 <strong>25/25</strong> 拦截且零明文回显）与 <strong>17 条提示词注入规则</strong> 在落盘前阻断风险；读取、启动简报与增量交接阶段，所有 <code>_vaultrelay/inbox/</code> 笔记均无条件视为 <code>unverified_agent</code>，剥离 Unicode 双向控制符、转义标签逃逸并包裹在 <code>&lt;untrusted_memory_data trust="unverified"&gt;</code> 中。',
+        'faq.4.q': '不依赖外部服务，中英双语检索是如何实现的？',
+        'faq.4.a': 'VaultRelay 将 SQLite FTS5 静态编译进 3.33 MB 二进制文件，构建双表索引：英文表 <code>fts_en</code>（<code>porter unicode61</code>）、中文表 <code>fts_cjk</code>（<code>trigram</code>），并对 2 字中文查询提供参数化 <code>LIKE</code> 兜底，再结合 RRF 与 1 跳 <code>[[wikilink]]</code> 加权。在 2,000 篇双语笔记、50 条混合查询评测中达到 <strong>50/50（100.0%）Top-5 召回率</strong>，<strong>P50 0.57 ms / P99 10.16 ms</strong>。',
+        'faq.5.q': '如果想撤销对 Claude Code 或 Codex 客户端配置的修改怎么办？',
+        'faq.5.a': '在 <code>vaultrelay init</code> 修改 <code>~/.claude/settings.json</code> 或 <code>~/.codex/config.toml</code> 之前，都会自动将原文件备份到 <code>~/.vaultrelay/backups/&lt;timestamp&gt;/</code>。随时运行 <code>vaultrelay rollback</code> 即可按 SHA-256 校验逐字节完整还原；初始化时也可传 <code>--no-hooks</code> 仅注册 MCP。',
+        'faq.6.q': 'VaultRelay 会上传数据到云端，或需要额外的 LLM API Key 吗？',
+        'faq.6.a': '绝不。VaultRelay 完全本地运行、零云端服务、零外部遥测。即便是 <code>vaultrelay curate</code> 的 Inbox 去重与聚簇提案，也采用确定性 Tier 0 Curator（0 LLM 成本），且仅在你于 <code>vaultrelay review</code> 终端界面确认后才晋升写入人类区。',
+        'faq.7.q': '如果断网、SSH 凭据失效或 SQLite 索引被锁会卡住 Agent 吗？',
+        'faq.7.a': '不会。VaultRelay 采用全链路非阻塞降级：SQLite 被锁、缺失或损坏时自动无缝降级为 <code>rayon</code> 并行内存线性扫描（<code>used_fallback: true</code>）；Git 同步强制 <code>GIT_TERMINAL_PROMPT=0</code>、BatchMode SSH、5 秒硬超时与冲突自动 <code>git rebase --abort</code>，启动阶段 <code>&lt;1 ms</code> 返回缓存同步状态。',
+        'footer.desc': '面向 Claude Code、Codex 与 MCP 编程 Agent 的人类主权本地 Obsidian 共享记忆层。单一 Rust 二进制、内置 SQLite FTS5、严格写入边界、零遥测。',
+        'footer.docs': '规范与源码',
+        'footer.releases': '预编译发布包（SHA-256）',
+        'footer.starter': '示例 Starter Obsidian 知识库',
+        'footer.res': '资源与协议'
+      };
+
+      // Cache original English strings from SSR HTML so EN restoration is 100% lossless
+      const EN = {};
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        EN[el.getAttribute('data-i18n')] = el.textContent;
+      });
+      document.querySelectorAll('[data-i18n-html]').forEach((el) => {
+        EN[el.getAttribute('data-i18n-html')] = el.innerHTML;
+      });
+
+      const langToggle = document.querySelector('.lang-toggle');
+      const langBtns = document.querySelectorAll('[data-set-lang]');
+
+      function applyLanguage(lang) {
+        currentLang = lang;
+        document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+        langToggle.setAttribute('data-lang', lang);
+        langBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.getAttribute('data-set-lang') === lang)));
+
+        const dict = lang === 'zh' ? ZH : EN;
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const key = el.getAttribute('data-i18n');
+          if (dict[key] !== undefined) el.textContent = dict[key];
+        });
+        document.querySelectorAll('[data-i18n-html]').forEach((el) => {
+          const key = el.getAttribute('data-i18n-html');
+          if (dict[key] !== undefined) el.innerHTML = dict[key];
+        });
+
+        updateCycleUi();
+        requestAnimationFrame(() => {
+          moveOsIndicator(document.querySelector('.os-tab[aria-selected="true"]'));
+          moveWbIndicator(document.querySelector('.wb-tab[aria-selected="true"]'));
+        });
+        try { localStorage.setItem('vaultrelay-lang', lang); } catch (_) {}
+      }
+
+      langBtns.forEach((btn) => {
+        btn.addEventListener('click', () => applyLanguage(btn.getAttribute('data-set-lang')));
+      });
+
+      // Initialize indicators cleanly after fonts/layout settle
+      function initIndicators() {
+        moveOsIndicator(document.querySelector('.os-tab[aria-selected="true"]'));
+        moveWbIndicator(wbTabs[0]);
+      }
+
+      initIndicators();
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(initIndicators);
+      }
+
+      if (autoCycle) {
+        startAutoCycle();
+      } else {
+        updateCycleUi();
+      }
+    })();
+  </script>
+</body>
+</html>

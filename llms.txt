@@ -1,0 +1,68 @@
+# VaultRelay
+
+> Share an Obsidian Markdown vault safely across multiple AI coding agents (Claude Code, Codex, and any MCP client) — single 3.33 MB Rust binary, zero cloud lock-in, zero telemetry, bidirectional security gates, and strict 1,200-token context budgets.
+
+VaultRelay is a cross-platform (macOS, Linux, Windows) CLI, stdio JSON-RPC 2.0 MCP server (`2024-11-05`), and Agent Hooks tool implementing the **Open Vault Memory Specification (OVMS v1)**. It solves cross-agent amnesia by turning a local Obsidian Markdown vault into a human-sovereign shared memory layer where agents read verified architectural decisions and pitfalls within a strict token ceiling, write append-only notes to `_vaultrelay/inbox/` with zero Git merge conflicts, and never silently overwrite human-authored Markdown.
+
+## Quickstart (30 Seconds, Zero Compilation)
+
+- macOS / Linux (SHA-256 verified):
+  `curl -fsSL https://raw.githubusercontent.com/waterdolphinkiller/vaultrelay/main/scripts/install.sh | sh`
+- Windows PowerShell (SHA-256 verified):
+  `irm https://raw.githubusercontent.com/waterdolphinkiller/vaultrelay/main/scripts/install.ps1 | iex`
+- Homebrew (macOS / Linux):
+  `brew tap waterdolphinkiller/vaultrelay https://github.com/waterdolphinkiller/vaultrelay && brew install waterdolphinkiller/vaultrelay/vaultrelay`
+- Initialize vault & connect Claude Code / Codex (auto-snapshots `~/.claude/settings.json` and `~/.codex/config.toml` first):
+  `vaultrelay init ~/MyObsidianVault --scope Projects,Decisions,Pitfalls`
+- Health check & byte-for-byte rollback:
+  `vaultrelay doctor --vault ~/MyObsidianVault`
+  `vaultrelay rollback`
+
+## Verified Benchmarks (Measured on Release Binary)
+
+Measured on Windows 11 x64 (`10.0.26200`), Intel Core i5-12500H (16 logical processors), `rustc 1.100.1` (`opt-level = "z"`, `lto = true`, `codegen-units = 1`, `strip = true`, `panic = "abort"`, bundled SQLite FTS5). Reproducible via `cargo test --release --test eval_suite -- --nocapture`.
+
+- Single static binary size: **3.33 MB** (`3,490,816` bytes)
+- Cold-start latency (`vaultrelay --version`, 20 runs): **16.84 ms median** / `28.84 ms` P95
+- Peak resident memory (RSS, 5,000-note vault): **12.22 MB** (`search`), **15.73 MB** (`boot`), **23.62 MB** (`index --rebuild`)
+- 5,000-note bilingual full index rebuild: **816.28 ms** eval suite (`401.35 ms` CLI wall time, `fallback=false`)
+- 2,000-note bilingual search (50 mixed EN + 2-char/3+ char CJK queries): **50/50 (100.0%) Top-5 recall**, **P50 0.57 ms / P95 4.76 ms / P99 10.16 ms**
+- `vault_boot` context token savings: **93.0%** vs full vault (`1,200` vs `17,196` tokens) and **92.2%** vs active vault (`15,320` tokens)
+- Cross-agent pitfall handoff (Claude Code -> VaultRelay -> Codex): **10/10 (100%)** pitfall hit rate
+- Concurrency & Git sync stress test: **50-thread** concurrent atomic writes (`0` corruptions) + **30/30** dual-machine Git sync cycles (`0` merge conflicts)
+
+## Bidirectional Security & Write Sovereignty
+
+- **Allowlist-First Scope**: `deny_globs` (`.git/**`, `.obsidian/**`, `Journal/**`, `Private/**`, `Finance/**`, `**/.env*`, `**/*.pem`, `**/*.key`) always override `allow_globs`. Path traversal (`..`), NUL bytes, drive-qualified paths, and escaping symlinks fail closed with `ScopeDenied`.
+- **Three-Layer Write Defense**:
+  1. Human Zone (`Projects/`, `Decisions/`, `Pitfalls/`, `Journal/`): strictly read-only to agents (`WriteContractViolation`).
+  2. Append-Only Agent Inbox (`_vaultrelay/inbox/YYYY-MM-DD_<agent>_<ulid>.md`): atomic `persist_noclobber` writes; existing inbox files are immutable.
+  3. Optional Guarded Anchors: only allowlisted files containing one `<!-- agent-notes:start -->` .. `<!-- agent-notes:end -->` pair with matching SHA-256 `expected_etag` (CAS), preserving human bytes outside the markers identically.
+- **Outbound Secret Gate**: 24 secret regex detectors (`SEC-001`..`SEC-024`) + Shannon entropy check (**25/25 red-team cases blocked, 0 raw secret echoes**).
+- **Inbound Prompt-Injection Defense**: 17 prompt-injection patterns (`INJ-001`..`INJ-017`, **17/17 flagged & isolated**), Unicode bidirectional override stripping, nested tag neutralization, anti-trust-spoofing for inbox notes, and `<untrusted_memory_data trust="unverified">` XML boundary framing.
+- **Verification**: 41/41 automated tests passing across 6 suites with 0 Clippy warnings; byte-for-byte SHA-256 verified rollback of `~/.claude/settings.json` and `~/.codex/config.toml`.
+
+## Five Atomic MCP Tools (`vaultrelay mcp --vault <PATH>`)
+
+1. `vault_boot`: Assembles a priority-ordered, `active`-only Markdown project brief strictly bounded by `max_tokens` (default `1200`), reporting cached `sync_status` in `<1 ms`.
+2. `vault_search`: Dual-table SQLite FTS5 (`fts_en` `porter unicode61` + `fts_cjk` `trigram` + 2-char CJK parameterized `LIKE`) with Reciprocal Rank Fusion (RRF), 1-hop `[[wikilink]]` graph boost, and automatic `rayon` linear fallback on SQLite failure.
+3. `vault_read`: Reads an allowlisted note by relative path or `[[wikilink]]`, returning SHA-256 `etag`, inbound injection scan findings, and `<untrusted_memory_data>` framing for `unverified_agent` notes.
+4. `vault_append_note`: Passes outbound secret + injection gates and enforces the three-layer write defense with atomic temp+fsync+rename persistence. Never runs `git commit` or `git push`.
+5. `vault_whoami_diff`: Returns incremental cross-agent updates newer than an RFC 3339 `cursor`, excluding self-authored notes and framing untrusted summaries.
+
+## Lifecycle & Human Curation
+
+- Frontmatter lifecycle states: `active`, `superseded` (with `superseded_by`), `archived`, plus 90-day `review_after` staleness checks in `vaultrelay doctor`.
+- `vaultrelay curate`: Deterministic Tier 0 Curator (0 LLM cost) deduplicating and clustering `_vaultrelay/inbox/*.md` into `_vaultrelay/proposals/<id>.json` with conflict detection against active Human Zone notes.
+- `vaultrelay review`: Interactive `ratatui` TUI where humans approve & promote (`y`), approve & supersede conflicting notes (`s`), discard (`d`), or edit (`e`).
+
+## Canonical Links
+
+- [VaultRelay Website](https://waterdolphinkiller.github.io/vaultrelay/): Editorial overview, interactive workbench, benchmarks, and FAQ
+- [GitHub Repository](https://github.com/waterdolphinkiller/vaultrelay): Rust source code, tests, CI, and issue tracker
+- [Open Vault Memory Specification v1](https://github.com/waterdolphinkiller/vaultrelay/blob/main/docs/OPEN_VAULT_MEMORY_SPEC.md): Normative layout, frontmatter schema, write contract, security gates, and MCP tool JSON schemas
+- [GitHub Releases](https://github.com/waterdolphinkiller/vaultrelay/releases): Prebuilt static binaries for macOS, Linux, and Windows with `SHA256SUMS.txt`
+- [Starter Obsidian Vault](https://github.com/waterdolphinkiller/vaultrelay/tree/main/templates/starter-vault): Sample ADRs, pitfalls, guarded anchor, and `config.toml`
+- [Chinese README (简体中文)](https://github.com/waterdolphinkiller/vaultrelay/blob/main/README.zh-CN.md): Full Simplified Chinese documentation
+- [Architecture Guide](https://github.com/waterdolphinkiller/vaultrelay/blob/main/docs/ARCHITECTURE.md): Module boundaries and frozen contracts
+- [License](https://github.com/waterdolphinkiller/vaultrelay/blob/main/LICENSE-MIT): Dual-licensed under MIT OR Apache-2.0
