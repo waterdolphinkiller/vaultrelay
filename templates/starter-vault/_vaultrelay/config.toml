@@ -1,0 +1,10 @@
+# VaultRelay configuration (allowlist-first)
+# Deny globs always take precedence over allow globs.
+allow_globs = ["Projects/**", "Decisions/**", "Pitfalls/**", "_vaultrelay/inbox/**"]
+deny_globs = [".git/**", ".obsidian/**", "_vaultrelay/.cache/**", "_vaultrelay/proposals/**", "Journal/**", "Private/**", "Finance/**", "**/.env*", "**/*.pem", "**/*.key"]
+guarded_anchor_globs = ["Projects/**/*.md"]
+max_boot_tokens = 1200
+# default_project = "example-service"
+sync_enabled = true
+sync_timeout_secs = 5
+review_after_days = 90
